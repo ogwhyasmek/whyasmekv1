@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An interactive frequency map of 30+ instruments, a pairing lab that spots clashing frequencies and how to fix them, and the method for choosing instruments that fill a track without fighting. A Whyasmek toolkit.">
+<meta property="og:title" content="Instrument List & Frequencies — Whyasmek">
+<meta name="theme-color" content="#e8c420">
+<title>Instrument List &amp; Frequencies — Toolkit — Whyasmek</title>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-47FCM78ST4');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/toolkit.css">
+
+<style>
+  .fr-axis{position:relative;height:20px;margin:0 0 6px}
+  .fr-axis span{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:.5rem;color:var(--text3);letter-spacing:.04em;white-space:nowrap}
+  .fr-rows{display:flex;flex-direction:column;gap:3px;position:relative}
+  .fr-grid{position:absolute;inset:0;pointer-events:none}
+  .fr-grid i{position:absolute;top:0;bottom:0;width:1px;background:var(--edge)}
+  .fr-row{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;cursor:pointer;border-radius:4px;padding:2px 4px;transition:background .12s}
+  .fr-row:hover{background:var(--bg3)}
+  .fr-row.is-sel{background:rgba(232,196,32,.08)}
+  .fr-name{font-family:var(--ui);font-size:.78rem;color:var(--text2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fr-row.is-sel .fr-name{color:var(--bone)}
+  .fr-track{position:relative;height:18px;background:var(--bg2);border-radius:3px;overflow:hidden}
+  .fr-bar{position:absolute;top:0;bottom:0;opacity:.28;border-radius:2px}
+  .fr-core{position:absolute;top:2px;bottom:2px;border-radius:2px;opacity:.95}
+  @media(max-width:620px){ .fr-row{grid-template-columns:84px 1fr} .fr-name{font-size:.66rem} }
+
+  .fr-filters{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+  .fr-detail{margin-top:1.4rem;background:var(--void);border:1px solid var(--edge2);padding:clamp(1.2rem,3vw,1.8rem);min-height:120px}
+  .fr-detail__name{font-family:var(--disp);font-size:1.7rem;color:var(--gold);letter-spacing:.02em}
+  .fr-detail__cat{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text2)}
+  .fr-detail__rng{font-family:var(--mono);font-size:.8rem;color:var(--bone);margin:.5rem 0 .8rem}
+  .fr-detail__rng b{color:var(--gold)}
+  .fr-detail__tip{font-family:var(--ui);font-size:.94rem;color:var(--text2);line-height:1.75}
+  .fr-detail__tip strong{color:var(--bone)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-family:var(--mono);font-size:10px;color:var(--text2)}
+  .legend span{display:inline-flex;align-items:center;gap:6px} .legend i{width:11px;height:11px;border-radius:3px}
+
+  /* pairing lab */
+  .pair-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){ .pair-pick{grid-template-columns:1fr} }
+  .pair-sel{display:flex;flex-direction:column;gap:.5rem}
+  .pair-sel select{font-family:var(--ui);font-size:.9rem;color:var(--bone);background:var(--bg2);border:1px solid var(--edge2);border-radius:var(--r-sm);padding:11px 13px;width:100%}
+  .pair-viz{margin-top:1.4rem}
+  .pair-track{position:relative;height:30px;background:var(--bg2);border-radius:4px;overflow:hidden;margin-bottom:6px}
+  .pair-clash{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(196,32,56,.4),rgba(196,32,56,.4) 6px,rgba(196,32,56,.18) 6px,rgba(196,32,56,.18) 12px);border-left:1px solid var(--crimson-bright);border-right:1px solid var(--crimson-bright)}
+  .pair-verdict{margin-top:1.2rem;background:var(--void);border:1px solid var(--edge2);border-left:3px solid var(--gold);padding:1.1rem 1.4rem}
+  .pair-verdict.clash{border-left-color:var(--crimson-bright)}
+  .pair-verdict__h{font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+  .pair-verdict.clash .pair-verdict__h{color:var(--crimson-bright)}
+  .pair-verdict p{font-family:var(--ui);font-size:.94rem;color:var(--text2);line-height:1.75}
+  .pair-verdict strong{color:var(--bone)}
+
+  .vx-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:var(--r-sm);transition:all .2s var(--ease);min-height:44px;cursor:pointer;border:none}
+  .vx-btn--gold{background:var(--gold);color:var(--void)} .vx-btn--gold:hover{background:var(--gold-bright);transform:translateY(-2px)}
+  .vx-btn--ghost{border:1px solid var(--edge2);color:var(--bone);background:transparent} .vx-btn--ghost:hover{border-color:var(--gold);color:var(--gold)}
+</style>
+</head>
+<body>
+<a href="#map" class="tk-skip">Skip to content</a>
+
+<header class="tk-header">
+  <a href="/index.html" class="tk-logo" aria-label="Whyasmek Home">
+    <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+    <span>WHY<span style="color:#e8c420;">A</span>SME<span style="color:#c42038;">K</span></span>
+  </a>
+  <nav class="tk-globalnav" aria-label="Site navigation">
+    <a href="/index.html">Home</a>
+    <a href="/playlab.html" class="is-current">PlayLab</a>
+    <a href="/music.html">Music</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/resources.html">Resources</a>
+  </nav>
+</header>
+
+<header class="tk-hero">
+  <div class="tk-hero__mesh"></div><div class="tk-hero__scan"></div>
+  <div class="tk-hero__inner">
+    <span class="tk-kicker">Toolkit · Interactive</span>
+    <h1 class="tk-hero__title">Instruments &amp; <span class="hl">Frequencies.</span></h1>
+    <p class="tk-hero__lead">Every instrument owns a slice of the spectrum. Two sounds fighting for the same slice = a muddy mix.
+      This maps <strong>30+ instruments</strong> onto the frequency band they live in, spots where any two <strong>clash</strong>,
+      and tells you how to fix it — so you can choose sounds that <strong>fill the space</strong> instead of fighting.</p>
+    <div class="tk-hero__meta">
+      <span class="tk-chip-meta"><ion-icon name="bar-chart-outline"></ion-icon> Interactive frequency map</span>
+      <span class="tk-chip-meta"><ion-icon name="git-compare-outline"></ion-icon> Clash detector</span>
+      <span class="tk-chip-meta"><ion-icon name="volume-medium-outline"></ion-icon> Hear any band</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div id="tk-tabs"></div>
+
+<!-- ════ FREQUENCY MAP ════ -->
+<section class="tk-panel" id="map" data-cat="explore" data-label="Frequency Map">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">01</span>
+      <div><h2 class="tk-sec-title">The frequency map</h2>
+      <p class="tk-sec-intro">Where every instrument lives. The faint bar is its full range; the <strong>bright core</strong> is the
+        band it dominates — the part you protect for it. Filter by family, tap any instrument for its EQ tip and a tone you can hear.</p></div>
+    </div>
+
+    <div class="tk-lab tk-reveal">
+      <div class="tk-lab__bar"><span class="tk-lab__label"><span class="dot"></span> Interactive · Spectrum Allocation</span></div>
+      <div class="fr-filters tk-opts" id="frFilters"></div>
+      <div class="fr-axis" id="frAxis"></div>
+      <div class="fr-rows" id="frRows"><div class="fr-grid" id="frGrid"></div></div>
+      <div class="fr-detail" id="frDetail">
+        <div class="fr-detail__name">Tap an instrument</div>
+        <p class="fr-detail__tip">Each row shows where that sound sits in the mix. Tap one to see its key range, its job, and how to EQ it — and hear a tone at the centre of its range.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PAIRING LAB ════ -->
+<section class="tk-panel" id="pair" data-cat="explore" data-label="Pairing Lab">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">02</span>
+      <div><h2 class="tk-sec-title">Pairing lab — will these clash?</h2>
+      <p class="tk-sec-intro">Pick any two sounds. If their cores overlap you'll see the <strong>clash zone</strong> shaded in red, with
+        exactly what to do. If they don't, they pair naturally — that's how you build a full, clean arrangement.</p></div>
+    </div>
+
+    <div class="tk-lab tk-reveal">
+      <div class="tk-lab__bar"><span class="tk-lab__label"><span class="dot"></span> Interactive · Clash Detector</span></div>
+      <div class="pair-pick">
+        <div class="pair-sel"><span class="tk-field__label">Sound A</span><select id="pairA"></select></div>
+        <div class="pair-sel"><span class="tk-field__label">Sound B</span><select id="pairB"></select></div>
+      </div>
+      <div class="pair-viz">
+        <div class="fr-axis" id="pairAxis"></div>
+        <div class="pair-track" id="pairTrackA"></div>
+        <div class="pair-track" id="pairTrackB"></div>
+        <div class="legend"><span><i style="background:var(--gold)"></i> Sound A core</span><span><i style="background:var(--fn-3)"></i> Sound B core</span><span><i style="background:rgba(196,32,56,.5)"></i> Clash zone</span></div>
+      </div>
+      <div class="pair-audio" id="pairAudio" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem;align-items:center;">
+        <span class="tk-field__label" style="margin-right:2px;">Hear it &mdash; do they mask?</span>
+        <button class="tk-play" type="button" id="pairPlayA"><ion-icon name="volume-medium"></ion-icon> A</button>
+        <button class="tk-play" type="button" id="pairPlayB"><ion-icon name="volume-medium"></ion-icon> B</button>
+        <button class="tk-play" type="button" id="pairPlayBoth" style="border-color:var(--gold);color:var(--gold);"><ion-icon name="albums-outline"></ion-icon> A + B together</button>
+      </div>
+      <div class="pair-verdict" id="pairVerdict"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ METHOD ════ -->
+<section class="tk-panel" id="method" data-cat="method" data-label="Avoid Clashes">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">03</span>
+      <div><h2 class="tk-sec-title">The method: make room</h2>
+      <p class="tk-sec-intro">Mud isn't a volume problem, it's a <strong>real-estate</strong> problem — two sounds in the same band.
+        These are the five moves to give every element its own space, in the order you should reach for them.</p></div>
+    </div>
+    <div class="tk-steps tk-reveal">
+      <div class="tk-step"><span class="tk-step__n">1</span><div class="tk-step__body"><h3 class="tk-step__title">Choose, don't fix <small>arrangement</small></h3><p>The best EQ is picking sounds that already live in different bands. Before you layer two pads or two basses, ask: do they fight? Use the map — a sub-heavy 808 + a bright pluck <strong>fill the space</strong>; two mid-heavy synths <strong>clash</strong>.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">2</span><div class="tk-step__body"><h3 class="tk-step__title">High-pass everything <small>clear the lows</small></h3><p>Only the kick and bass need the sub. <strong>High-pass</strong> every other track up to where its core begins (see each instrument's range) — pads, guitars, vocals. Instantly removes 80% of mud.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">3</span><div class="tk-step__body"><h3 class="tk-step__title">Carve &amp; complement <small>EQ trade-off</small></h3><p>When two sounds must share a band, <strong>cut</strong> that band on the less-important one and let the other own it. Classic move: dip the bass where the kick thumps, dip the pad where the vocal sits. One boosts, the other dips — they interlock.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">4</span><div class="tk-step__body"><h3 class="tk-step__title">Pan &amp; octave <small>the other dimensions</small></h3><p>Clashing in frequency? Separate them in <strong>space</strong> (pan one left, one right) or in <strong>pitch</strong> (move one up an octave). Two guitars panned hard apart stop fighting without any EQ.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">5</span><div class="tk-step__body"><h3 class="tk-step__title">Sidechain the overlap <small>dynamic space</small></h3><p>For unavoidable low-end clashes (kick vs 808), <strong>sidechain</strong> so one ducks when the other hits — they share the band by taking turns, not at the same time.</p></div></div>
+    </div>
+
+    <div class="tk-callout tk-reveal" style="margin-top:2rem;">
+      <ion-icon name="bulb-outline"></ion-icon>
+      <div><p class="tk-callout__title">The "fill the spectrum" checklist</p>
+        <p>A full-sounding track usually covers: <strong>sub</strong> (kick/808), <strong>low</strong> (bass), <strong>low-mid</strong> (body — keys, guitars), <strong>mid</strong> (the lead/vocal), <strong>high-mid</strong> (presence, snare), <strong>highs</strong> (hats, air). If a band is empty the mix feels thin; if a band is crowded it feels muddy. Use the map to see which bands you've filled and which are empty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ BAND CHEAT SHEET ════ -->
+<section class="tk-panel" id="bands" data-cat="method" data-label="Band Cheat-Sheet">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">04</span>
+      <div><h2 class="tk-sec-title">What lives where</h2>
+      <p class="tk-sec-intro">A quick map of the spectrum by band — what each region does and the one move to remember.</p></div>
+    </div>
+    <table class="tk-table tk-reveal">
+      <thead><tr><th>Band</th><th>Lives here</th><th>The move</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sub</strong> <span class="num">20–60 Hz</span></td><td>Kick thump, 808/sub-bass, the rumble you feel</td><td class="tk-note">Only one thing here at a time. High-pass everything else. Check on speakers that have real low end.</td></tr>
+        <tr><td><strong>Low</strong> <span class="num">60–200 Hz</span></td><td>Bass, kick body, low toms, warmth of pads &amp; guitars</td><td class="tk-note">The "weight" zone — and the #1 mud zone. Trim 200–300 on anything that isn't bass.</td></tr>
+        <tr><td><strong>Low-mid</strong> <span class="num">200–600 Hz</span></td><td>Body of guitars/keys/snare, vocal chest, fullness</td><td class="tk-note">Boxiness lives here. A broad cut around 300–400 cleans almost any mix.</td></tr>
+        <tr><td><strong>Mid</strong> <span class="num">600 Hz–2 kHz</span></td><td>The heart of most instruments &amp; the vocal's intelligibility</td><td class="tk-note">Most crowded band — the one the lead/vocal must win. Carve room for it here.</td></tr>
+        <tr><td><strong>High-mid</strong> <span class="num">2–6 kHz</span></td><td>Attack, presence, snare crack, consonants, pick noise</td><td class="tk-note">Presence and "forward". Boosts here cut through — but get harsh fast. Watch sibilance.</td></tr>
+        <tr><td><strong>Highs</strong> <span class="num">6–12 kHz</span></td><td>Hi-hats, cymbals, sibilance, sparkle</td><td class="tk-note">Detail and shimmer. De-ess vocals here; don't pile every track's highs on top of each other.</td></tr>
+        <tr><td><strong>Air</strong> <span class="num">12–20 kHz</span></td><td>Sheen, "expensive" sparkle, room sense</td><td class="tk-note">A gentle high-shelf adds polish. Mostly cymbals, vocal air, and reverb tails.</td></tr>
+      </tbody>
+    </table>
+    <div class="vx-btn-row tk-reveal" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:2.4rem;">
+      <a href="eq-gain-panning.html" class="vx-btn vx-btn--gold"><ion-icon name="filter"></ion-icon> EQ it: the EQ &amp; Panning toolkit</a>
+      <a href="/playlab.html" class="vx-btn vx-btn--ghost">More toolkits <ion-icon name="arrow-forward"></ion-icon></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="tk-footer">
+  <p>Whyasmek · Play. Laugh. Repeat. · <a href="/index.html">whyasmek.digital</a></p>
+</footer>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script>
+window.TOOLKIT_CONFIG = {
+  categories: [ {id:'explore',label:'Explore'}, {id:'method',label:'Method'} ],
+  start: 'map'
+};
+</script>
+<script src="/js/toolkit.js" defer></script>
+
+<!-- ── FREQUENCY ENGINE ── -->
+<script>
+(function () {
+  'use strict';
+  // category -> colour (brand-harmonised)
+  var CAT = {
+    drums:  {label:'Drums',         c:'#e8c420'},
+    bass:   {label:'Bass',          c:'#c47a3a'},
+    guitar: {label:'Guitars',       c:'#d96d82'},
+    keys:   {label:'Keys & Synths', c:'#5fc9b0'},
+    strings:{label:'Strings',       c:'#b69cdc'},
+    wind:   {label:'Winds & Brass', c:'#f0b454'},
+    vocal:  {label:'Vocals',        c:'#9ab0c8'}
+  };
+  // n=name, c=category, lo..hi=full range (Hz), core=[lo,hi] dominant band, role, tip
+  var INS = [
+    {n:'Kick drum', c:'drums', lo:35, hi:6000, core:[50,100], role:'Low-end punch + beater click', tip:'Two homes: <strong>50–80 Hz</strong> for weight and <strong>3–5 kHz</strong> for the beater click. Scoop 300–500 Hz to de-mud. High-pass below 30 Hz.'},
+    {n:'808 / Sub-bass', c:'bass', lo:30, hi:3000, core:[35,80], role:'The deep foundation', tip:'Fundamental <strong>35–80 Hz</strong>. Add saturation for harmonics so it shows on small speakers. Sidechain to the kick so they don\'t fight.'},
+    {n:'Snare', c:'drums', lo:120, hi:9000, core:[180,280], role:'Backbeat body + crack', tip:'Body <strong>180–250 Hz</strong>, crack/snap <strong>3–6 kHz</strong>. High-pass below 120 Hz to keep it out of the bass.'},
+    {n:'Hi-hats / Cymbals', c:'drums', lo:300, hi:18000, core:[7000,12000], role:'Top-end rhythm & shimmer', tip:'Mostly <strong>8–14 kHz</strong>. High-pass hard (300–500 Hz) — they have no useful low end and only add hiss there.'},
+    {n:'Toms', c:'drums', lo:70, hi:6000, core:[100,250], role:'Low-mid fills', tip:'Bodies sit <strong>100–250 Hz</strong> (low-mid mud zone). Boost attack 3–5 kHz. Gate or trim between hits.'},
+    {n:'Clap / Snap', c:'drums', lo:400, hi:12000, core:[1000,3000], role:'Layer for the backbeat', tip:'Energy <strong>1–3 kHz</strong> plus highs. Layers on top of a snare — high-pass it so it doesn\'t add low-mid clutter.'},
+    {n:'Electric bass', c:'bass', lo:40, hi:4000, core:[60,250], role:'The harmonic floor', tip:'Fundamentals <strong>60–250 Hz</strong>, finger/pick attack <strong>700 Hz–2 kHz</strong>. Carve where the kick lives so they interlock.'},
+    {n:'Synth bass', c:'bass', lo:40, hi:5000, core:[50,200], role:'Designed low end', tip:'Core <strong>50–200 Hz</strong>. If it has bright harmonics, treat the top like a separate sound and EQ accordingly.'},
+    {n:'Double bass', c:'strings', lo:40, hi:3000, core:[55,200], role:'Acoustic low end', tip:'Warm <strong>55–200 Hz</strong>, bow/finger noise up top. Tame 200–300 boxiness in dense arrangements.'},
+    {n:'Electric guitar', c:'guitar', lo:80, hi:6000, core:[200,1500], role:'Mid-range power', tip:'Body <strong>200–500 Hz</strong>, bite <strong>2–4 kHz</strong>. Lives in the same mids as vocals — carve 2–4 kHz when they coexist, and pan doubles apart.'},
+    {n:'Acoustic guitar', c:'guitar', lo:80, hi:10000, core:[100,400], role:'Body + sparkle', tip:'Body <strong>100–300 Hz</strong> (cut boom 120–200), sparkle <strong>5–10 kHz</strong>. High-pass around 80–100 Hz under a band.'},
+    {n:'Grand piano', c:'keys', lo:30, hi:12000, core:[200,2000], role:'Full-range — does it all', tip:'Spans almost everything. That makes it a mud risk — high-pass under a full mix and carve the mids where the vocal sits.'},
+    {n:'Electric piano (Rhodes)', c:'keys', lo:90, hi:8000, core:[150,1200], role:'Warm low-mids', tip:'Warmth <strong>150–500 Hz</strong>, bell tone <strong>2–4 kHz</strong>. Great glue — but watch the low-mid build-up with bass and guitars.'},
+    {n:'Organ', c:'keys', lo:55, hi:8000, core:[100,1500], role:'Wide harmonic bed', tip:'Fills a lot of space. High-pass to keep it off the bass and carve mids so it sits under the lead.'},
+    {n:'Pad / Synth wash', c:'keys', lo:60, hi:14000, core:[200,4000], role:'The space-filler', tip:'Pads cover huge ranges — the worst clash offender. <strong>High-pass aggressively</strong> (200 Hz+) and dip the vocal\'s band so it sits behind everything.'},
+    {n:'Lead synth', c:'keys', lo:150, hi:9000, core:[400,3000], role:'The hook / topline', tip:'Core <strong>400 Hz–3 kHz</strong> — right where vocals live. Pick one to own the mids; carve the other. Presence 2–4 kHz to cut through.'},
+    {n:'Pluck', c:'keys', lo:200, hi:12000, core:[600,4000], role:'Rhythmic mid-highs', tip:'Bright and percussive <strong>600 Hz–4 kHz</strong>. Pairs beautifully with a sub bass — they barely overlap.'},
+    {n:'Bell / Mallet', c:'keys', lo:400, hi:16000, core:[1000,6000], role:'Sparkly accents', tip:'High and clear <strong>1–6 kHz</strong> with air on top. Sits above most things — a safe layer for fills.'},
+    {n:'Violin', c:'strings', lo:190, hi:12000, core:[400,3000], role:'Bright melodic strings', tip:'Fundamentals to ~3.5 kHz, lots of harmonics above. Harshness 2–4 kHz — dynamic-cut it. Crowds the vocal/lead band.'},
+    {n:'Viola', c:'strings', lo:130, hi:10000, core:[250,2000], role:'Mid strings', tip:'Warmer, lower than violin. Sits in the low-mids — mind the build-up with guitars and keys.'},
+    {n:'Cello', c:'strings', lo:65, hi:8000, core:[120,800], role:'Rich low-mid strings', tip:'Gorgeous <strong>120–800 Hz</strong> body. Same zone as male vocals and bass — carve carefully.'},
+    {n:'String ensemble', c:'strings', lo:60, hi:14000, core:[200,5000], role:'Lush wide bed', tip:'Covers almost the whole spectrum like a pad — high-pass and carve the lead\'s band so it doesn\'t swallow the mix.'},
+    {n:'Harp', c:'strings', lo:32, hi:9000, core:[200,3000], role:'Glassy arpeggios', tip:'Wide and delicate. High-pass under a band; its sparkle 4–8 kHz is its signature.'},
+    {n:'Flute', c:'wind', lo:250, hi:12000, core:[350,2500], role:'Airy lead', tip:'Pure tone <strong>350 Hz–2.5 kHz</strong> with breathy highs. Boost air 8–12 kHz for the breath; it sits near the vocal band.'},
+    {n:'Trumpet', c:'wind', lo:160, hi:9000, core:[400,3000], role:'Bright brass lead', tip:'Punchy <strong>400 Hz–3 kHz</strong>; blast/harshness 1.5–4 kHz. Competes with vocals and lead synths — carve or feature.'},
+    {n:'Saxophone', c:'wind', lo:100, hi:8000, core:[250,2000], role:'Reedy mid lead', tip:'Body <strong>250 Hz–2 kHz</strong>, honk around 1 kHz, breath up high. Rich mids — carve room when it shares with vocals.'},
+    {n:'Trombone', c:'wind', lo:80, hi:5000, core:[120,700], role:'Low brass', tip:'Warm <strong>120–700 Hz</strong>. Sits with cello and male vocal — watch the low-mid stack.'},
+    {n:'Clarinet', c:'wind', lo:140, hi:9000, core:[200,1800], role:'Woody mid', tip:'Hollow <strong>200 Hz–1.8 kHz</strong>. Pairs well above a bass and below cymbals.'},
+    {n:'Lead vocal (male)', c:'vocal', lo:90, hi:14000, core:[300,3000], role:'The star — protect it', tip:'Fundamentals <strong>100–300 Hz</strong>, presence <strong>3–5 kHz</strong>, air 10 kHz+. Everything else carves around the vocal\'s core — it always wins.'},
+    {n:'Lead vocal (female)', c:'vocal', lo:150, hi:16000, core:[400,4000], role:'The star — protect it', tip:'Higher fundamentals <strong>200–500 Hz</strong>. Same rule: pads, keys and synths dip where the vocal sits.'},
+    {n:'Rap vocal', c:'vocal', lo:90, hi:12000, core:[200,3500], role:'Front and centre', tip:'Body <strong>200–500 Hz</strong>, intelligibility <strong>1–4 kHz</strong>. Keep the 1–4 kHz band clear of busy synths so every word lands.'},
+    {n:'Backing vocals', c:'vocal', lo:120, hi:14000, core:[300,4000], role:'Width behind the lead', tip:'Same range as the lead — so <strong>dip 1–3 kHz</strong> on them and pan wide so they sit behind, not on top of, the lead.'},
+    {n:'Ad-libs', c:'vocal', lo:120, hi:14000, core:[300,4000], role:'Accents around the lead', tip:'Treat like backing vocals: carve the lead\'s presence band and push them to the sides with delay/reverb.'}
+  ];
+
+  // log-frequency position helper
+  var FLO=20, FHI=20000, L0=Math.log(FLO), L1=Math.log(FHI);
+  function xPct(hz){ return (Math.log(Math.max(FLO,Math.min(FHI,hz)))-L0)/(L1-L0)*100; }
+  var TICKS=[50,100,200,500,1000,2000,5000,10000,20000];
+  function tickLabel(t){ return t>=1000 ? (t/1000)+'k' : ''+t; }
+  function buildAxis(el){ el.innerHTML=''; TICKS.forEach(function(t){ var s=document.createElement('span'); s.style.left=xPct(t)+'%'; s.textContent=tickLabel(t); el.appendChild(s); }); }
+  function buildGrid(el){ el.innerHTML=''; TICKS.forEach(function(t){ var i=document.createElement('i'); i.style.left=xPct(t)+'%'; el.appendChild(i); }); }
+
+  // tone preview (local oscillator)
+  var AC=window.AudioContext||window.webkitAudioContext, actx=null;
+  function tone(hz){ try{ if(!actx)actx=new AC(); if(actx.state==='suspended')actx.resume();
+    var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime; o.type='sine'; o.frequency.value=hz;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.22,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.95);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t+1); }catch(e){} }
+  // band-passed noise = an instrument's spectral footprint; play two and you HEAR them mask each other
+  var nbuf=null;
+  function noiseBuf(){ if(!nbuf){ var n=Math.floor((actx.sampleRate||44100)*1.4), b=actx.createBuffer(1,n,actx.sampleRate), d=b.getChannelData(0),i; for(i=0;i<n;i++)d[i]=Math.random()*2-1; nbuf=b; } return nbuf; }
+  function band(lo, hi, dur, gain){ try{ if(!actx)actx=new AC(); if(actx.state==='suspended')actx.resume();
+    var t=actx.currentTime, d=dur||1.5, g0=(gain==null?0.16:gain);
+    var src=actx.createBufferSource(); src.buffer=noiseBuf(); src.loop=true;
+    var hp=actx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=Math.max(20,lo); hp.Q.value=0.6;
+    var lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=Math.min(20000,hi); lp.Q.value=0.6;
+    var g=actx.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(g0,t+0.04); g.gain.setValueAtTime(g0,t+d-0.2); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(actx.destination); src.start(t); src.stop(t+d+0.05);
+  }catch(e){} }
+  function sweep(lo, hi, dur){ try{ if(!actx)actx=new AC(); if(actx.state==='suspended')actx.resume();
+    var t=actx.currentTime, d=dur||2.4;
+    var o=actx.createOscillator(), g=actx.createGain(); o.type='sine';
+    o.frequency.setValueAtTime(Math.max(20,lo),t); o.frequency.exponentialRampToValueAtTime(Math.min(20000,hi),t+d);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.14,t+0.05); g.gain.setValueAtTime(0.14,t+d-0.25); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+d+0.05);
+  }catch(e){} }
+
+  /* ── Frequency map ── */
+  var rows=document.getElementById('frRows'), grid=document.getElementById('frGrid'), detail=document.getElementById('frDetail'), filterEl=document.getElementById('frFilters');
+  buildAxis(document.getElementById('frAxis')); buildGrid(grid);
+  var filter='all';
+  function showDetail(ins){
+    rows.querySelectorAll('.fr-row').forEach(function(r){ r.classList.toggle('is-sel', r.dataset.n===ins.n); });
+    var mid=Math.round(Math.sqrt(ins.core[0]*ins.core[1]));
+    detail.innerHTML='<div class="fr-detail__name">'+ins.n+'</div><div class="fr-detail__cat">'+CAT[ins.c].label+' · '+ins.role+'</div>'+
+      '<div class="fr-detail__rng">Full range '+fmt(ins.lo)+'–'+fmt(ins.hi)+' · core <b>'+fmt(ins.core[0])+'–'+fmt(ins.core[1])+'</b> '+
+      '<button class="tk-play" type="button" style="margin-left:8px;padding:6px 12px;min-height:0;" id="frTone"><ion-icon name="volume-medium"></ion-icon> hear ~'+fmt(mid)+'</button>'+
+      '<button class="tk-play" type="button" style="margin-left:6px;padding:6px 12px;min-height:0;" id="frSweep"><ion-icon name="trending-up-outline"></ion-icon> sweep range</button></div>'+
+      '<p class="fr-detail__tip">'+ins.tip+'</p>';
+    document.getElementById('frTone').addEventListener('click', function(){ tone(mid); });
+    document.getElementById('frSweep').addEventListener('click', function(){ sweep(ins.lo, ins.hi, 2.2); });
+  }
+  function fmt(hz){ return hz>=1000 ? (Math.round(hz/100)/10)+' kHz' : hz+' Hz'; }
+  function renderRows(){
+    rows.querySelectorAll('.fr-row').forEach(function(r){ r.remove(); });
+    INS.filter(function(i){ return filter==='all'||i.c===filter; }).forEach(function(ins){
+      var row=document.createElement('div'); row.className='fr-row'; row.dataset.n=ins.n;
+      var col=CAT[ins.c].c;
+      row.innerHTML='<div class="fr-name">'+ins.n+'</div><div class="fr-track">'+
+        '<div class="fr-bar" style="left:'+xPct(ins.lo)+'%;width:'+(xPct(ins.hi)-xPct(ins.lo))+'%;background:'+col+'"></div>'+
+        '<div class="fr-core" style="left:'+xPct(ins.core[0])+'%;width:'+(xPct(ins.core[1])-xPct(ins.core[0]))+'%;background:'+col+'"></div></div>';
+      row.addEventListener('click', function(){ showDetail(ins); });
+      rows.appendChild(row);
+    });
+  }
+  // filters
+  var cats=['all'].concat(Object.keys(CAT));
+  cats.forEach(function(c,i){ var b=document.createElement('button'); b.className='tk-opt'+(i===0?' is-on':''); b.type='button';
+    b.textContent=(c==='all'?'All':CAT[c].label);
+    b.addEventListener('click', function(){ filter=c; filterEl.querySelectorAll('.tk-opt').forEach(function(x){x.classList.remove('is-on');}); b.classList.add('is-on'); renderRows(); });
+    filterEl.appendChild(b); });
+  renderRows();
+
+  /* ── Pairing lab ── */
+  var selA=document.getElementById('pairA'), selB=document.getElementById('pairB');
+  INS.forEach(function(ins,i){ var o1=document.createElement('option'),o2=document.createElement('option');
+    o1.value=o2.value=i; o1.textContent=o2.textContent=ins.n; selA.appendChild(o1); selB.appendChild(o2); });
+  selA.value='0'; selB.value='14'; // Kick vs Pad by default
+  buildAxis(document.getElementById('pairAxis'));
+  function paintTrack(el, ins, col){ el.innerHTML='<div class="fr-bar" style="left:'+xPct(ins.lo)+'%;width:'+(xPct(ins.hi)-xPct(ins.lo))+'%;background:'+col+';opacity:.25"></div>'+
+    '<div class="fr-core" style="left:'+xPct(ins.core[0])+'%;width:'+(xPct(ins.core[1])-xPct(ins.core[0]))+'%;background:'+col+'"></div>'; }
+  function pairUpdate(){
+    var a=INS[+selA.value], b=INS[+selB.value];
+    paintTrack(document.getElementById('pairTrackA'), a, '#e8c420');
+    paintTrack(document.getElementById('pairTrackB'), b, '#5fc9b0');
+    var pa=document.getElementById('pairPlayA'), pb=document.getElementById('pairPlayB'), pboth=document.getElementById('pairPlayBoth');
+    if(pa) pa.onclick=function(){ band(a.lo,a.hi,1.6,0.16); };
+    if(pb) pb.onclick=function(){ band(b.lo,b.hi,1.6,0.16); };
+    if(pboth) pboth.onclick=function(){ band(a.lo,a.hi,1.8,0.13); band(b.lo,b.hi,1.8,0.13); };
+    var oLo=Math.max(a.core[0],b.core[0]), oHi=Math.min(a.core[1],b.core[1]);
+    var v=document.getElementById('pairVerdict');
+    var trackA=document.getElementById('pairTrackA'), trackB=document.getElementById('pairTrackB');
+    [trackA,trackB].forEach(function(t){ var old=t.querySelector('.pair-clash'); if(old)old.remove(); });
+    if(oLo<oHi){
+      [trackA,trackB].forEach(function(t){ var c=document.createElement('div'); c.className='pair-clash'; c.style.left=xPct(oLo)+'%'; c.style.width=(xPct(oHi)-xPct(oLo))+'%'; t.appendChild(c); });
+      var winner = (rank(a) >= rank(b)) ? a : b, loser = (winner===a)?b:a;
+      v.className='pair-verdict clash';
+      v.innerHTML='<div class="pair-verdict__h">⚠ They clash · '+fmt(oLo)+'–'+fmt(oHi)+'</div>'+
+        '<p>Both fight for <strong>'+fmt(oLo)+'–'+fmt(oHi)+'</strong>. Let <strong>'+winner.n+'</strong> own that band and make room on <strong>'+loser.n+'</strong>: '+
+        'cut '+fmt(oLo)+'–'+fmt(oHi)+' on it, or <strong>pan</strong> them apart, or move one an <strong>octave</strong>. '+
+        (oLo<120?'Low-end clash — also try <strong>sidechaining</strong> '+loser.n+' to '+winner.n+'.':'')+'</p>';
+    } else {
+      v.className='pair-verdict';
+      v.innerHTML='<div class="pair-verdict__h">✓ They pair naturally</div>'+
+        '<p><strong>'+a.n+'</strong> ('+fmt(a.core[0])+'–'+fmt(a.core[1])+') and <strong>'+b.n+'</strong> ('+fmt(b.core[0])+'–'+fmt(b.core[1])+') sit in different bands — they <strong>fill space</strong> instead of fighting. This is exactly the kind of pairing to build an arrangement from.</p>';
+    }
+  }
+  function rank(ins){ var r={vocal:5,bass:4,drums:3,guitar:2,keys:1,wind:2,strings:1}; return r[ins.c]||1; }
+  selA.addEventListener('change', pairUpdate); selB.addEventListener('change', pairUpdate);
+  pairUpdate();
+})();
+</script>
+
+</body>
+</html>

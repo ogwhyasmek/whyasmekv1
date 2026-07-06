@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Whyasmek's gaming world — single-player obsessions, retro classics, Steam Deck picks, and live on Twitch & YouTube.">
+  <meta property="og:title" content="Gaming — Whyasmek">
+  <meta property="og:url" content="https://whyasmek.digital/gaming.html">
+  <meta name="theme-color" content="#e8c420">
+  <title>Gaming — Whyasmek</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-47FCM78ST4');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+
+
+    /* ── HERO ── */
+    .page-hero {
+      min-height: 85vh; position: relative;
+      display: flex; align-items: flex-end;
+      padding: calc(var(--header-h) + 4rem) clamp(1.5rem, 6vw, 4rem) clamp(3rem, 8vh, 5rem);
+      overflow: hidden;
+    }
+    .page-hero__bg {
+      position: absolute; inset: 0;
+      background-image: url('/images/PC-rig-bg-img.webp');
+      background-size: cover; background-position: center;
+      filter: brightness(0.2) saturate(1.1);
+    }
+    .page-hero__bg::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 0% 100%, rgba(155,26,42,0.4) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(155,26,42,0.15) 0%, rgba(13,10,9,0.7) 55%);
+    }
+    /* Scanlines */
+    .page-hero__bg::before {
+      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.07) 3px, rgba(0,0,0,0.07) 4px);
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 140px; background: linear-gradient(to bottom, transparent, var(--void));
+      z-index: 3; pointer-events: none;
+    }
+    .page-hero__content { position: relative; z-index: 4; max-width: var(--container-w); margin-inline: auto; width: 100%; }
+
+    /* ── PHILOSOPHY ── */
+    .philosophy-section {
+      background: var(--surface-1); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .philosophy-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .philosophy-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem); align-items: center;
+    }
+    .philosophy-quote {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.05; letter-spacing: 0.02em; color: var(--bone);
+    }
+    .philosophy-quote .hl { color: var(--gold); }
+    .philosophy-body { display: flex; flex-direction: column; gap: 1.2rem; }
+    .philosophy-body p { font-family: var(--font-ui); font-size: 1rem; color: var(--text-secondary); line-height: 1.85; }
+    .philosophy-body strong { color: var(--bone); }
+
+    /* ── LIVE / STREAM SECTION ── */
+    .live-section {
+      background: var(--void); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2; overflow: hidden;
+    }
+    /* Crimson atmospheric glow */
+    .live-section::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(155,26,42,0.12) 0%, transparent 70%);
+    }
+    .live-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem,5vw,5rem); align-items: start; position: relative; z-index: 1;
+    }
+    .live-text { display: flex; flex-direction: column; gap: 1.4rem; }
+    .live-text h2 {
+      font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4.5rem);
+      line-height: 0.92; letter-spacing: 0.02em; color: var(--bone);
+    }
+    .live-text h2 span { color: var(--gold); }
+    .live-text p { font-family: var(--font-ui); font-size: 1rem; color: var(--text-secondary); line-height: 1.8; max-width: 440px; }
+    .live-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.5rem; }
+
+    /* Platform rows */
+    .live-platforms { display: flex; flex-direction: column; gap: 2px; margin-top: 1.5rem; }
+    .live-platform-row {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.2rem 1.4rem; display: flex; align-items: center; gap: 1.2rem;
+      text-decoration: none; position: relative; overflow: hidden;
+      transition: background 0.22s var(--ease), border-color 0.22s;
+    }
+    .live-platform-row::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--gold); transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.3s var(--ease);
+    }
+    .live-platform-row:hover { background: var(--surface-3); border-color: var(--border-bright); }
+    .live-platform-row:hover::before { transform: scaleY(1); }
+    .live-platform-icon { font-size: 1.5rem; color: var(--text-muted); flex-shrink: 0; transition: color 0.2s; }
+    .live-platform-row:hover .live-platform-icon { color: var(--gold); }
+    .live-platform-info { flex: 1; }
+    .live-platform-name { font-family: var(--font-display); font-size: 1.3rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1; }
+    .live-platform-sub { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.2rem; }
+    .live-arrow { color: var(--border-bright); transition: color 0.2s, transform 0.2s; }
+    .live-platform-row:hover .live-arrow { color: var(--gold); transform: translate(3px,-3px); }
+
+    /* Video embed col */
+    .live-video { display: flex; flex-direction: column; gap: 1.5rem; }
+    .video-wrapper {
+      position: relative; aspect-ratio: 16/9;
+      background: var(--surface-2); border: 1px solid var(--border); overflow: hidden;
+    }
+    .video-wrapper::before {
+      content: ''; position: absolute; inset: 0;
+      border: 1px solid var(--gold); opacity: 0.15; z-index: 1; pointer-events: none;
+    }
+    /* Gold corner accents */
+    .video-wrapper::after {
+      content: ''; position: absolute; top: 8px; left: 8px;
+      width: 20px; height: 20px;
+      border-top: 2px solid var(--gold); border-left: 2px solid var(--gold);
+      z-index: 2; pointer-events: none; opacity: 0.7;
+    }
+    .video-corner-br {
+      position: absolute; bottom: 8px; right: 8px;
+      width: 20px; height: 20px;
+      border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold);
+      z-index: 2; pointer-events: none; opacity: 0.7;
+    }
+    .video-wrapper iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* Steam CTA bar */
+    .steam-bar {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem 1.6rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .steam-bar-text { display: flex; align-items: center; gap: 1rem; }
+    .steam-bar-icon { font-size: 1.6rem; color: var(--gold); flex-shrink: 0; }
+    .steam-bar-copy { font-family: var(--font-ui); font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+    .steam-bar-copy strong { color: var(--bone); display: block; font-size: 1rem; }
+
+    /* ── GAME CARDS (hover reveal) ── */
+    .games-section {
+      background: var(--surface-1); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .games-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-top: 3rem;
+    }
+
+    .game-card {
+      position: relative;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: none;
+    }
+
+    /* Game image — hidden by default, revealed on hover */
+    .game-card__img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.3) saturate(0.8);
+      transform: scale(1.06);
+      transition: filter 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .game-card:hover .game-card__img {
+      filter: brightness(0.55) saturate(1.1);
+      transform: scale(1);
+    }
+
+    /* Dark overlay always present */
+    .game-card__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(13,10,9,0.85) 0%, rgba(13,10,9,0.4) 60%, transparent 100%);
+      transition: opacity 0.4s var(--ease);
+      z-index: 1;
+    }
+    .game-card:hover .game-card__overlay { opacity: 0.5; }
+
+    /* Content — always visible */
+    .game-card__content {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(1.2rem, 3vw, 2rem);
+    }
+
+    .game-card__genre {
+      font-family: var(--font-mono);
+      font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.4rem;
+      transition: color 0.25s;
+    }
+    .game-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+      letter-spacing: 0.03em; line-height: 1; color: var(--bone);
+      transition: color 0.25s;
+    }
+    .game-card:hover .game-card__title { color: var(--gold-bright); }
+
+    .game-card__note {
+      font-family: var(--font-ui); font-size: 0.85rem;
+      color: var(--text-secondary); line-height: 1.55; margin-top: 0.5rem;
+      max-width: 380px;
+      opacity: 0; transform: translateY(6px);
+      transition: opacity 0.35s var(--ease) 0.05s, transform 0.35s var(--ease) 0.05s;
+    }
+    .game-card:hover .game-card__note { opacity: 1; transform: translateY(0); }
+
+    /* Gold corner top-right */
+    .game-card::before {
+      content: ''; position: absolute; top: 10px; right: 10px;
+      width: 16px; height: 16px;
+      border-top: 1px solid var(--border-bright); border-right: 1px solid var(--border-bright);
+      z-index: 3; transition: border-color 0.3s;
+    }
+    .game-card:hover::before { border-color: var(--gold-dim); }
+
+    /* Anticipated badge */
+    .game-card--anticipated::after {
+      content: 'ANTICIPATED';
+      position: absolute; top: 12px; left: 12px; z-index: 3;
+      font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.18em;
+      color: var(--crimson-bright); border: 1px solid var(--crimson-dim);
+      padding: 3px 8px; border-radius: 2px;
+      background: rgba(13,10,9,0.7);
+    }
+    /* Placeholder card (no image) */
+    .game-card--ph { background: var(--surface-2); }
+    .game-card--ph .game-card__img { display: none; }
+
+    /* ── RETRO SECTION ── */
+    .retro-section {
+      background: var(--void); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2; overflow: hidden;
+    }
+    /* CRT scanlines decoration */
+    .retro-section::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 5px, rgba(232,196,32,0.012) 5px, rgba(232,196,32,0.012) 6px);
+    }
+
+    .retro-heading-wrap { margin-bottom: clamp(2.5rem,5vw,4rem); }
+
+    .retro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .retro-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.6rem 1.4rem;
+      position: relative; overflow: hidden;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      transition: background 0.25s var(--ease), border-color 0.25s;
+    }
+    .retro-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .retro-card:hover { background: var(--surface-3); border-color: var(--border-bright); }
+    .retro-card:hover::before { transform: scaleX(1); }
+
+    /* VHS-style number */
+    .retro-card__num {
+      font-family: var(--font-display); font-size: 3rem;
+      color: var(--border-bright); line-height: 1;
+      transition: color 0.25s;
+    }
+    .retro-card:hover .retro-card__num { color: var(--gold); }
+    .retro-card__title {
+      font-family: var(--font-display); font-size: 1.15rem;
+      color: var(--bone); letter-spacing: 0.04em; line-height: 1.1;
+    }
+    .retro-card__year {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .retro-card__tag {
+      font-family: var(--font-mono); font-size: 0.52rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .retro-card__note {
+      font-family: var(--font-ui); font-size: 0.8rem;
+      color: var(--text-secondary); line-height: 1.5;
+    }
+    .retro-card__note strong { color: var(--bone); }
+    .retro-card__warn {
+      font-family: var(--font-mono); font-size: 0.52rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson-bright);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .retro-card__arrow {
+      font-family: var(--font-mono); font-size: 0.55rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dim);
+      margin-top: auto; padding-top: 0.5rem;
+    }
+    .retro-card:hover .retro-card__arrow { color: var(--gold); }
+    .retro-card__cover {
+      width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
+      border: 1px solid var(--border); margin-bottom: 0.6rem;
+      filter: brightness(0.82) saturate(0.92); transition: filter 0.3s var(--ease);
+    }
+    .retro-card:hover .retro-card__cover { filter: brightness(1) saturate(1.05); }
+
+    /* ── STEAM DECK TOP 10 ── */
+    .deck-section {
+      background: var(--surface-1); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .deck-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+
+    .deck-intro {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem,6vw,6rem); align-items: start;
+      margin-bottom: clamp(3rem,6vw,5rem);
+    }
+    .deck-intro-text p { font-family: var(--font-ui); font-size: 1rem; color: var(--text-secondary); line-height: 1.85; margin-top: 1rem; }
+    .deck-intro-text strong { color: var(--bone); }
+    .deck-steam-cta {
+      background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--gold);
+      padding: 1.6rem;
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .deck-steam-cta p { font-family: var(--font-ui); font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+    .deck-steam-cta strong { color: var(--bone); font-size: 1rem; display: block; margin-bottom: 0.2rem; }
+
+    /* Numbered list */
+    .deck-list {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+    }
+    .deck-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.4rem 1.6rem;
+      display: flex; align-items: center; gap: 1.2rem;
+      position: relative; overflow: hidden;
+      transition: background 0.22s var(--ease), border-color 0.22s;
+    }
+    .deck-item::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, var(--crimson), var(--gold));
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.3s var(--ease);
+    }
+    .deck-item:hover { background: var(--surface-3); border-color: var(--border-bright); }
+    .deck-item:hover::before { transform: scaleY(1); }
+    .deck-item__num {
+      font-family: var(--font-display); font-size: 2.8rem;
+      color: var(--border-bright); line-height: 1; flex-shrink: 0;
+      min-width: 2.5rem; text-align: center;
+      transition: color 0.25s;
+    }
+    .deck-item:hover .deck-item__num { color: var(--gold); }
+    .deck-item__info { display: flex; flex-direction: column; gap: 0.2rem; }
+    .deck-item__title {
+      font-family: var(--font-display); font-size: 1.3rem;
+      color: var(--bone); letter-spacing: 0.03em; line-height: 1;
+      transition: color 0.25s;
+    }
+    .deck-item:hover .deck-item__title { color: var(--gold); }
+    .deck-item__genre {
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .deck-item__cover {
+      width: 46px; height: 60px; object-fit: cover; flex-shrink: 0;
+      border: 1px solid var(--border); border-radius: 2px;
+      filter: brightness(0.85) saturate(0.92); transition: filter 0.25s var(--ease);
+    }
+    .deck-item:hover .deck-item__cover { filter: brightness(1) saturate(1.05); }
+
+    /* ── ABANDONWARE STRIP ── */
+    .abandon-strip {
+      background: var(--void); border-top: 1px solid var(--border);
+      padding-block: clamp(2.5rem,5vw,4rem);
+      position: relative; z-index: 2; overflow: hidden;
+    }
+    .abandon-strip::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(155,26,42,0.06) 30%, rgba(232,196,32,0.04) 60%, transparent);
+      animation: stripShimmer 6s ease-in-out infinite alternate;
+    }
+    @keyframes stripShimmer {
+      from { opacity: 0.5; transform: translateX(-5%); }
+      to   { opacity: 1;   transform: translateX(5%); }
+    }
+    .abandon-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap; position: relative; z-index: 1;
+    }
+    .abandon-copy h3 { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,3rem); letter-spacing: 0.03em; color: var(--bone); line-height: 1; }
+    .abandon-copy h3 span { color: var(--gold); }
+    .abandon-copy p { font-family: var(--font-ui); font-size: 0.92rem; color: var(--text-secondary); max-width: 480px; line-height: 1.6; margin-top: 0.4rem; }
+
+    /* ── SECTION RULE ── */
+    .section-rule { height: 1px; background: var(--border); position: relative; overflow: hidden; z-index: 2; }
+    .section-rule::before {
+      content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 60px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      animation: ruleSlide 4s ease-in-out infinite;
+    }
+    @keyframes ruleSlide {
+      0%,100% { transform: translateX(0); opacity: 1; }
+      50%      { transform: translateX(140px); opacity: 0.6; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .retro-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .philosophy-inner { grid-template-columns: 1fr; }
+      .live-inner { grid-template-columns: 1fr; }
+      .deck-intro { grid-template-columns: 1fr; }
+      .deck-list { grid-template-columns: 1fr; }
+      .abandon-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 700px) {
+      .games-grid { grid-template-columns: 1fr; }
+      .retro-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .retro-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="site-header" data-site-header>
+    <a href="/index.html" class="logo-link" aria-label="Whyasmek Home">
+      <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+      <span class="logo-wordmark">WHY<span class="accent-gold">A</span>SME<span class="accent-red">K</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/index.html"     class="nav-link">Home</a></li>
+        <li><a href="/about.html"     class="nav-link">About</a></li>
+        <li><a href="/gaming.html"    class="nav-link" aria-current="page" style="color:var(--gold);">Gaming</a></li>
+        <li><a href="/music.html"     class="nav-link">Music</a></li>
+        <li><a href="/gallery.html"   class="nav-link">Gallery</a></li>
+        <li><a href="/blog.html"      class="nav-link">Blog</a></li>
+        <li><a href="/resources.html" class="nav-link">Resources</a></li>
+        <li><a href="/contact.html"   class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════ -->
+    <section class="page-hero" aria-label="Gaming hero">
+      <div class="page-hero__bg" aria-hidden="true"></div>
+      <div class="page-hero__content">
+        <p class="hero-eyebrow fade-in">Single Player · No Compromise</p>
+        <h1 class="t-display-xl fade-in fade-in-delay-1">GAMING</h1>
+        <p class="t-body-lg fade-in fade-in-delay-2" style="max-width:500px; margin-top:1.5rem; color:var(--text-secondary);">
+          No online lobbies. No battle passes. Just me, a story, and a world I can get lost in.
+        </p>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         PHILOSOPHY
+    ════════════════════════════════════════ -->
+    <section class="philosophy-section" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="philosophy-inner">
+          <div class="fade-in">
+            <p class="section-label">The Mindset</p>
+            <h2 class="philosophy-quote" id="philosophy-heading">
+              Single<br>Player.<br>
+              <span class="hl">No</span><br>Compromise.
+            </h2>
+          </div>
+          <div class="philosophy-body fade-in fade-in-delay-1">
+            <p>
+              I'm a lover of single-player games. <strong>No online lobbies, no battle passes</strong> —
+              just me, a story, and a world I can get completely lost in for hours.
+              There's something about a game designed for a solo experience that hits different.
+              You're not performing for anyone. It's just you and the world.
+            </p>
+            <p>
+              I'm a <strong>straight-up Resident Evil cultist.</strong> The whole series.
+              The classics, the remakes, the ones people argue about — I've played them all
+              and I'll defend most of them. RE is the franchise that made me realize games
+              could be genuinely terrifying and still be impossible to put down.
+            </p>
+            <p>
+              Beyond survival horror I gravitate toward games with real stakes, real atmosphere,
+              and mechanics that respect your time. When a game earns it,
+              I'll play it until the sun comes up.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         LIVE — STREAM / YOUTUBE / STEAM
+    ════════════════════════════════════════ -->
+    <section class="live-section" aria-labelledby="live-heading">
+      <div class="container">
+        <div class="live-inner">
+
+          <!-- Left: copy + platform CTAs -->
+          <div class="live-text fade-in">
+            <p class="section-label">Catch Me Live</p>
+            <h2 id="live-heading">
+              Watch the<br><span>Session.</span>
+            </h2>
+            <p>
+              Gaming sessions, late-night runs, and everything in between — streaming live on Twitch
+              and uploaded to YouTube. No highlight reels, no edits. Just the real thing as it happens.
+              Pull up, drop a comment, and vibe.
+            </p>
+            <p style="font-family:var(--font-mono); font-size:0.66rem; letter-spacing:0.1em; color:var(--bone); display:inline-flex; align-items:center; gap:8px;">
+              <ion-icon name="calendar-outline" style="color:var(--gold); font-size:1rem;" aria-hidden="true"></ion-icon>
+              <span><strong style="color:var(--gold-bright);">Mon · Wed · Fri</strong> — 5:30–6:15 AM PST</span>
+            </p>
+            <div class="live-ctas">
+              <a href="https://www.twitch.tv/whyasmek" target="_blank" rel="noopener" class="btn btn-crimson">
+                <ion-icon name="logo-twitch"></ion-icon> Follow on Twitch
+              </a>
+              <a href="https://www.youtube.com/@whyasmek" target="_blank" rel="noopener" class="btn btn-gold">
+                <ion-icon name="logo-youtube"></ion-icon> Subscribe on YouTube
+              </a>
+            </div>
+
+            <div class="live-platforms">
+              <a href="https://www.twitch.tv/whyasmek" target="_blank" rel="noopener" class="live-platform-row" aria-label="Follow on Twitch">
+                <ion-icon name="logo-twitch" class="live-platform-icon" aria-hidden="true"></ion-icon>
+                <div class="live-platform-info">
+                  <p class="live-platform-name">Twitch</p>
+                  <p class="live-platform-sub">Live gaming sessions · Follow to get notified</p>
+                </div>
+                <svg class="live-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+              <a href="https://www.youtube.com/@whyasmek" target="_blank" rel="noopener" class="live-platform-row" aria-label="Subscribe on YouTube">
+                <ion-icon name="logo-youtube" class="live-platform-icon" aria-hidden="true"></ion-icon>
+                <div class="live-platform-info">
+                  <p class="live-platform-name">YouTube</p>
+                  <p class="live-platform-sub">VODs, uploads &amp; highlights · Subscribe</p>
+                </div>
+                <svg class="live-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: YouTube embed + Steam CTA -->
+          <div class="live-video fade-in fade-in-delay-1">
+            <div class="live-badge" style="margin-bottom:0.5rem;"><span class="live-dot"></span>Latest Upload</div>
+            <div class="video-wrapper">
+              <div class="video-corner-br" aria-hidden="true"></div>
+              <iframe
+                src="https://www.youtube.com/embed/nVEEmXQM6N4"
+                title="Whyasmek — Latest Gaming Upload"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <!-- Steam CTA -->
+            <div class="steam-bar">
+              <div class="steam-bar-text">
+                <ion-icon name="game-controller-outline" class="steam-bar-icon" aria-hidden="true"></ion-icon>
+                <div class="steam-bar-copy">
+                  <strong>Find me on Steam</strong>
+                  Add me — always down to see what other people are playing.
+                </div>
+              </div>
+              <a href="https://steamcommunity.com/id/whyasmek" target="_blank" rel="noopener" class="btn btn-ghost" style="flex-shrink:0;">
+                Add on Steam →
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         BEAT RUSH SERIES
+    ════════════════════════════════════════ -->
+    <section class="beat-rush-strip" aria-labelledby="beatrush-heading" style="background:var(--surface-1); padding-block:clamp(3.5rem,7vw,5.5rem); position:relative; z-index:2;">
+      <div class="container">
+        <div class="fade-in" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;">
+          <div style="max-width:600px;">
+            <p class="section-label">Back in the Streaming Chair</p>
+            <h2 class="t-display-md" id="beatrush-heading" style="margin-top:0.4rem;">The <span class="text-gold">Beat Rush Series.</span></h2>
+            <p class="t-body" style="color:var(--text-secondary); margin-top:0.8rem; line-height:1.85;">
+              I haven't been streaming games lately — I'd rather play single-player on the couch with the Steam Deck. So Beat Rush is what's getting me back in the chair: a quick beat in 20–30 minutes before work, Mon / Wed / Fri at 5:30 AM PST, the whole process captured live.
+            </p>
+          </div>
+          <a href="/beat-rush.html" class="btn btn-gold" style="flex-shrink:0;">Learn About Beat Rush →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         CURRENT GAMES — CARD GRID (hover reveal)
+    ════════════════════════════════════════ -->
+    <section class="games-section" aria-labelledby="games-heading">
+      <div class="container">
+        <div class="fade-in">
+          <p class="section-label">Current Rotation</p>
+          <h2 class="t-display-lg" id="games-heading">In <span class="text-gold">Rotation.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:520px; margin-top:1rem;">
+            What's getting hours right now. Single-player, no compromise — the worlds I'm living in.
+          </p>
+        </div>
+
+        <div class="games-grid">
+
+          <!-- Resident Evil Requiem -->
+          <div class="game-card fade-in">
+            <img src="/images/Game-cover-art/Resident-evil-requiem-cover-art.webp" alt="Resident Evil Requiem cover art" class="game-card__img" loading="lazy" decoding="async">
+            <div class="game-card__overlay"></div>
+            <div class="game-card__content">
+              <span class="game-card__genre">Survival Horror</span>
+              <h3 class="game-card__title">Resident Evil: Requiem</h3>
+              <p class="game-card__note">The series has my permanent loyalty — every entry, every remake. Requiem sits right at the top of the rotation.</p>
+            </div>
+          </div>
+
+          <!-- 007: First Light -->
+          <div class="game-card fade-in">
+            <img src="/images/Game-cover-art/007-first-light_cover_art.webp" alt="007: First Light cover art" class="game-card__img" loading="lazy" decoding="async">
+            <div class="game-card__overlay"></div>
+            <div class="game-card__content">
+              <span class="game-card__genre">Action Adventure</span>
+              <h3 class="game-card__title">007: First Light</h3>
+              <p class="game-card__note">A young Bond origin story from IO Interactive — a proper single-player 007, exactly the kind of game I love to live in.</p>
+            </div>
+          </div>
+
+          <!-- Undying -->
+          <div class="game-card fade-in">
+            <img src="/images/Game-cover-art/Undying-cover-art.webp" alt="Undying cover art" class="game-card__img" loading="lazy" decoding="async">
+            <div class="game-card__overlay"></div>
+            <div class="game-card__content">
+              <span class="game-card__genre">Survival</span>
+              <h3 class="game-card__title">Undying</h3>
+              <p class="game-card__note">A survival game where you play as a zombie mother protecting her son. The concept alone has me locked in.</p>
+            </div>
+          </div>
+
+          <!-- Zelda: Ocarina of Time -->
+          <div class="game-card fade-in">
+            <img src="/images/Game-cover-art/Zelda-Ocarina-of-Time_cover_art.webp" alt="The Legend of Zelda: Ocarina of Time cover art" class="game-card__img" loading="lazy" decoding="async">
+            <div class="game-card__overlay"></div>
+            <div class="game-card__content">
+              <span class="game-card__genre">Action Adventure</span>
+              <h3 class="game-card__title">Zelda: Ocarina of Time</h3>
+              <p class="game-card__note">The one that shaped how I think about games. Running it back on the Deck — still flawless.</p>
+            </div>
+          </div>
+
+          <!-- Zelda: Twilight Princess -->
+          <div class="game-card fade-in">
+            <img src="/images/Game-cover-art/Zelda-twilight-princess_cover_art.webp" alt="The Legend of Zelda: Twilight Princess cover art" class="game-card__img" loading="lazy" decoding="async">
+            <div class="game-card__overlay"></div>
+            <div class="game-card__content">
+              <span class="game-card__genre">Action Adventure</span>
+              <h3 class="game-card__title">Zelda: Twilight Princess</h3>
+              <p class="game-card__note">Darker, moodier Hyrule — Zelda the way I like it. Always finds its way back into the rotation.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Game reviews CTA → Blog -->
+        <div class="fade-in" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; margin-top:2px; padding:1.6rem 2rem; background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--gold);">
+          <div>
+            <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em; line-height:1;">Want the long-form takes?</p>
+            <p class="t-body" style="color:var(--text-secondary); margin-top:0.3rem;">Full game reviews and write-ups live on the blog.</p>
+          </div>
+          <a href="/blog.html#game-reviews" class="btn btn-gold">Read Game Reviews →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         RETRO GAMES
+    ════════════════════════════════════════ -->
+    <section class="retro-section" aria-labelledby="retro-heading">
+      <div class="container">
+        <div class="retro-heading-wrap fade-in">
+          <p class="section-label">Old School</p>
+          <h2 class="t-display-lg" id="retro-heading">Retro <span class="text-gold">Classics.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:540px; margin-top:1rem;">
+            These are the games that shaped how I think about gaming. Some of the best times I ever had
+            in front of a screen. Old doesn't mean done.
+          </p>
+        </div>
+
+        <div class="retro-grid">
+
+          <!-- Scarface — remaster w/ modern controller support, Google Drive build -->
+          <a class="retro-card fade-in" href="https://drive.google.com/drive/folders/1WcSLh_K7dT7OgM2fOo_e1IEv3AfP2Ayg" target="_blank" rel="noopener">
+            <img class="retro-card__cover" src="/images/Game-cover-art/Scarface-The-World-Is-Yours-cover-art.webp" alt="Scarface: The World Is Yours cover art" loading="lazy">
+            <span class="retro-card__num" aria-hidden="true">01</span>
+            <h3 class="retro-card__title">Scarface: The World Is Yours</h3>
+            <span class="retro-card__year">2006 · Action</span>
+            <span class="retro-card__tag"><ion-icon name="game-controller-outline" aria-hidden="true"></ion-icon> Remaster · Modern Controller Support</span>
+            <p class="retro-card__note">Packaged build with modern controller support — runs on current Windows. Grab it from the Drive folder.</p>
+            <span class="retro-card__arrow">Get the build →</span>
+          </a>
+
+          <!-- The Godfather (Part I) — disclaimer -->
+          <a class="retro-card fade-in fade-in-delay-1" href="/resources.html">
+            <span class="retro-card__num" aria-hidden="true">02</span>
+            <h3 class="retro-card__title">The Godfather (Part I)</h3>
+            <span class="retro-card__year">2006 · Action / Open World</span>
+            <span class="retro-card__warn"><ion-icon name="warning-outline" aria-hidden="true"></ion-icon> Known Issues</span>
+            <p class="retro-card__note"><strong>Disclaimer:</strong> the PC release is finicky on modern systems — needs a no-CD/community patch and compatibility mode. Expect audio stutter and occasional crashes on save. Setup notes in Resources.</p>
+            <span class="retro-card__arrow">Setup on Resources →</span>
+          </a>
+
+          <!-- The Godfather Part II — disclaimer -->
+          <a class="retro-card fade-in fade-in-delay-2" href="/resources.html">
+            <img class="retro-card__cover" src="/images/Game-cover-art/The-Godfather-II_cover_art.webp" alt="The Godfather Part II cover art" loading="lazy">
+            <span class="retro-card__num" aria-hidden="true">03</span>
+            <h3 class="retro-card__title">The Godfather Part II</h3>
+            <span class="retro-card__year">2009 · Strategy / Action</span>
+            <span class="retro-card__warn"><ion-icon name="warning-outline" aria-hidden="true"></ion-icon> Known Issues</span>
+            <p class="retro-card__note"><strong>Disclaimer:</strong> 60Hz lock and controller-mapping quirks on modern hardware. Playable with a community patch; cutscenes can desync. Full setup notes in Resources.</p>
+            <span class="retro-card__arrow">Setup on Resources →</span>
+          </a>
+
+          <a class="retro-card fade-in fade-in-delay-3" href="/resources.html">
+            <img class="retro-card__cover" src="/images/Game-cover-art/Skate-3_cover_art.webp" alt="Skate 3 cover art" loading="lazy">
+            <span class="retro-card__num" aria-hidden="true">04</span>
+            <h3 class="retro-card__title">Skate 3</h3>
+            <span class="retro-card__year">2010 · Sports</span>
+            <span class="retro-card__arrow">Find it on Resources →</span>
+          </a>
+
+          <a class="retro-card fade-in" href="/resources.html">
+            <img class="retro-card__cover" src="/images/Game-cover-art/NFS-Underground-2_cover_art.webp" alt="Need for Speed Underground 2 cover art" loading="lazy">
+            <span class="retro-card__num" aria-hidden="true">05</span>
+            <h3 class="retro-card__title">NFS Underground 2</h3>
+            <span class="retro-card__year">2004 · Racing</span>
+            <span class="retro-card__arrow">Find it on Resources →</span>
+          </a>
+
+          <a class="retro-card fade-in fade-in-delay-1" href="/resources.html">
+            <img class="retro-card__cover" src="/images/Game-cover-art/NFS%20Most%20Wanted_cover_art.webp" alt="Need for Speed Most Wanted cover art" loading="lazy">
+            <span class="retro-card__num" aria-hidden="true">06</span>
+            <h3 class="retro-card__title">NFS Most Wanted</h3>
+            <span class="retro-card__year">2005 · Racing</span>
+            <span class="retro-card__arrow">Find it on Resources →</span>
+          </a>
+
+          <a class="retro-card fade-in fade-in-delay-2" href="/resources.html">
+            <img class="retro-card__cover" src="/images/Game-cover-art/Zelda-Ocarina-of-Time_cover_art.webp" alt="The Legend of Zelda: Ocarina of Time cover art" loading="lazy">
+            <span class="retro-card__num" aria-hidden="true">07</span>
+            <h3 class="retro-card__title">Zelda: Ocarina of Time</h3>
+            <span class="retro-card__year">1998 · Action Adventure</span>
+            <span class="retro-card__tag"><ion-icon name="hardware-chip-outline" aria-hidden="true"></ion-icon> Zelda 64 Decompilation</span>
+            <span class="retro-card__arrow">Find it on Resources →</span>
+          </a>
+
+          <a class="retro-card fade-in fade-in-delay-3" href="/resources.html">
+            <img class="retro-card__cover" src="/images/Game-cover-art/Marc-Ecko%27s-Getting-Up_cover_art.webp" alt="Marc Ecko's Getting Up cover art" loading="lazy">
+            <span class="retro-card__num" aria-hidden="true">08</span>
+            <h3 class="retro-card__title">Marc Ecko's Getting Up</h3>
+            <span class="retro-card__year">2006 · Action</span>
+            <span class="retro-card__arrow">Find it on Resources →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         STEAM DECK — TOP 10
+    ════════════════════════════════════════ -->
+    <section class="deck-section" aria-labelledby="deck-heading">
+      <div class="container">
+
+        <div class="deck-intro fade-in">
+          <div class="deck-intro-text">
+            <p class="section-label">Portable Gaming</p>
+            <h2 class="t-display-lg" id="deck-heading">Top 10 for the <span class="text-gold">Deck.</span></h2>
+            <p>
+              The Steam Deck changed how I game. <strong>A full PC library in your hands</strong> — it's not a compromise,
+              it's a different kind of freedom. These are the 10 games I'd load on it right now.
+            </p>
+          </div>
+          <div class="deck-steam-cta">
+            <div>
+              <strong>Find me on Steam</strong>
+              <p>Add me and see what I'm actually running. Always down to compare libraries and hear what people are playing.</p>
+            </div>
+            <div style="border-top:1px solid var(--border); padding-top:0.9rem;">
+              <strong>Join "Why This Game"</strong>
+              <p>My Steam group for game picks and recommendations — pull up and argue about what's actually worth playing.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://steamcommunity.com/id/whyasmek" target="_blank" rel="noopener" class="btn btn-gold">
+                <ion-icon name="game-controller-outline"></ion-icon> Add on Steam
+              </a>
+              <a href="https://steamcommunity.com/groups/whythisgame" target="_blank" rel="noopener" class="btn btn-ghost">
+                Why This Game Group →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-list fade-in">
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">01</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/Cyperpunk2077-cover-art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Cyberpunk 2077</span>
+              <span class="deck-item__genre">Open World RPG</span>
+            </div>
+          </div>
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">02</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/elden-ring-cover-art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Elden Ring</span>
+              <span class="deck-item__genre">Action RPG</span>
+            </div>
+          </div>
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">03</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/Pragmata-game-cover-art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Pragmata</span>
+              <span class="deck-item__genre">Sci-Fi Action · Anticipated</span>
+            </div>
+          </div>
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">04</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/Resident-evil-requiem-cover-art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Resident Evil Requiem</span>
+              <span class="deck-item__genre">Survival Horror · Anticipated</span>
+            </div>
+          </div>
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">05</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/hogwarts-legacy_cover_art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Hogwarts Legacy</span>
+              <span class="deck-item__genre">Action RPG</span>
+            </div>
+          </div>
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">06</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/Undying-cover-art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Undying</span>
+              <span class="deck-item__genre">Survival</span>
+            </div>
+          </div>
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">07</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/Halo-MCC_cover_art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Halo: MCC</span>
+              <span class="deck-item__genre">FPS / Campaign</span>
+            </div>
+          </div>
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">08</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/Marvel-Spider-Man-cover-art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Spider-Man Remastered</span>
+              <span class="deck-item__genre">Action Adventure</span>
+            </div>
+          </div>
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">09</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/Resident%20Evil%204_cover_art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Resident Evil 4</span>
+              <span class="deck-item__genre">Survival Horror</span>
+            </div>
+          </div>
+
+          <div class="deck-item">
+            <span class="deck-item__num" aria-hidden="true">10</span>
+            <img class="deck-item__cover" src="/images/Game-cover-art/Resident-Evil-7-game-cover-art.webp" alt="" loading="lazy">
+            <div class="deck-item__info">
+              <span class="deck-item__title">Resident Evil 7</span>
+              <span class="deck-item__genre">Survival Horror</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         ABANDONWARE STRIP
+    ════════════════════════════════════════ -->
+    <section class="abandon-strip" aria-label="Abandonware callout">
+      <div class="container">
+        <div class="abandon-inner">
+          <div class="abandon-copy">
+            <p class="section-label">Old Games</p>
+            <h3><span>Old games</span> deserve a second life.</h3>
+            <p>Some of the best games ever made aren't on any storefront. There are ways to fix that.</p>
+          </div>
+          <a href="/resources.html" class="btn btn-ghost" style="flex-shrink:0;">Find Them on Resources →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-wordmark">WHY<span style="color:var(--gold)">A</span>SME<span style="color:var(--crimson-bright)">K</span></span>
+        <p class="footer-tagline">Play. Laugh. Repeat.<br>A digital space fueled by pure passion and creativity.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Find Me Online</h4>
+        <ul class="social-links">
+          <li><a href="https://discord.gg/8yQym9S" class="social-link" target="_blank" rel="noopener" aria-label="Discord"><ion-icon name="logo-discord"></ion-icon></a></li>
+          <li><a href="https://www.twitch.tv/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="Twitch"><ion-icon name="logo-twitch"></ion-icon></a></li>
+          <li><a href="https://www.youtube.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a></li>
+          <li><a href="https://instagram.com/whyasmek/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="https://soundcloud.com/why-asmek" class="social-link" target="_blank" rel="noopener" aria-label="SoundCloud">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
+              <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+            </svg>
+          </a></li>
+          <li><a href="https://www.tiktok.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a></li>
+          <li><a href="https://x.com/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 WHYASMEK. ALL RIGHTS RESERVED.</p>
+      <p class="footer-copy" style="color:var(--gold);">PLAY. LAUGH. REPEAT.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // ── CURSOR ──
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+    document.querySelectorAll('a, button, .game-card, .retro-card, .deck-item').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+
+    // ── FADE-IN OBSERVER ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script src="/js/whyasmek-ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Whyasmek — Los Angeles digital creator. Gaming, music production, and street photography.">
+  <meta property="og:title" content="About — Whyasmek">
+  <meta property="og:url" content="https://whyasmek.digital/about.html">
+  <meta name="theme-color" content="#e8c420">
+  <title>About — Whyasmek</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-47FCM78ST4');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+
+
+    /* ── HERO ── */
+    .about-hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--header-h);
+    }
+    .hero-left {
+      background: var(--void);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 6vh, 5rem);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      top: 0; right: -40px; bottom: 0;
+      width: 80px;
+      background: var(--void);
+      clip-path: polygon(0 0, 30% 0, 100% 100%, 0 100%);
+      z-index: 5;
+    }
+    .hero-right {
+      background: var(--surface-1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-waveform {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 3rem;
+      overflow: hidden;
+    }
+    .waveform-bar {
+      flex: 1;
+      max-width: 6px;
+      background: var(--gold);
+      border-radius: 2px 2px 0 0;
+      opacity: 0.15;
+      transform-origin: bottom center;
+      animation: waveAnim var(--dur) ease-in-out infinite alternate;
+    }
+    @keyframes waveAnim {
+      from { transform: scaleY(0.06); opacity: 0.08; }
+      to   { transform: scaleY(1);    opacity: 0.35; }
+    }
+    .hero-right-overlay {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 100%, rgba(155,26,42,0.3) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(13,10,9,0.8) 0%, transparent 60%);
+      z-index: 1;
+    }
+    .hero-right-letter {
+      position: relative; z-index: 2;
+      font-family: var(--font-display);
+      font-size: clamp(14rem, 22vw, 22rem);
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(232,196,32,0.18);
+      user-select: none; pointer-events: none;
+    }
+    .hero-stats-overlay {
+      position: absolute;
+      bottom: clamp(2rem, 4vh, 3.5rem);
+      right: clamp(1.5rem, 3vw, 2.5rem);
+      z-index: 3;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 1.2rem;
+    }
+    .hero-stat { text-align: right; }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      color: var(--gold);
+      line-height: 1; display: block;
+    }
+    .hero-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .about-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--bone);
+      margin-bottom: 1.8rem;
+    }
+    .about-hero-title .accent { color: var(--gold); }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2rem; }
+    .hero-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+    .hero-tag--active { color: var(--gold); border-color: var(--gold-dim); }
+    .hero-intro {
+      font-family: var(--font-ui);
+      font-size: clamp(0.88rem, 1.3vw, 1rem);
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 420px;
+    }
+
+    /* ── ORIGIN / BIO ── */
+    .origin-section {
+      background: var(--surface-1);
+      padding-block: clamp(4rem, 8vw, 7rem);
+      position: relative; z-index: 2;
+    }
+    .origin-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .origin-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .origin-label-col { position: sticky; top: calc(var(--header-h) + 2rem); }
+    .origin-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--bone);
+      margin-bottom: 1.5rem;
+    }
+    .origin-title span { color: var(--gold); display: block; }
+    .origin-content p {
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+      max-width: 600px;
+    }
+    .origin-content p:last-of-type { margin-bottom: 2rem; }
+    .origin-content strong { color: var(--bone); font-weight: 700; }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; margin-bottom: 2.5rem; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 99px; top: 10px; bottom: -24px;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      padding-top: 0.15rem;
+      text-align: right;
+      padding-right: 1.5rem;
+    }
+    .timeline-body { position: relative; padding-bottom: 2rem; }
+    .timeline-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border-bright);
+      position: absolute;
+      left: calc(-1.5rem - 4px); top: 0.2rem;
+      transition: background 0.2s;
+    }
+    .timeline-item:hover .timeline-dot { background: var(--gold); }
+
+    /* ── PASSIONS ── */
+    .passions-section {
+      background: var(--void);
+      padding-block: clamp(4rem, 8vw, 7rem);
+      position: relative; z-index: 2;
+    }
+    .passions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 3rem;
+    }
+    .passion-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; gap: 0.8rem;
+      transition: background 0.3s var(--ease), border-color 0.3s;
+    }
+    .passion-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .passion-card:hover { background: var(--surface-3); border-color: var(--border-bright); }
+    .passion-card:hover::before { transform: scaleX(1); }
+    .passion-num {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--border-bright);
+      line-height: 1; display: block;
+      transition: color 0.3s;
+    }
+    .passion-card:hover .passion-num { color: var(--gold); }
+    .passion-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--bone);
+      letter-spacing: 0.03em; line-height: 1;
+    }
+    .passion-desc {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+    .passion-link {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-top: auto; padding-top: 1rem;
+      transition: color 0.2s;
+    }
+    .passion-card:hover .passion-link { color: var(--gold); }
+
+    /* ── FIND ME ── */
+    .findme-section {
+      background: var(--surface-1);
+      padding-block: clamp(4rem, 8vw, 7rem);
+      position: relative; z-index: 2;
+    }
+    .findme-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .findme-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+    }
+    .findme-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 0.9; color: var(--bone); margin-bottom: 1rem;
+    }
+    .findme-text p {
+      font-family: var(--font-ui);
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.8; max-width: 400px; margin-bottom: 1.5rem;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .social-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none;
+      transition: background 0.22s var(--ease), border-color 0.22s;
+      position: relative; overflow: hidden;
+    }
+    .social-row::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--gold);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.3s var(--ease);
+    }
+    .social-row:hover { background: var(--surface-3); border-color: var(--border-bright); }
+    .social-row:hover::before { transform: scaleY(1); }
+    .social-row-icon {
+      font-size: 1.3rem; color: var(--text-muted);
+      flex-shrink: 0; transition: color 0.2s;
+      width: 1.3rem; display: flex; align-items: center; justify-content: center;
+    }
+    .social-row:hover .social-row-icon { color: var(--gold); }
+    .social-row-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--bone);
+      letter-spacing: 0.04em; line-height: 1;
+    }
+
+    /* ── SECTION RULE ── */
+    .section-rule {
+      height: 1px; background: var(--border);
+      position: relative; overflow: hidden; z-index: 2;
+    }
+    .section-rule::before {
+      content: '';
+      position: absolute; left: 0; top: 0;
+      height: 100%; width: 60px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      animation: ruleSlide 4s ease-in-out infinite;
+    }
+    @keyframes ruleSlide {
+      0%,100% { transform: translateX(0); opacity: 1; }
+      50%      { transform: translateX(140px); opacity: 0.6; }
+    }
+
+    /* ── HISTORY OF ASMEK ── */
+    .history-section {
+      background: var(--void);
+      padding-block: clamp(4rem, 8vw, 7rem);
+      position: relative; z-index: 2;
+    }
+    .history-inner {
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: clamp(2rem, 5vw, 5rem); align-items: start;
+    }
+    .history-deco {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.9;
+      letter-spacing: 0.02em; color: var(--bone);
+    }
+    .history-deco .text-gold { color: var(--gold); }
+    .history-body p {
+      font-family: var(--font-ui);
+      font-size: clamp(1rem, 1.4vw, 1.18rem);
+      color: var(--text-secondary); line-height: 1.95; max-width: 640px;
+    }
+    .history-body strong { color: var(--bone); font-weight: 700; }
+    .history-body .pullword { color: var(--gold); font-style: italic; }
+
+    /* ── GEAR & PC BUILD SPECS ── */
+    .specs-section {
+      background: var(--surface-1);
+      padding-block: clamp(4rem, 8vw, 7rem);
+      position: relative; z-index: 2;
+    }
+    .specs-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .specs-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px; margin-top: clamp(2.5rem, 5vw, 4rem);
+    }
+    .spec-group {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: clamp(1.8rem, 3vw, 2.5rem);
+    }
+    .spec-group__title {
+      font-family: var(--font-display); font-size: 1.7rem;
+      color: var(--bone); letter-spacing: 0.04em; margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .spec-group__title ion-icon { color: var(--gold); font-size: 1.4rem; }
+    .spec-row {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.8rem 0; border-bottom: 1px solid var(--border);
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-row__label {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-muted); flex-shrink: 0; padding-top: 0.25rem;
+    }
+    .spec-row__value {
+      font-family: var(--font-ui); font-size: 0.96rem;
+      color: var(--bone); text-align: right;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .about-hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { min-height: 60vh; padding-top: 3rem; }
+      .hero-left::after { display: none; }
+      .hero-right { min-height: 260px; }
+      .hero-stats-overlay { flex-direction: row; bottom: 1.5rem; right: 1.5rem; gap: 2rem; }
+      .origin-inner { grid-template-columns: 1fr; }
+      .origin-label-col { position: static; }
+      .history-inner { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: 1fr; }
+      .passions-grid { grid-template-columns: 1fr; }
+      .findme-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .about-hero-title { font-size: clamp(3rem, 10vw, 5rem); }
+      .hero-stats-overlay { display: none; }
+      .social-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="site-header" data-site-header>
+    <a href="/index.html" class="logo-link" aria-label="Whyasmek Home">
+      <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+      <span class="logo-wordmark">WHY<span class="accent-gold">A</span>SME<span class="accent-red">K</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/index.html"     class="nav-link">Home</a></li>
+        <li><a href="/about.html"     class="nav-link" aria-current="page" style="color:var(--gold);">About</a></li>
+        <li><a href="/gaming.html"    class="nav-link">Gaming</a></li>
+        <li><a href="/music.html"     class="nav-link">Music</a></li>
+        <li><a href="/gallery.html"   class="nav-link">Gallery</a></li>
+        <li><a href="/blog.html"      class="nav-link">Blog</a></li>
+        <li><a href="/resources.html" class="nav-link">Resources</a></li>
+        <li><a href="/contact.html"   class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════ -->
+    <section class="about-hero" aria-labelledby="about-heading">
+      <div class="hero-left">
+        <p class="hero-eyebrow fade-in">Los Angeles · Digital Creator</p>
+        <h1 class="about-hero-title fade-in fade-in-delay-1" id="about-heading">
+          BORN IN<br>THE <span class="accent">CITY.</span><br>BUILT ON<br>PASSION.
+        </h1>
+        <div class="hero-tags fade-in fade-in-delay-2">
+          <span class="hero-tag hero-tag--active">Street Photography</span>
+          <span class="hero-tag hero-tag--active">Gaming</span>
+          <span class="hero-tag hero-tag--active">Music Production</span>
+          <span class="hero-tag">Los Angeles</span>
+        </div>
+        <p class="hero-intro fade-in fade-in-delay-3">
+          Digital creator, street photographer, gamer, and now music producer.
+          Everything on this site is built from scratch — fueled by curiosity and a stubborn love for the craft.
+        </p>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-waveform" id="heroWaveform"></div>
+        <div class="hero-right-overlay"></div>
+        <span class="hero-right-letter" style="font-size:clamp(3.5rem,9vw,9rem); letter-spacing:0.06em;">asmek</span>
+        <div class="hero-stats-overlay">
+          <div class="hero-stat">
+            <span class="hero-stat-num">LA</span>
+            <span class="hero-stat-label">Born &amp; Raised</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">4</span>
+            <span class="hero-stat-label">Games in Rotation</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" id="days-making-beats">—</span>
+            <span class="hero-stat-label">Days Making Beats</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         ORIGIN / BIO
+    ════════════════════════════════════════ -->
+    <section class="origin-section" aria-labelledby="origin-heading">
+      <div class="container">
+        <div class="origin-inner">
+
+          <div class="origin-label-col fade-in">
+            <p class="section-label">Origin Story</p>
+            <h2 class="origin-title" id="origin-heading">Who<br><span>I Am.</span></h2>
+          </div>
+
+          <div class="origin-content fade-in fade-in-delay-1">
+            <div class="timeline">
+
+              <div class="timeline-item">
+                <span class="timeline-year">Early</span>
+                <div class="timeline-body">
+                  <div class="timeline-dot"></div>
+                  <p>
+                    <strong>Born and raised in Los Angeles.</strong> Grew up around graffiti, street art,
+                    and the kind of visual energy the city just radiates. Before there was a camera or a DAW,
+                    there were walls and spray cans. That's where the creative instinct started.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-year">College</span>
+                <div class="timeline-body">
+                  <div class="timeline-dot"></div>
+                  <p>
+                    Studied <strong>Visual Media Arts and Marketing at Emerson College.</strong>
+                    Street art grew into something more deliberate — learning how to shape identity,
+                    communicate visually, and build things that actually mean something.
+                    That foundation quietly runs through everything I make now.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-year">Now</span>
+                <div class="timeline-body">
+                  <div class="timeline-dot"></div>
+                  <p>
+                    Creating entirely on my own terms. <strong>Street photography, single-player games,
+                    and hip-hop production</strong> drive the day to day. This site is the living document —
+                    no performance, no polish for the sake of it. Just what I'm actually into.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <a href="/contact.html" class="btn btn-ghost">Say Something →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         HISTORY OF ASMEK
+    ════════════════════════════════════════ -->
+    <section class="history-section" aria-labelledby="history-heading">
+      <div class="container">
+        <div class="history-inner">
+
+          <div class="fade-in">
+            <p class="section-label">The Name</p>
+            <h2 class="history-deco" id="history-heading">History<br>of <span class="text-gold">Asmek.</span></h2>
+          </div>
+
+          <div class="history-body fade-in fade-in-delay-1">
+            <p>
+              <strong>Asmek originated from my time doing graffiti; it was my tagging name.</strong>
+              When I began to contemplate my digital identity, I asked myself,
+              <span class="pullword">"Why Asmek?"</span> and it just stuck with me. I envision the name
+              as a response to the question, "Why are you doing this or that?" The short answer is
+              that creative ventures drive me to push myself and exceed my own expectations.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         GEAR & PC BUILD SPECS
+    ════════════════════════════════════════ -->
+    <section class="specs-section" aria-labelledby="specs-heading">
+      <div class="container">
+
+        <div class="fade-in">
+          <p class="section-label">The Setup</p>
+          <h2 class="t-display-lg" id="specs-heading">Gear &amp; <span class="text-gold">PC Build Specs.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:540px; margin-top:0.8rem;">
+            The rig the games run on, and the chain the beats come out of.
+          </p>
+        </div>
+
+        <div class="specs-grid">
+
+          <div class="spec-group fade-in fade-in-delay-1">
+            <h3 class="spec-group__title"><ion-icon name="hardware-chip-outline" aria-hidden="true"></ion-icon> PC Specs</h3>
+            <div class="spec-row"><span class="spec-row__label">Motherboard</span><span class="spec-row__value">Crosshair VIII Hero X570</span></div>
+            <div class="spec-row"><span class="spec-row__label">CPU</span><span class="spec-row__value">AMD Ryzen 3900X</span></div>
+            <div class="spec-row"><span class="spec-row__label">GPU</span><span class="spec-row__value">MSI RTX 2080 Ti Gaming X Trio</span></div>
+            <div class="spec-row"><span class="spec-row__label">RAM</span><span class="spec-row__value">32GB TridentZ</span></div>
+          </div>
+
+          <div class="spec-group fade-in fade-in-delay-2">
+            <h3 class="spec-group__title"><ion-icon name="musical-notes-outline" aria-hidden="true"></ion-icon> Studio Equipment</h3>
+            <div class="spec-row"><span class="spec-row__label">Audio Interface</span><span class="spec-row__value">Focusrite Scarlett 2i2</span></div>
+            <div class="spec-row"><span class="spec-row__label">Microphone</span><span class="spec-row__value">Audio-Technica AT2020</span></div>
+            <div class="spec-row"><span class="spec-row__label">Headphones</span><span class="spec-row__value">Audio-Technica ATH-M20x</span></div>
+            <div class="spec-row"><span class="spec-row__label">MIDI Controller</span><span class="spec-row__value">Arturia KeyLab 61</span></div>
+            <div class="spec-row"><span class="spec-row__label">DAW</span><span class="spec-row__value">Ableton 12</span></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         PASSIONS — 3 tiles, each links to its page
+    ════════════════════════════════════════ -->
+    <section class="passions-section" aria-labelledby="passions-heading">
+      <div class="container">
+        <div class="fade-in">
+          <p class="section-label">What I'm Into</p>
+          <h2 class="t-display-lg" id="passions-heading">The <span class="text-gold">Obsessions.</span></h2>
+        </div>
+
+        <div class="passions-grid">
+
+          <a href="/gaming.html" class="passion-card fade-in fade-in-delay-1">
+            <span class="passion-num" aria-hidden="true">01</span>
+            <h3 class="passion-title">Gaming</h3>
+            <p class="passion-desc">
+              Single-player, no compromise. I'm a Resident Evil cultist —
+              but anything with a real story and a world worth getting lost in has my full attention.
+            </p>
+            <span class="passion-link">See the games →</span>
+          </a>
+
+          <a href="/music.html" class="passion-card fade-in fade-in-delay-2">
+            <span class="passion-num" aria-hidden="true">02</span>
+            <h3 class="passion-title">Music</h3>
+            <p class="passion-desc">
+              Making hip-hop in Ableton every single day since April 2024.
+              It fuels my spirit in a way I didn't expect. The full story is on the music page.
+            </p>
+            <span class="passion-link">Hear the story →</span>
+          </a>
+
+          <a href="/gallery.html" class="passion-card fade-in fade-in-delay-3">
+            <span class="passion-num" aria-hidden="true">03</span>
+            <h3 class="passion-title">Photography</h3>
+            <p class="passion-desc">
+              Street photography shot across Los Angeles, New York, and Boston.
+              Not chasing perfection — chasing the moment that earns a second look.
+            </p>
+            <span class="passion-link">View the gallery →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         FIND ME
+    ════════════════════════════════════════ -->
+    <section class="findme-section" aria-labelledby="findme-heading">
+      <div class="container">
+        <div class="findme-inner">
+
+          <div class="findme-text fade-in">
+            <p class="section-label">Find Me</p>
+            <h2 id="findme-heading">Out There<br><span class="text-gold">Somewhere.</span></h2>
+            <p>
+              Gaming on Twitch and YouTube. Music on SoundCloud.
+              Everything else — just scroll. Not always active on all of them,
+              but there's something real on each one.
+            </p>
+            <a href="/contact.html" class="btn btn-gold">Get in Touch →</a>
+          </div>
+
+          <div class="social-grid fade-in fade-in-delay-1">
+            <a href="https://www.youtube.com/@whyasmek" class="social-row" target="_blank" rel="noopener" aria-label="YouTube">
+              <ion-icon name="logo-youtube" class="social-row-icon" aria-hidden="true"></ion-icon>
+              <span class="social-row-name">YouTube</span>
+            </a>
+            <a href="https://www.twitch.tv/whyasmek" class="social-row" target="_blank" rel="noopener" aria-label="Twitch">
+              <ion-icon name="logo-twitch" class="social-row-icon" aria-hidden="true"></ion-icon>
+              <span class="social-row-name">Twitch</span>
+            </a>
+            <a href="https://instagram.com/whyasmek/" class="social-row" target="_blank" rel="noopener" aria-label="Instagram">
+              <ion-icon name="logo-instagram" class="social-row-icon" aria-hidden="true"></ion-icon>
+              <span class="social-row-name">Instagram</span>
+            </a>
+            <a href="https://soundcloud.com/why-asmek" class="social-row" target="_blank" rel="noopener" aria-label="SoundCloud">
+              <span class="social-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="1.3rem" height="1.3rem">
+                  <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+                </svg>
+              </span>
+              <span class="social-row-name">SoundCloud</span>
+            </a>
+            <a href="https://www.tiktok.com/@whyasmek" class="social-row" target="_blank" rel="noopener" aria-label="TikTok">
+              <ion-icon name="logo-tiktok" class="social-row-icon" aria-hidden="true"></ion-icon>
+              <span class="social-row-name">TikTok</span>
+            </a>
+            <a href="https://x.com/whyasmek" class="social-row" target="_blank" rel="noopener" aria-label="X / Twitter">
+              <ion-icon name="logo-twitter" class="social-row-icon" aria-hidden="true"></ion-icon>
+              <span class="social-row-name">X / Twitter</span>
+            </a>
+            <a href="https://discord.gg/8yQym9S" class="social-row" target="_blank" rel="noopener" aria-label="Discord">
+              <ion-icon name="logo-discord" class="social-row-icon" aria-hidden="true"></ion-icon>
+              <span class="social-row-name">Discord</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-wordmark">WHY<span style="color:var(--gold)">A</span>SME<span style="color:var(--crimson-bright)">K</span></span>
+        <p class="footer-tagline">A digital space fueled by pure passion and creativity — from the streets of Los Angeles to screens everywhere.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Find Me Online</h4>
+        <ul class="social-links">
+          <li><a href="https://discord.gg/8yQym9S" class="social-link" target="_blank" rel="noopener" aria-label="Discord"><ion-icon name="logo-discord"></ion-icon></a></li>
+          <li><a href="https://www.twitch.tv/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="Twitch"><ion-icon name="logo-twitch"></ion-icon></a></li>
+          <li><a href="https://www.youtube.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a></li>
+          <li><a href="https://instagram.com/whyasmek/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="https://soundcloud.com/why-asmek" class="social-link" target="_blank" rel="noopener" aria-label="SoundCloud">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
+              <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+            </svg>
+          </a></li>
+          <li><a href="https://www.tiktok.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a></li>
+          <li><a href="https://x.com/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 WHYASMEK. ALL RIGHTS RESERVED.</p>
+      <p class="footer-copy" style="color:var(--gold);">PLAY. LAUGH. REPEAT.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // ── CURSOR ──
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+    document.querySelectorAll('a, button, .passion-card, .social-row').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+
+    // ── WAVEFORM BARS ──
+    (function buildWaveform() {
+      const container = document.getElementById('heroWaveform');
+      if (!container) return;
+      for (let i = 0; i < 60; i++) {
+        const bar = document.createElement('span');
+        bar.className = 'waveform-bar';
+        bar.style.setProperty('--dur', (Math.random() * 1.4 + 0.8) + 's');
+        bar.style.height = (Math.random() * 70 + 20) + '%';
+        bar.style.animationDelay = (Math.random() * 2) + 's';
+        container.appendChild(bar);
+      }
+    })();
+
+    // ── DAYS MAKING BEATS — counts up from April 15, 2024 ──
+    (function daysMakingBeats() {
+      const el = document.getElementById('days-making-beats');
+      if (!el) return;
+      const start = new Date(2024, 3, 15); // months 0-indexed → April
+      const days = Math.max(0, Math.floor((Date.now() - start.getTime()) / 86400000));
+
+      // Reduced motion or no observer support → just show the number.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        el.textContent = days.toLocaleString();
+        return;
+      }
+
+      // Otherwise tick the number up once the stat scrolls into view.
+      const run = () => {
+        const DURATION = 1400, t0 = performance.now();
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / DURATION);
+          const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+          el.textContent = Math.round(days * eased).toLocaleString();
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => { if (e.isIntersecting) { run(); obs.disconnect(); } });
+      }, { threshold: 0.4 });
+      io.observe(el);
+    })();
+
+    // ── FADE-IN OBSERVER ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script src="/js/whyasmek-ui.js" defer></script>
+</body>
+</html>

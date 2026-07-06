@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Whyasmek's music — hip-hop made in Ableton every day since April 2024. The story, the process, and tracks to listen to.">
+  <meta property="og:title" content="Music — Whyasmek">
+  <meta property="og:url" content="https://whyasmek.digital/music.html">
+  <meta name="theme-color" content="#e8c420">
+  <title>Music — Whyasmek</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-47FCM78ST4');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+
+
+    /* ── HERO ── */
+    .music-hero {
+      min-height: 100vh;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      padding-top: var(--header-h);
+    }
+
+    /* Left panel */
+    .music-hero__left {
+      background: var(--void);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 7vh, 5rem);
+      position: relative; z-index: 2;
+    }
+    /* Diagonal cut */
+    .music-hero__left::after {
+      content: ''; position: absolute;
+      top: 0; right: -40px; bottom: 0; width: 80px;
+      background: var(--void);
+      clip-path: polygon(0 0, 30% 0, 100% 100%, 0 100%);
+      z-index: 5;
+    }
+
+    .music-hero__badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--crimson-bright); border: 1px solid var(--crimson-dim);
+      padding: 5px 12px; border-radius: 2px;
+      margin-bottom: 1.6rem; width: fit-content;
+      opacity: 0; animation: fadeUp 0.6s var(--ease) 0.2s forwards;
+    }
+    .music-hero__badge .live-dot { background: var(--crimson-bright); }
+
+    .music-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 9vw, 9rem);
+      line-height: 0.88; letter-spacing: 0.02em; color: var(--bone);
+      margin-bottom: 1.8rem;
+      opacity: 0; animation: fadeUp 0.7s var(--ease) 0.35s forwards;
+    }
+    .music-hero__title .line-gold { color: var(--gold); display: block; }
+    .music-hero__title .line-dim  { color: var(--text-muted); display: block; font-size: 0.55em; letter-spacing: 0.18em; }
+
+    .music-hero__desc {
+      font-family: var(--font-ui);
+      font-size: clamp(0.9rem, 1.3vw, 1.02rem);
+      color: var(--text-secondary); line-height: 1.85; max-width: 460px; margin-bottom: 2.2rem;
+      opacity: 0; animation: fadeUp 0.7s var(--ease) 0.5s forwards;
+    }
+    .music-hero__desc strong { color: var(--bone); }
+
+    .music-hero__ctas {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      opacity: 0; animation: fadeUp 0.7s var(--ease) 0.62s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Right panel — Ableton-inspired visual */
+    .music-hero__right {
+      background: var(--surface-1);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+      gap: 2rem;
+    }
+    /* Frequency line texture */
+    .music-hero__right::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 28px,
+        rgba(232,196,32,0.018) 28px, rgba(232,196,32,0.018) 29px
+      );
+    }
+    /* Atmospheric glow */
+    .music-hero__right::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 80% at 100% 50%, rgba(155,26,42,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 0% 80%, rgba(232,196,32,0.05) 0%, transparent 55%);
+    }
+
+    /* ── ABLETON VISUALIZATION ── */
+    .ableton-viz {
+      display: flex; flex-direction: column; gap: 3px;
+      width: 100%; position: relative; z-index: 2;
+    }
+    .ableton-row {
+      display: grid; grid-template-columns: 90px 1fr;
+      gap: 3px; align-items: stretch;
+    }
+    .ableton-track-name {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0 10px; display: flex; align-items: center;
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);
+      min-height: 34px;
+    }
+    .ableton-clips { display: flex; gap: 3px; flex: 1; }
+    .ableton-clip {
+      height: 34px; border-radius: 1px; position: relative;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .ableton-clip::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg,
+        transparent 0%, rgba(255,255,255,0.06) 30%,
+        rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.06) 70%, transparent 100%
+      );
+    }
+    .clip-gold    { background: var(--gold); opacity: 0.75; }
+    .clip-crimson { background: var(--crimson); opacity: 0.8; }
+    .clip-dim     { background: var(--surface-3); border: 1px solid var(--border-bright); opacity: 0.6; }
+    .clip-orange  { background: #c86820; opacity: 0.72; }
+    .clip-playing { animation: clipPulse 1.8s ease-in-out infinite; }
+    @keyframes clipPulse {
+      0%,100% { opacity: 0.75; }
+      50%     { opacity: 1; }
+    }
+
+    /* Playhead */
+    .ableton-playhead {
+      position: relative; height: 2px; background: var(--border);
+      margin-block: 6px; overflow: visible;
+    }
+    .ableton-playhead::before {
+      content: ''; position: absolute;
+      top: -4px; left: 90px;
+      width: 2px; height: 10px; background: var(--gold);
+      animation: playheadMove 4s linear infinite;
+    }
+    @keyframes playheadMove {
+      from { left: 93px; }
+      to   { left: calc(100% - 4px); }
+    }
+
+    /* BPM / key meta */
+    .ableton-meta { display: flex; gap: 2px; margin-top: 0.5rem; position: relative; z-index: 2; }
+    .ableton-meta-block {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 8px 14px; flex: 1; text-align: center;
+    }
+    .ableton-meta-val {
+      font-family: var(--font-display); font-size: 1.8rem;
+      color: var(--gold); line-height: 1; display: block;
+    }
+    .ableton-meta-lbl {
+      font-family: var(--font-mono); font-size: 0.54rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+    }
+
+    /* ── STORY SECTION ── */
+    .story-section {
+      background: var(--void); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .story-inner {
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: clamp(2rem, 5vw, 5rem); align-items: start;
+    }
+    .story-label-col { position: sticky; top: calc(var(--header-h) + 2rem); }
+    .story-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 0.9; letter-spacing: 0.02em; color: var(--bone);
+    }
+    .story-title span { color: var(--gold); display: block; }
+
+    .story-content { display: flex; flex-direction: column; gap: 1.4rem; }
+    .story-content p {
+      font-family: var(--font-ui); font-size: 1rem;
+      color: var(--text-secondary); line-height: 1.9; max-width: 620px;
+    }
+    .story-content strong { color: var(--bone); }
+    .story-content em { color: var(--bone); font-style: italic; }
+
+    /* Pull quote inside story */
+    .story-pullquote {
+      border-left: 3px solid var(--gold);
+      padding: 1.4rem 1.6rem;
+      background: var(--surface-1);
+      margin-block: 0.5rem;
+    }
+    .story-pullquote p {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      color: var(--bone); line-height: 1.15;
+      letter-spacing: 0.02em; max-width: none;
+    }
+    .story-pullquote p span { color: var(--gold); }
+
+    /* ── CURRENT FOCUS ── */
+    .focus-section {
+      background: var(--surface-1); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .focus-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .focus-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem); align-items: center;
+    }
+
+    /* Big quote card */
+    .focus-quote-card {
+      background: var(--void); border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      padding: clamp(2rem, 4vw, 3.5rem);
+      position: relative; overflow: hidden;
+    }
+    .focus-quote-card::after {
+      content: '"';
+      position: absolute; top: -0.3em; right: 0.2em;
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 15vw, 14rem);
+      color: var(--border); line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    .focus-quote-card blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      line-height: 1.1; letter-spacing: 0.02em; color: var(--bone);
+      position: relative; z-index: 1;
+    }
+    .focus-quote-card blockquote span { color: var(--gold); }
+    .focus-quote-card cite {
+      display: block; margin-top: 1.4rem;
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-muted); font-style: normal;
+    }
+
+    .focus-details { display: flex; flex-direction: column; gap: 1.6rem; }
+    .focus-details p { font-family: var(--font-ui); font-size: 1rem; color: var(--text-secondary); line-height: 1.85; }
+    .focus-details strong { color: var(--bone); }
+
+    /* Tool / genre badges */
+    .focus-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .focus-badge {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border: 1px solid var(--border-bright);
+      padding: 7px 14px; border-radius: 2px; color: var(--bone);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .focus-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .focus-badge-dot--crimson { background: var(--crimson-bright); }
+
+    /* ── LISTEN SECTION ── */
+    .listen-section {
+      background: var(--void); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2; overflow: hidden;
+    }
+    /* Waveform atmosphere */
+    .listen-section::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(155,26,42,0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 30%, rgba(232,196,32,0.04) 0%, transparent 60%);
+    }
+
+    .listen-header { margin-bottom: clamp(2.5rem,5vw,4rem); }
+    .listen-intro {
+      font-family: var(--font-ui); font-size: 1rem;
+      color: var(--text-secondary); line-height: 1.85;
+      max-width: 560px; margin-top: 1rem;
+    }
+
+    /* Embed cards */
+    .listen-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 2px; margin-bottom: clamp(2.5rem,5vw,4rem);
+    }
+    /* Cover art + on-page SoundCloud player */
+    .listen-card__cover {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.92) saturate(1); transition: filter 0.4s var(--ease), transform 0.5s var(--ease);
+      transform: scale(1.02);
+    }
+    .listen-card:hover .listen-card__cover { filter: brightness(1) saturate(1.06); transform: scale(1); }
+    .sc-player { display: block; border: 1px solid var(--border); margin-top: 0.4rem; }
+    .listen-card__comment {
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-dim); text-decoration: none; margin-top: 0.4rem;
+      display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s, gap 0.2s;
+    }
+    .listen-card__comment:hover { color: var(--gold); gap: 10px; }
+
+    .listen-card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: border-color 0.25s var(--ease);
+    }
+    .listen-card:hover { border-color: var(--border-bright); }
+    .listen-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .listen-card:hover::before { transform: scaleX(1); }
+
+    /* Placeholder art area */
+    .listen-card__art {
+      aspect-ratio: 1/1;
+      background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .listen-card__art-letter {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 10vw, 8rem);
+      color: transparent;
+      -webkit-text-stroke: 1px var(--border-bright);
+      user-select: none; pointer-events: none;
+      transition: -webkit-text-stroke-color 0.3s;
+    }
+    .listen-card:hover .listen-card__art-letter { -webkit-text-stroke-color: var(--gold-dim); }
+    /* Waveform bars in art */
+    .listen-card__waves {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 40%; display: flex; align-items: flex-end; gap: 2px; padding: 0 1rem;
+    }
+    .listen-card__wave-bar {
+      flex: 1; background: var(--gold); border-radius: 1px 1px 0 0; opacity: 0.15;
+      transform-origin: bottom;
+      animation: waveBar var(--d) ease-in-out infinite alternate;
+    }
+    @keyframes waveBar {
+      from { transform: scaleY(0.1); opacity: 0.08; }
+      to   { transform: scaleY(1); opacity: 0.3; }
+    }
+
+    .listen-card__body { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .listen-card__tag {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    }
+    .listen-card__title {
+      font-family: var(--font-display); font-size: 1.4rem;
+      color: var(--bone); letter-spacing: 0.03em; line-height: 1;
+    }
+    .listen-card__note {
+      font-family: var(--font-ui); font-size: 0.85rem;
+      color: var(--text-secondary); line-height: 1.6;
+    }
+    .listen-card__status {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-muted); margin-top: 0.4rem;
+    }
+
+    /* Comment invite */
+    .listen-invite {
+      background: var(--surface-1); border: 1px solid var(--border);
+      border-left: 3px solid var(--crimson-bright);
+      padding: 1.6rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.5rem; flex-wrap: wrap;
+    }
+    .listen-invite-text { display: flex; flex-direction: column; gap: 0.4rem; }
+    .listen-invite-text strong {
+      font-family: var(--font-display); font-size: 1.5rem;
+      color: var(--bone); letter-spacing: 0.03em; line-height: 1;
+    }
+    .listen-invite-text p {
+      font-family: var(--font-ui); font-size: 0.9rem;
+      color: var(--text-secondary); line-height: 1.6;
+    }
+
+    /* Platform links */
+    .listen-platforms {
+      display: flex; flex-direction: column; gap: 2px; margin-top: clamp(2rem,4vw,3rem);
+    }
+    .listen-platform-row {
+      background: var(--surface-1); border: 1px solid var(--border);
+      padding: 1.2rem 1.6rem; display: flex; align-items: center; gap: 1.2rem;
+      text-decoration: none;
+      position: relative; overflow: hidden;
+      transition: background 0.22s var(--ease), border-color 0.22s;
+    }
+    .listen-platform-row::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--gold); transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.3s var(--ease);
+    }
+    .listen-platform-row:hover { background: var(--surface-2); border-color: var(--border-bright); }
+    .listen-platform-row:hover::before { transform: scaleY(1); }
+    .listen-platform-icon { font-size: 1.4rem; color: var(--text-muted); flex-shrink: 0; transition: color 0.2s; }
+    .listen-platform-row:hover .listen-platform-icon { color: var(--gold); }
+    .listen-platform-info { flex: 1; }
+    .listen-platform-name { font-family: var(--font-display); font-size: 1.3rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1; }
+    .listen-platform-sub { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.2rem; }
+    .listen-arrow { color: var(--border-bright); transition: color 0.2s, transform 0.2s; }
+    .listen-platform-row:hover .listen-arrow { color: var(--gold); transform: translate(3px,-3px); }
+
+    /* Make track cards clickable */
+    a.listen-card { text-decoration: none; color: inherit; cursor: none; }
+
+    /* ── EP FEATURE ── */
+    .ep-section {
+      background: var(--surface-1); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2; overflow: hidden;
+    }
+    .ep-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .ep-card {
+      background: var(--void); border: 1px solid var(--border-bright);
+      border-left: 4px solid var(--crimson-bright);
+      padding: clamp(2rem,4vw,3.5rem);
+      display: grid; grid-template-columns: auto 1fr auto; gap: clamp(1.5rem,3vw,2.5rem); align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .ep-card__cover {
+      width: clamp(150px, 22vw, 230px); aspect-ratio: 1/1; object-fit: cover;
+      border: 1px solid var(--border-bright); display: block; align-self: start;
+    }
+    .ep-card__warn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--crimson-bright); border: 1px solid var(--crimson-dim);
+      padding: 5px 12px; border-radius: 2px; width: fit-content; margin-bottom: 1.4rem;
+    }
+    .ep-card__title {
+      font-family: var(--font-display); font-size: clamp(2.2rem,5vw,4rem);
+      line-height: 0.95; color: var(--bone); letter-spacing: 0.02em; margin-bottom: 0.8rem;
+    }
+    .ep-card__title span { color: var(--gold); }
+    .ep-card__meta {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.2rem;
+    }
+    .ep-card__desc { font-family: var(--font-ui); font-size: 1rem; color: var(--text-secondary); line-height: 1.8; max-width: 520px; }
+    .ep-card__desc strong { color: var(--bone); }
+
+    /* ── TRANSITION NOTE ── */
+    .transition-note {
+      background: var(--void); padding-block: clamp(3rem,6vw,5rem);
+      position: relative; z-index: 2;
+    }
+    .transition-card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: clamp(1.8rem,3.5vw,2.8rem);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .transition-card__text { max-width: 640px; }
+    .transition-card__text p.section-label { margin-bottom: 0.6rem; }
+    .transition-card__head {
+      font-family: var(--font-display); font-size: clamp(1.6rem,3vw,2.4rem);
+      color: var(--bone); letter-spacing: 0.02em; line-height: 1.05; margin-bottom: 0.7rem;
+    }
+    .transition-card__head span { color: var(--gold); }
+    .transition-card__text p { font-family: var(--font-ui); font-size: 0.96rem; color: var(--text-secondary); line-height: 1.8; }
+
+    /* ── MUSIC RESOURCES ── */
+    .music-resources {
+      background: var(--surface-1); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .music-resources::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .mr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: clamp(2rem,4vw,3rem); }
+    .mr-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.8rem 1.6rem; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; gap: 0.7rem;
+      position: relative; overflow: hidden;
+      transition: background 0.25s var(--ease), border-color 0.25s;
+    }
+    .mr-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease);
+    }
+    .mr-card:hover { background: var(--surface-3); border-color: var(--border-bright); }
+    .mr-card:hover::before { transform: scaleX(1); }
+    .mr-card__icon { font-size: 1.6rem; color: var(--gold-dim); transition: color 0.25s; }
+    .mr-card:hover .mr-card__icon { color: var(--gold); }
+    .mr-card__title { font-family: var(--font-display); font-size: 1.5rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1; }
+    .mr-card__desc { font-family: var(--font-ui); font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; flex: 1; }
+    .mr-card__arrow { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-dim); margin-top: auto; }
+    .mr-card:hover .mr-card__arrow { color: var(--gold); }
+
+    /* ── SECTION RULE ── */
+    .section-rule { height: 1px; background: var(--border); position: relative; overflow: hidden; z-index: 2; }
+    .section-rule::before {
+      content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 60px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      animation: ruleSlide 4s ease-in-out infinite;
+    }
+    @keyframes ruleSlide {
+      0%,100% { transform: translateX(0); opacity: 1; }
+      50%     { transform: translateX(140px); opacity: 0.6; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .music-hero { grid-template-columns: 1fr; min-height: auto; }
+      .music-hero__left { min-height: 65vh; }
+      .music-hero__left::after { display: none; }
+      .music-hero__right { min-height: 300px; }
+      .story-inner { grid-template-columns: 1fr; }
+      .story-label-col { position: static; }
+      .focus-inner { grid-template-columns: 1fr; }
+      .listen-grid { grid-template-columns: repeat(2, 1fr); }
+      .mr-grid { grid-template-columns: 1fr; }
+      .ep-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .listen-grid { grid-template-columns: 1fr; }
+      .listen-invite { flex-direction: column; align-items: flex-start; }
+      .music-hero__title { font-size: clamp(3.5rem,12vw,6rem); }
+    }
+
+  </style>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="site-header" data-site-header>
+    <a href="/index.html" class="logo-link" aria-label="Whyasmek Home">
+      <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+      <span class="logo-wordmark">WHY<span class="accent-gold">A</span>SME<span class="accent-red">K</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/index.html"     class="nav-link">Home</a></li>
+        <li><a href="/about.html"     class="nav-link">About</a></li>
+        <li><a href="/gaming.html"    class="nav-link">Gaming</a></li>
+        <li><a href="/music.html"     class="nav-link" aria-current="page" style="color:var(--gold);">Music</a></li>
+        <li><a href="/gallery.html"   class="nav-link">Gallery</a></li>
+        <li><a href="/blog.html"      class="nav-link">Blog</a></li>
+        <li><a href="/resources.html" class="nav-link">Resources</a></li>
+        <li><a href="/contact.html"   class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ════════════════════════════════════════
+         HERO — Split panel
+    ════════════════════════════════════════ -->
+    <section class="music-hero" aria-labelledby="music-heading">
+
+      <!-- Left: title + CTAs -->
+      <div class="music-hero__left">
+        <div class="music-hero__badge">
+          <span class="live-dot"></span> Making Something Every Day
+        </div>
+
+        <h1 class="music-hero__title" id="music-heading">
+          MUSIC
+          <span class="line-gold">HIP-HOP.</span>
+          <span class="line-dim">Since April 2024</span>
+        </h1>
+
+        <p class="music-hero__desc">
+          <strong>Started with zero knowledge, learned by doing,</strong> and haven't stopped since.
+          I make something in Ableton every single day — not always great,
+          but it fuels my spirit in a way I didn't expect. This page is the full story.
+        </p>
+
+        <div class="music-hero__ctas">
+          <a href="https://soundcloud.com/why-asmek" target="_blank" rel="noopener" class="btn btn-gold">
+            Listen on SoundCloud →
+          </a>
+          <a href="#listen" class="btn btn-ghost">
+            Hear the Tracks ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Ableton visual -->
+      <div class="music-hero__right" aria-hidden="true">
+
+        <div class="ableton-viz">
+
+          <div class="ableton-row">
+            <div class="ableton-track-name">808 Bass</div>
+            <div class="ableton-clips">
+              <div class="ableton-clip clip-crimson clip-playing" style="width:18%;"></div>
+              <div class="ableton-clip clip-dim" style="width:10%;"></div>
+              <div class="ableton-clip clip-crimson" style="width:22%;"></div>
+              <div class="ableton-clip clip-dim" style="width:8%;"></div>
+            </div>
+          </div>
+
+          <div class="ableton-row">
+            <div class="ableton-track-name">Hi-Hat Loop</div>
+            <div class="ableton-clips">
+              <div class="ableton-clip clip-gold" style="width:26%;"></div>
+              <div class="ableton-clip clip-dim" style="width:12%;"></div>
+              <div class="ableton-clip clip-gold clip-playing" style="width:16%;"></div>
+            </div>
+          </div>
+
+          <div class="ableton-row">
+            <div class="ableton-track-name">Melody</div>
+            <div class="ableton-clips">
+              <div class="ableton-clip clip-dim" style="width:8%;"></div>
+              <div class="ableton-clip clip-orange clip-playing" style="width:30%;"></div>
+              <div class="ableton-clip clip-dim" style="width:14%;"></div>
+              <div class="ableton-clip clip-orange" style="width:10%;"></div>
+            </div>
+          </div>
+
+          <div class="ableton-row">
+            <div class="ableton-track-name">Kick</div>
+            <div class="ableton-clips">
+              <div class="ableton-clip clip-gold clip-playing" style="width:40%;"></div>
+              <div class="ableton-clip clip-dim" style="width:6%;"></div>
+              <div class="ableton-clip clip-gold" style="width:20%;"></div>
+            </div>
+          </div>
+
+          <div class="ableton-row">
+            <div class="ableton-track-name">Sample</div>
+            <div class="ableton-clips">
+              <div class="ableton-clip clip-dim" style="width:15%;"></div>
+              <div class="ableton-clip clip-crimson" style="width:12%;"></div>
+              <div class="ableton-clip clip-dim" style="width:22%;"></div>
+              <div class="ableton-clip clip-crimson clip-playing" style="width:8%;"></div>
+            </div>
+          </div>
+
+          <div class="ableton-row">
+            <div class="ableton-track-name">Vocals</div>
+            <div class="ableton-clips">
+              <div class="ableton-clip clip-dim" style="width:35%;"></div>
+              <div class="ableton-clip clip-gold" style="width:18%;"></div>
+              <div class="ableton-clip clip-dim" style="width:9%;"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ableton-playhead" aria-hidden="true"></div>
+
+        <div class="ableton-meta">
+          <div class="ableton-meta-block">
+            <span class="ableton-meta-val">93</span>
+            <span class="ableton-meta-lbl">BPM</span>
+          </div>
+          <div class="ableton-meta-block">
+            <span class="ableton-meta-val">Dm</span>
+            <span class="ableton-meta-lbl">Key</span>
+          </div>
+          <div class="ableton-meta-block">
+            <span class="ableton-meta-val">4/4</span>
+            <span class="ableton-meta-lbl">Time</span>
+          </div>
+          <div class="ableton-meta-block">
+            <span class="ableton-meta-val" style="color:var(--crimson-bright);">●REC</span>
+            <span class="ableton-meta-lbl">Live</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         THE STORY
+    ════════════════════════════════════════ -->
+    <section class="story-section" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="story-inner">
+
+          <div class="story-label-col fade-in">
+            <p class="section-label">The Origin</p>
+            <h2 class="story-title" id="story-heading">
+              How It<br><span>Started.</span>
+            </h2>
+          </div>
+
+          <div class="story-content fade-in fade-in-delay-1">
+
+            <p>
+              <strong>April 2024.</strong> Ableton was sitting on my machine and I had no idea where to start.
+              A friend tried to teach me dubstep — it just didn't click.
+              The software felt overwhelming in a way that made me want to close it every time I opened it.
+            </p>
+
+            <p>
+              Then my cousin found out I had it. He'd already been messing around with Ableton on his own,
+              and we're both <strong>deep into hip-hop</strong> — so when we started talking about it,
+              something finally clicked. The genre matched the way I think about sound.
+              We decided to make an EP together and that energy completely lit me up.
+            </p>
+
+            <div class="story-pullquote">
+              <p>
+                <span>"I even made the cover art.</span> That's when I knew — this wasn't just a phase."
+              </p>
+            </div>
+
+            <p>
+              Ever since that moment, <strong>I make something every single day.</strong>
+              Not always great. Not always finished. But I sit down, open Ableton,
+              and make something. Some days it's a full beat. Some days it's just a loop that
+              goes nowhere. But it fuels my spirit in a way nothing else quite does.
+            </p>
+
+            <p>
+              Sometimes my friends actually vibe with it — which still catches me off guard every time.
+              The thing that sticks with me most is how simple it was to get started once the right
+              person was in the room. <em>I wish I had started sooner.</em> But I'm here now, and
+              I'm not stopping.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         EP FEATURE — Fear and Loathing in Los Angeles
+    ════════════════════════════════════════ -->
+    <section class="ep-section" aria-labelledby="ep-heading">
+      <div class="container">
+        <div class="fade-in" style="margin-bottom: clamp(2rem,4vw,3rem);">
+          <p class="section-label">The Demo EP</p>
+          <h2 class="t-display-md" id="ep-heading">A Project <span class="text-gold">With Bojangles.</span></h2>
+        </div>
+
+        <div class="ep-card fade-in fade-in-delay-1">
+          <img class="ep-card__cover" src="/images/Song-cover-art/Fear_%26_Loathing_in_Los_Angeles_EP_Cover%20_art.webp" alt="Fear and Loathing in Los Angeles EP cover art" loading="lazy">
+          <div class="ep-card__info">
+            <span class="ep-card__warn"><ion-icon name="warning-outline" aria-hidden="true"></ion-icon> Explicit Language</span>
+            <h3 class="ep-card__title">Fear and Loathing<br>in <span>Los Angeles</span></h3>
+            <p class="ep-card__meta">Demo EP · Collaboration with Bojangles</p>
+            <p class="ep-card__desc">
+              The project that started it all — a demo EP made with my cousin <strong>Bojangles</strong>.
+              This is where hip-hop finally clicked for me. <strong>Heads up: explicit language throughout.</strong>
+              Take a listen if that's your thing.
+            </p>
+          </div>
+          <a href="https://soundcloud.com/whyasmek/sets/fear-loathing-in-los-angeles/s-sFooYNRNQrk" target="_blank" rel="noopener" class="btn btn-gold" style="flex-shrink:0; align-self:start;">
+            Listen to the EP →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         CURRENT FOCUS
+    ════════════════════════════════════════ -->
+    <section class="focus-section" aria-labelledby="focus-heading">
+      <div class="container">
+        <div class="focus-inner">
+
+          <div class="focus-quote-card fade-in">
+            <blockquote>
+              "I'm at the point where I just want to <span>evolve</span> and perfect my craft."
+            </blockquote>
+            <cite>— Whyasmek, right now</cite>
+          </div>
+
+          <div class="focus-details fade-in fade-in-delay-1">
+            <div>
+              <p class="section-label">Where I'm At</p>
+              <h2 class="t-display-md" id="focus-heading" style="margin-top:0.5rem;">
+                The Craft.<br>
+                <span class="text-gold">Every Day.</span>
+              </h2>
+            </div>
+
+            <p>
+              I'm past the "figuring it out" stage and into the grind of actually getting better.
+              <strong>Every session teaches me something</strong> — about sound design, about structure,
+              about what makes a beat hit the way it's supposed to.
+              Hip-hop is the genre, but the goal is bigger than that: I want to make music
+              that sounds like it came from somewhere real.
+            </p>
+
+            <div class="focus-badges">
+              <span class="focus-badge">
+                <span class="focus-badge-dot"></span> Ableton Live
+              </span>
+              <span class="focus-badge">
+                <span class="focus-badge-dot"></span> Hip-Hop
+              </span>
+              <span class="focus-badge">
+                <span class="focus-badge-dot focus-badge-dot--crimson"></span> Daily Sessions
+              </span>
+            </div>
+
+            <a href="https://soundcloud.com/why-asmek" target="_blank" rel="noopener" class="btn btn-gold">
+              Hear It on SoundCloud →
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         TRANSITION NOTE — Hip-hop → Dubstep / Nonverbal
+    ════════════════════════════════════════ -->
+    <section class="transition-note" aria-labelledby="transition-heading">
+      <div class="container">
+        <div class="transition-card fade-in">
+          <div class="transition-card__text">
+            <p class="section-label">What's Next</p>
+            <h2 class="transition-card__head" id="transition-heading">From hip-hop <span>to dubstep.</span></h2>
+            <p>
+              The plan from here is to push into <strong>dubstep</strong> — different energy, heavier sound design,
+              a whole new set of problems to solve. The goal is to link up and collaborate with
+              <strong>Nonverbal</strong>, who's been deep in that world. New direction, same daily grind.
+            </p>
+          </div>
+          <a href="https://soundcloud.com/nonverbal-wav" target="_blank" rel="noopener" class="btn btn-ghost" style="flex-shrink:0;">
+            Nonverbal on SoundCloud →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         LISTEN
+    ════════════════════════════════════════ -->
+    <section class="listen-section" id="listen" aria-labelledby="listen-heading">
+      <div class="container">
+
+        <div class="listen-header fade-in">
+          <p class="section-label">Take a Listen</p>
+          <h2 class="t-display-lg" id="listen-heading">
+            Made With <span class="text-gold">Intention.</span>
+          </h2>
+          <p class="listen-intro">
+            No pressure, no agenda — just something made with intention.
+            If you vibe with it, drop a comment. It genuinely makes my day.
+            More goes up on SoundCloud regularly.
+          </p>
+        </div>
+
+        <!-- Track list -->
+        <div class="listen-grid">
+
+          <div class="listen-card fade-in">
+            <div class="listen-card__art">
+              <img class="listen-card__cover" src="/images/Song-cover-art/Saria%27s_Song_Whyasmek_remix.webp" alt="Saria's Song (Whyasmek Remix) cover art" loading="lazy">
+            </div>
+            <div class="listen-card__body">
+              <span class="listen-card__tag">Hip-Hop · Remix</span>
+              <h3 class="listen-card__title">Saria's Song (Whyasmek Remix)</h3>
+              <p class="listen-card__note">Zelda 64 nostalgia flipped into a beat. Ocarina melody, 808s underneath.</p>
+              <iframe class="sc-player" width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" loading="lazy" title="Saria's Song — SoundCloud player" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fwhyasmek%2Fsarias-song-whyasmek-remix%2Fs-9voL3snp0K9&color=%23e8c420&inverse=false&auto_play=false&show_user=true"></iframe>
+              <a class="listen-card__comment" href="https://soundcloud.com/whyasmek/sarias-song-whyasmek-remix/s-9voL3snp0K9" target="_blank" rel="noopener"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon> Leave a comment on SoundCloud →</a>
+            </div>
+          </div>
+
+          <div class="listen-card fade-in fade-in-delay-1">
+            <div class="listen-card__art">
+              <img class="listen-card__cover" src="/images/Song-cover-art/untitled_beat_1.webp" alt="Untitled &amp; Unmastered 1 cover art" loading="lazy">
+            </div>
+            <div class="listen-card__body">
+              <span class="listen-card__tag">Hip-Hop · Beat</span>
+              <h3 class="listen-card__title">Untitled &amp; Unmastered 1</h3>
+              <p class="listen-card__note">Raw, unmastered, exactly as it came out of the session. No polish — just the idea.</p>
+              <iframe class="sc-player" width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" loading="lazy" title="Untitled &amp; Unmastered 1 — SoundCloud player" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fwhyasmek%2Funtitled-unmastered-beat-2&color=%23e8c420&inverse=false&auto_play=false&show_user=true"></iframe>
+              <a class="listen-card__comment" href="https://soundcloud.com/whyasmek/untitled-unmastered-beat-2" target="_blank" rel="noopener"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon> Leave a comment on SoundCloud →</a>
+            </div>
+          </div>
+
+          <div class="listen-card fade-in fade-in-delay-2">
+            <div class="listen-card__art">
+              <img class="listen-card__cover" src="/images/Song-cover-art/untitled_beat_2.webp" alt="Untitled &amp; Unmastered 2 cover art" loading="lazy">
+            </div>
+            <div class="listen-card__body">
+              <span class="listen-card__tag">Hip-Hop · Beat</span>
+              <h3 class="listen-card__title">Untitled &amp; Unmastered 2</h3>
+              <p class="listen-card__note">Second in the series. Different mood, same approach — capture it before it's gone.</p>
+              <iframe class="sc-player" width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" loading="lazy" title="Untitled &amp; Unmastered 2 — SoundCloud player" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fwhyasmek%2Funtitled-unmastered-beat-2-1%2Fs-zey9C2ga7yK&color=%23e8c420&inverse=false&auto_play=false&show_user=true"></iframe>
+              <a class="listen-card__comment" href="https://soundcloud.com/whyasmek/untitled-unmastered-beat-2-1/s-zey9C2ga7yK" target="_blank" rel="noopener"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon> Leave a comment on SoundCloud →</a>
+            </div>
+          </div>
+
+          <div class="listen-card fade-in fade-in-delay-3">
+            <div class="listen-card__art">
+              <img class="listen-card__cover" src="/images/Song-cover-art/Spectral_Spaceships.webp" alt="Spectral Spaceships cover art" loading="lazy">
+            </div>
+            <div class="listen-card__body">
+              <span class="listen-card__tag">Single · with Bojangles</span>
+              <h3 class="listen-card__title">Spectral Spaceships</h3>
+              <p class="listen-card__note">A space-themed single made with Bojangles — mixed to v4 before I let it go. The most finished thing here.</p>
+              <iframe class="sc-player" width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" loading="lazy" title="Spectral Spaceships — SoundCloud player" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fwhyasmek%2Fspectral-spaceships-mix-v4%2Fs-Jql0vJM0wLv&color=%23e8c420&inverse=false&auto_play=false&show_user=true"></iframe>
+              <a class="listen-card__comment" href="https://soundcloud.com/whyasmek/spectral-spaceships-mix-v4/s-Jql0vJM0wLv" target="_blank" rel="noopener"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon> Leave a comment on SoundCloud →</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Comment invite bar -->
+        <div class="listen-invite fade-in">
+          <div class="listen-invite-text">
+            <strong>Drop a Comment</strong>
+            <p>Heard something you liked? Tell me. Heard something that could be better? Tell me that too. Real feedback > silence.</p>
+          </div>
+          <a href="https://soundcloud.com/why-asmek" target="_blank" rel="noopener" class="btn btn-gold" style="flex-shrink:0;">
+            Open SoundCloud →
+          </a>
+        </div>
+
+        <!-- Platform links -->
+        <div class="listen-platforms fade-in">
+          <a href="https://soundcloud.com/why-asmek" target="_blank" rel="noopener" class="listen-platform-row" aria-label="Listen on SoundCloud">
+            <span class="listen-platform-icon" style="display:flex;align-items:center;justify-content:center;width:1.4rem;">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="1.4rem" height="1.4rem" aria-hidden="true">
+                <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+              </svg>
+            </span>
+            <div class="listen-platform-info">
+              <p class="listen-platform-name">SoundCloud</p>
+              <p class="listen-platform-sub">Tracks, beats &amp; finished pieces — follow to stay updated</p>
+            </div>
+            <svg class="listen-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+
+          <a href="https://www.youtube.com/@whyasmek" target="_blank" rel="noopener" class="listen-platform-row" aria-label="Watch on YouTube">
+            <ion-icon name="logo-youtube" class="listen-platform-icon" aria-hidden="true"></ion-icon>
+            <div class="listen-platform-info">
+              <p class="listen-platform-name">YouTube</p>
+              <p class="listen-platform-sub">Music sessions &amp; uploads — subscribe</p>
+            </div>
+            <svg class="listen-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+
+          <a href="/contact.html" class="listen-platform-row" aria-label="Share Ableton tips">
+            <ion-icon name="chatbubble-ellipses-outline" class="listen-platform-icon" aria-hidden="true"></ion-icon>
+            <div class="listen-platform-info">
+              <p class="listen-platform-name">Share Tips</p>
+              <p class="listen-platform-sub">Got Ableton knowledge? I'm always learning — pass it on</p>
+            </div>
+            <svg class="listen-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         MUSIC RESOURCES
+    ════════════════════════════════════════ -->
+    <section class="music-resources" aria-labelledby="mr-heading">
+      <div class="container">
+        <div class="fade-in">
+          <p class="section-label">PlayLab &amp; Resources</p>
+          <h2 class="t-display-lg" id="mr-heading">Learn the <span class="text-gold">Craft.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:520px; margin-top:0.8rem;">
+            The interactive toolkits I build and lean on — and the demo EP that kicked it all off.
+            <a href="/playlab.html" style="color:var(--gold); text-decoration:none;">Browse all toolkits →</a>
+          </p>
+        </div>
+
+        <div class="mr-grid">
+
+          <a href="/playlab/music-theory.html" class="mr-card fade-in">
+            <ion-icon name="musical-note-outline" class="mr-card__icon" aria-hidden="true"></ion-icon>
+            <h3 class="mr-card__title">Music Theory Guide</h3>
+            <p class="mr-card__desc">Scales, chords, progressions and modes — with an interactive piano and audio.</p>
+            <span class="mr-card__arrow">Open the guide →</span>
+          </a>
+
+          <a href="/playlab/fabfilter-vocal-mixing.html" class="mr-card fade-in fade-in-delay-1">
+            <ion-icon name="mic-outline" class="mr-card__icon" aria-hidden="true"></ion-icon>
+            <h3 class="mr-card__title">Vocal Mixing Guide</h3>
+            <p class="mr-card__desc">Step-by-step FabFilter vocal chain — EQ, compression, de-essing, saturation, reverb.</p>
+            <span class="mr-card__arrow">Open the guide →</span>
+          </a>
+
+          <a href="/playlab/compression.html" class="mr-card fade-in fade-in-delay-2">
+            <ion-icon name="options-outline" class="mr-card__icon" aria-hidden="true"></ion-icon>
+            <h3 class="mr-card__title">Compression (Pro-C3)</h3>
+            <p class="mr-card__desc">A complete compression reference — thresholds, ratios, attack and release.</p>
+            <span class="mr-card__arrow">Open the guide →</span>
+          </a>
+
+          <a href="/playlab.html" class="mr-card fade-in">
+            <ion-icon name="grid-outline" class="mr-card__icon" aria-hidden="true"></ion-icon>
+            <h3 class="mr-card__title">All Labs</h3>
+            <p class="mr-card__desc">Theory, mixing, sound design and more — the full set, including what's on the way.</p>
+            <span class="mr-card__arrow">Browse toolkits →</span>
+          </a>
+
+          <a href="/post.html?slug=post-mixing-basics" class="mr-card fade-in fade-in-delay-1">
+            <ion-icon name="pulse-outline" class="mr-card__icon" aria-hidden="true"></ion-icon>
+            <h3 class="mr-card__title">Mixing Frequencies</h3>
+            <p class="mr-card__desc">The blog write-up on frequency space, kick vs 808, and stereo placement.</p>
+            <span class="mr-card__arrow">Read on the blog →</span>
+          </a>
+
+          <a href="https://soundcloud.com/whyasmek/sets/fear-loathing-in-los-angeles/s-sFooYNRNQrk" target="_blank" rel="noopener" class="mr-card fade-in fade-in-delay-2">
+            <ion-icon name="disc-outline" class="mr-card__icon" aria-hidden="true"></ion-icon>
+            <h3 class="mr-card__title">Fear and Loathing in LA</h3>
+            <p class="mr-card__desc">The demo EP with Bojangles on SoundCloud. Explicit language. Where it all began.</p>
+            <span class="mr-card__arrow">Listen on SoundCloud →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-wordmark">WHY<span style="color:var(--gold)">A</span>SME<span style="color:var(--crimson-bright)">K</span></span>
+        <p class="footer-tagline">Play. Laugh. Repeat.<br>A digital space fueled by pure passion and creativity.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Find Me Online</h4>
+        <ul class="social-links">
+          <li><a href="https://discord.gg/8yQym9S" class="social-link" target="_blank" rel="noopener" aria-label="Discord"><ion-icon name="logo-discord"></ion-icon></a></li>
+          <li><a href="https://www.twitch.tv/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="Twitch"><ion-icon name="logo-twitch"></ion-icon></a></li>
+          <li><a href="https://www.youtube.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a></li>
+          <li><a href="https://instagram.com/whyasmek/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="https://soundcloud.com/why-asmek" class="social-link" target="_blank" rel="noopener" aria-label="SoundCloud">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
+              <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+            </svg>
+          </a></li>
+          <li><a href="https://www.tiktok.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a></li>
+          <li><a href="https://x.com/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 WHYASMEK. ALL RIGHTS RESERVED.</p>
+      <p class="footer-copy" style="color:var(--gold);">PLAY. LAUGH. REPEAT.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // ── CURSOR ──
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+    document.querySelectorAll('a, button, .listen-card, .listen-platform-row').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+
+    // ── WAVEFORM BARS in listen cards ──
+    ['waves1', 'waves2', 'waves3', 'waves4'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      for (let i = 0; i < 24; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'listen-card__wave-bar';
+        bar.style.setProperty('--d', (Math.random() * 1.2 + 0.6) + 's');
+        bar.style.height = (Math.random() * 70 + 20) + '%';
+        bar.style.animationDelay = (Math.random() * 1.5) + 's';
+        el.appendChild(bar);
+      }
+    });
+
+    // ── SMOOTH SCROLL for anchor links ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+
+    // ── FADE-IN OBSERVER ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script src="/js/whyasmek-ui.js" defer></script>
+</body>
+</html>

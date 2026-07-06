@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A complete compression reference built around FabFilter Pro-C — every mode and parameter explained, with real starting settings for drums, bass, vocals, and buses. Whyasmek toolkit.">
+<meta property="og:title" content="Compression — Whyasmek">
+<meta name="theme-color" content="#e8c420">
+<title>Compression — Pro-C Reference — Whyasmek</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-47FCM78ST4');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Self-contained reskin: intentionally inlines its own theme (brand token values + bespoke widgets) and does NOT load /css/toolkit.css. This is deliberate, not drift -- see styleguide section 12, "Two build patterns". */
+
+:root {
+  --bg: #0d0a09;
+  --bg2: #130e0c;
+  --bg3: #1c1410;
+  --bg4: #261c16;
+  --bg5: #30231a;
+  --edge: rgba(232,224,208,0.06);
+  --edge2: rgba(232,224,208,0.11);
+  --edge3: rgba(232,224,208,0.18);
+  --text: #e8e0d0;
+  --text2: #8a7a6a;
+  --text3: #4a3a2e;
+  --acc: #e8c420;
+  --acc2: #f5d832;
+  --blue: #9ab0c8;
+  --teal: #5fd0b0;
+  --lime: #c2c46a;
+  --rose: #e0788f;
+  --purple: #b69cdc;
+  --amber: #f5b53a;
+  --mono: 'Space Mono', monospace;
+  --disp:   'Syne', sans-serif;
+  --serif: 'Syne', sans-serif;
+  --r:      10px;
+  --rlg:    16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--disp);
+  font-size:15px;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:340px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:72px 32px 56px;
+  position:relative;
+  border-bottom:1px solid var(--edge2);
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(232,196,32,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(154,176,200,0.07) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--acc);
+  border:1px solid rgba(232,196,32,0.35);
+  padding:4px 16px;
+  border-radius:20px;
+  margin-bottom:22px;
+  display:inline-block;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,58px);
+  font-weight:800;
+  letter-spacing:-0.03em;
+  line-height:1.1;
+  margin-bottom:14px;
+  background:linear-gradient(135deg,#fff 0%,var(--text2) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero h1 em{
+  font-style:normal;
+  -webkit-text-fill-color:var(--acc);
+}
+.hero-sub{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:16px;
+  color:var(--text2);
+  max-width:580px;
+  margin:0 auto 28px;
+  line-height:1.7;
+}
+.hero-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.htag{
+  font-family:var(--mono);
+  font-size:10px;
+  padding:4px 12px;
+  border-radius:20px;
+  border:1px solid var(--edge2);
+  color:var(--text3);
+  background:var(--bg2);
+  letter-spacing:0.06em;
+}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(7,8,13,0.93);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--edge);
+  display:flex;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--text3);
+  text-decoration:none;
+  padding:14px 18px;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:all .2s;
+}
+.nav a:hover{color:var(--text);border-bottom-color:var(--acc)}
+.nav a.active{color:var(--acc);border-bottom-color:var(--acc)}
+
+/* ── LAYOUT ── */
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.section{padding:64px 0;border-bottom:1px solid var(--edge)}
+.section:last-of-type{border-bottom:none}
+
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:36px}
+.sec-num{
+  font-family:var(--mono);font-size:10px;color:var(--acc);
+  padding:4px 10px;border:1px solid rgba(232,196,32,.3);border-radius:4px;
+  white-space:nowrap;margin-top:5px;letter-spacing:.08em;
+}
+.sec-head h2{
+  font-size:clamp(20px,3vw,30px);font-weight:700;
+  letter-spacing:-.02em;line-height:1.2;
+}
+.sec-head h2 span{color:var(--text3);font-weight:400}
+.sec-intro{color:var(--text2);font-family:var(--serif);font-style:italic;font-size:15px;
+  line-height:1.75;max-width:700px;margin-bottom:32px}
+
+/* ── CALLOUTS ── */
+.callout{
+  padding:16px 20px;border-radius:var(--r);
+  margin:14px 0;border-left:3px solid;font-size:13px;line-height:1.6;
+}
+.callout.warn{background:rgba(251,191,36,.07);border-color:var(--amber)}
+.callout.info{background:rgba(154,176,200,.07);border-color:var(--blue)}
+.callout.key{background:rgba(232,196,32,.07);border-color:var(--acc)}
+.callout.teal{background:rgba(0,229,204,.07);border-color:var(--teal)}
+.callout strong{color:var(--text)}
+.callout p{color:var(--text2);margin:0}
+
+/* ── CONCEPT CARDS ── */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:40px}
+.cc{
+  background:var(--bg2);border:1px solid var(--edge2);
+  border-radius:var(--rlg);padding:22px;position:relative;overflow:hidden;
+}
+.cc::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  border-radius:2px 2px 0 0;
+}
+.cc.orange::after{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.cc.blue::after{background:linear-gradient(90deg,var(--blue),var(--teal))}
+.cc.green::after{background:linear-gradient(90deg,var(--lime),var(--teal))}
+.cc.rose::after{background:linear-gradient(90deg,var(--rose),var(--purple))}
+.cc.amber::after{background:linear-gradient(90deg,var(--amber),var(--acc2))}
+.cc.purple::after{background:linear-gradient(90deg,var(--purple),var(--blue))}
+.cc-icon{font-size:26px;margin-bottom:10px;display:block}
+.cc h3{font-size:14px;font-weight:700;margin-bottom:7px}
+.cc p{font-size:12px;color:var(--text2);line-height:1.6}
+.cc-tag{
+  display:inline-block;font-family:var(--mono);font-size:10px;
+  margin-top:10px;padding:3px 9px;border-radius:4px;letter-spacing:.05em;
+}
+.orange .cc-tag{background:rgba(232,196,32,.15);color:var(--acc)}
+.blue .cc-tag{background:rgba(154,176,200,.15);color:var(--blue)}
+.green .cc-tag{background:rgba(127,255,110,.15);color:var(--lime)}
+.rose .cc-tag{background:rgba(255,77,141,.15);color:var(--rose)}
+.amber .cc-tag{background:rgba(251,191,36,.15);color:var(--amber)}
+.purple .cc-tag{background:rgba(192,132,252,.15);color:var(--purple)}
+
+/* ── SIGNAL CHAIN DIAGRAM ── */
+.chain{
+  display:flex;align-items:center;gap:0;
+  background:var(--bg2);border:1px solid var(--edge2);
+  border-radius:var(--rlg);padding:24px 28px;
+  overflow-x:auto;margin-bottom:40px;
+}
+.chain-box{
+  flex-shrink:0;background:var(--bg3);border:1px solid var(--edge2);
+  border-radius:var(--r);padding:12px 18px;text-align:center;
+  min-width:110px;
+}
+.chain-box.active{border-color:var(--acc);background:rgba(232,196,32,.08)}
+.chain-box.active .chain-label{color:var(--acc)}
+.chain-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--text3);margin-bottom:4px}
+.chain-name{font-size:12px;font-weight:600;color:var(--text)}
+.chain-arrow{font-size:18px;color:var(--text3);padding:0 10px;flex-shrink:0}
+.chain-note{
+  margin-left:20px;font-size:12px;color:var(--text2);
+  font-family:var(--serif);font-style:italic;line-height:1.6;
+  border-left:2px solid var(--acc);padding-left:14px;flex-shrink:0;max-width:220px;
+}
+
+/* ── MODE CARDS ── */
+.modes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:40px}
+.mode-card{
+  background:var(--bg2);border:1px solid var(--edge2);border-radius:var(--rlg);padding:20px;
+  transition:border-color .2s;
+}
+.mode-card:hover{border-color:var(--edge3)}
+.mode-name{
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--acc2);
+  margin-bottom:8px;display:flex;align-items:center;gap:8px;
+}
+.mode-badge{
+  font-size:9px;padding:2px 8px;border-radius:20px;font-weight:400;letter-spacing:.06em;
+  background:rgba(245,216,50,.12);color:var(--acc2);border:1px solid rgba(245,216,50,.25);
+}
+.mode-card h4{font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.mode-card p{font-size:12px;color:var(--text2);line-height:1.6}
+.mode-use{
+  font-family:var(--mono);font-size:10px;color:var(--teal);
+  margin-top:10px;padding:3px 0;border-top:1px solid var(--edge);
+}
+
+/* ── KNOB DIAGRAM ── */
+.knob-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:36px}
+.knob-card{
+  background:var(--bg2);border:1px solid var(--edge2);border-radius:var(--r);padding:16px 18px;
+}
+.knob-name{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.knob-card p{font-size:12px;color:var(--text2);line-height:1.55}
+.knob-range{
+  font-family:var(--mono);font-size:10px;color:var(--amber);
+  margin-top:8px;padding:2px 0;
+}
+
+/* ── COMPRESSION TABLES ── */
+.inst-block{margin-bottom:36px}
+.inst-head{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 18px;background:var(--bg3);
+  border:1px solid var(--edge2);border-radius:var(--r) var(--r) 0 0;border-bottom:none;
+}
+.inst-head .ico{font-size:18px}
+.inst-head h3{font-size:14px;font-weight:700}
+.cat-pill{
+  font-family:var(--mono);font-size:10px;padding:3px 10px;
+  border-radius:20px;margin-left:auto;letter-spacing:.05em;
+}
+.p-drums{background:rgba(232,196,32,.18);color:var(--acc);border:1px solid rgba(232,196,32,.3)}
+.p-bass{background:rgba(255,77,141,.18);color:var(--rose);border:1px solid rgba(255,77,141,.3)}
+.p-synth{background:rgba(192,132,252,.18);color:var(--purple);border:1px solid rgba(192,132,252,.3)}
+.p-strings{background:rgba(0,229,204,.18);color:var(--teal);border:1px solid rgba(0,229,204,.3)}
+.p-guitar{background:rgba(251,191,36,.18);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+.p-vocal{background:rgba(255,77,141,.18);color:var(--rose);border:1px solid rgba(255,77,141,.3)}
+.p-bus{background:rgba(154,176,200,.18);color:var(--blue);border:1px solid rgba(154,176,200,.3)}
+.p-wind{background:rgba(127,255,110,.18);color:var(--lime);border:1px solid rgba(127,255,110,.3)}
+
+table.ct{
+  width:100%;border-collapse:collapse;
+  background:var(--bg2);border:1px solid var(--edge2);
+  border-radius:0 0 var(--r) var(--r);overflow:hidden;font-size:12.5px;
+}
+table.ct thead tr{background:var(--bg3);border-bottom:1px solid var(--edge2)}
+table.ct th{
+  padding:9px 13px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--text3);
+  font-weight:500;text-align:left;white-space:nowrap;
+}
+table.ct td{padding:11px 13px;border-bottom:1px solid var(--edge);vertical-align:top;line-height:1.55}
+table.ct tr:last-child td{border-bottom:none}
+table.ct tr:hover td{background:rgba(255,255,255,0.015)}
+
+.pill-mode{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  padding:3px 9px;border-radius:20px;white-space:nowrap;display:inline-block;
+}
+.pm-vin{background:rgba(232,196,32,.15);color:var(--acc);border:1px solid rgba(232,196,32,.25)}
+.pm-opt{background:rgba(0,229,204,.15);color:var(--teal);border:1px solid rgba(0,229,204,.25)}
+.pm-std{background:rgba(154,176,200,.15);color:var(--blue);border:1px solid rgba(154,176,200,.25)}
+.pm-glue{background:rgba(127,255,110,.15);color:var(--lime);border:1px solid rgba(127,255,110,.25)}
+.pm-lim{background:rgba(192,132,252,.15);color:var(--purple);border:1px solid rgba(192,132,252,.25)}
+.pm-mb{background:rgba(251,191,36,.15);color:var(--amber);border:1px solid rgba(251,191,36,.25)}
+
+.v-ratio{font-family:var(--mono);font-size:11px;color:var(--acc2);font-weight:700}
+.v-time{font-family:var(--mono);font-size:11px;color:var(--blue)}
+.v-gr{font-family:var(--mono);font-size:11px;color:var(--rose);font-weight:700}
+.v-tip{font-size:12px;color:var(--text2);line-height:1.55}
+.v-tip strong{color:var(--text);font-weight:600}
+
+/* ── GR METER VISUAL ── */
+.gr-meter-wrap{
+  background:var(--bg2);border:1px solid var(--edge2);border-radius:var(--rlg);
+  padding:26px;margin-bottom:40px;
+}
+.gr-meter-wrap h3{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text3);margin-bottom:20px;
+}
+.gr-rows{display:flex;flex-direction:column;gap:9px}
+.gr-row{display:flex;align-items:center;gap:12px}
+.gr-label{font-size:11px;color:var(--text2);width:160px;flex-shrink:0;text-align:right;font-family:var(--mono)}
+.gr-bar-wrap{flex:1;background:var(--bg3);height:16px;border-radius:4px;overflow:hidden;position:relative}
+.gr-bar{height:100%;border-radius:4px}
+.gr-val{font-family:var(--mono);font-size:10px;color:var(--text3);width:80px;flex-shrink:0}
+.gr-scale{
+  display:flex;justify-content:flex-end;margin-left:172px;
+  margin-top:6px;font-family:var(--mono);font-size:9px;color:var(--text3);gap:0;
+}
+.gr-scale span{flex:1;text-align:center}
+
+/* GR bar colors by intensity */
+.gr-gentle{background:linear-gradient(90deg,var(--lime),#4af08a)}
+.gr-moderate{background:linear-gradient(90deg,var(--amber),var(--acc2))}
+.gr-heavy{background:linear-gradient(90deg,var(--acc),var(--rose))}
+
+/* ── WORKFLOW BOX ── */
+.workflow{
+  background:var(--bg2);border:1px solid var(--edge2);border-radius:var(--rlg);
+  padding:26px;margin-bottom:32px;
+}
+.workflow h4{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:16px;
+}
+.wf-steps{display:flex;flex-direction:column;gap:12px}
+.wf-step{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:12px 14px;background:var(--bg3);border-radius:var(--r);
+  border-left:3px solid var(--edge2);
+}
+.wf-step.s-eq{border-left-color:var(--blue)}
+.wf-step.s-comp{border-left-color:var(--acc)}
+.wf-step.s-gain{border-left-color:var(--lime)}
+.wf-step.s-check{border-left-color:var(--amber)}
+.wf-n{
+  font-family:var(--mono);font-size:18px;font-weight:700;
+  color:var(--bg5);flex-shrink:0;line-height:1;min-width:24px;margin-top:1px;
+}
+.wf-body h5{font-size:13px;font-weight:700;margin-bottom:4px}
+.wf-body p{font-size:12px;color:var(--text2);line-height:1.55}
+
+/* ── PARAMETER DIAGRAM (visual) ── */
+.param-visual{
+  background:var(--bg2);border:1px solid var(--edge2);border-radius:var(--rlg);
+  padding:26px;margin-bottom:36px;overflow-x:auto;
+}
+.param-visual h3{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text3);margin-bottom:20px;
+}
+
+/* ── TIPS ── */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.tip-card{
+  background:var(--bg2);border:1px solid var(--edge2);
+  border-radius:var(--r);padding:18px 20px;display:flex;gap:14px;
+}
+.tip-n{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--bg5);flex-shrink:0;line-height:1;margin-top:2px;min-width:26px}
+.tip-card h4{font-size:13px;font-weight:700;margin-bottom:5px}
+.tip-card p{font-size:12px;color:var(--text2);line-height:1.55}
+
+/* ── FOOTER ── */
+.footer{padding:48px 32px;text-align:center;border-top:1px solid var(--edge);background:var(--bg2)}
+.footer p{font-size:12px;color:var(--text3);line-height:1.8}
+.footer strong{color:var(--text2)}
+
+@media(max-width:680px){
+  .hero{padding:48px 18px 36px}
+  .container{padding:0 14px}
+  .section{padding:48px 0}
+  table.ct{font-size:11px}
+  table.ct td,table.ct th{padding:8px 10px}
+  .chain{flex-direction:column;gap:4px}
+  .chain-arrow{transform:rotate(90deg)}
+}
+
+/* ===== WHYASMEK BRAND OVERRIDES ===== */
+.tk-header{position:sticky;top:0;z-index:300;height:64px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-inline:clamp(1rem,4vw,2.5rem);background:rgba(13,10,9,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--edge2);}
+.tk-logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.06em;color:var(--text);line-height:1;}
+.tk-logo img{width:38px;height:38px;border-radius:6px;object-fit:cover;}
+.tk-nav{display:flex;gap:2px;flex-wrap:wrap;}
+.tk-nav a{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text2);text-decoration:none;padding:6px 13px;border-radius:2px;transition:color .2s;}
+.tk-nav a:hover,.tk-nav a.tk-active{color:var(--acc);}
+.nav{top:64px!important;}
+.hero h1{font-family:'Bebas Neue',sans-serif!important;font-weight:400!important;letter-spacing:.03em!important;background:linear-gradient(135deg,var(--acc2),var(--acc))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;}
+.sec-head h2{font-family:'Bebas Neue',sans-serif!important;letter-spacing:.03em!important;}
+.sec-num{font-family:'Bebas Neue',sans-serif!important;}
+.hero::before{background:radial-gradient(ellipse 70% 55% at 50% -10%,rgba(232,196,32,0.13) 0%,transparent 65%),radial-gradient(ellipse 45% 35% at 82% 85%,rgba(155,26,42,0.13) 0%,transparent 60%)!important;}
+.hero-eyebrow{border-color:rgba(232,196,32,0.35)!important;}
+/* ===== categorized sub-nav (music-theory style) ===== */
+.nav-wrap{position:sticky;top:64px;z-index:200;background:rgba(13,10,9,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--edge2);}
+.nav-bar{display:flex;align-items:center;gap:6px;padding:10px 0;flex-wrap:wrap;}
+.nav-cat-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);cursor:pointer;border:1px solid transparent;border-radius:30px;background:var(--bg3);transition:all .18s;-webkit-tap-highlight-color:transparent;}
+.nav-cat-btn:hover{color:var(--text);border-color:var(--edge3);}
+.nav-cat-btn.open{color:var(--acc);border-color:rgba(232,196,32,.4);background:rgba(232,196,32,.1);}
+.nav-cat-btn.has-active{color:var(--acc2);}
+.nav-cat-btn .caret{font-size:8px;transition:transform .2s;opacity:.7;}
+.nav-cat-btn.open .caret{transform:rotate(180deg);}
+.nav-current-wrap{margin-left:auto;display:flex;align-items:center;gap:8px;padding-left:12px;}
+.nav-current-lbl{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;color:var(--acc2);white-space:nowrap;}
+@media(max-width:680px){.nav-current-wrap{display:none;}}
+.nav-panel{display:none;padding:6px 0 14px;border-top:1px solid var(--edge);}
+.nav-panel.open{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;}
+.nav-item{padding:12px 14px;font-family:var(--disp);font-size:13px;color:var(--text2);border:1px solid var(--edge);border-radius:8px;background:var(--bg2);transition:all .15s;text-align:left;text-decoration:none;display:block;-webkit-tap-highlight-color:transparent;}
+.nav-item:hover{color:var(--text);border-color:rgba(232,196,32,.4);background:var(--bg3);}
+.nav-item.active{color:var(--acc);border-color:var(--acc);background:rgba(232,196,32,.12);}
+section[id]{scroll-margin-top:118px;}
+/* notes moved into a full-width row beneath each table row */
+.ct-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table.ct tr.ct-note-row td{border-top:none!important;padding-top:0;padding-bottom:14px;}
+table.ct tr.ct-note-row .ct-note-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-right:7px;}
+@media(max-width:600px){.nav-cat-btn{padding:8px 13px;font-size:10px;}}
+/* ===== framework tab shell (driven by toolkit.js, styled in proc3 tokens) ===== */
+.tk-panel{display:none}
+.tk-panel.is-active{display:block; animation:tkFade .35s ease}
+@keyframes tkFade{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+.tk-tabs{position:sticky; top:64px; z-index:200; background:rgba(13,10,9,.96); backdrop-filter:blur(20px); border-bottom:1px solid var(--edge2)}
+.tk-tabs__inner{max-width:1160px; margin-inline:auto; padding-inline:24px}
+.tk-tabs__cats{display:flex; gap:6px; padding:9px 0 0; flex-wrap:wrap}
+.tk-cat{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--text2); background:var(--bg3); border:1px solid transparent; border-radius:30px; padding:8px 16px; cursor:pointer; transition:all .18s; white-space:nowrap; -webkit-tap-highlight-color:transparent}
+.tk-cat:hover{color:var(--text); border-color:var(--edge3)}
+.tk-cat.is-active{color:var(--bg); background:var(--acc); border-color:var(--acc); font-weight:700}
+.tk-tabs__secs{display:flex; gap:4px; padding:8px 0 9px; overflow-x:auto; scrollbar-width:none}
+.tk-tabs__secs::-webkit-scrollbar{display:none}
+.tk-sec-pill{flex:0 0 auto; font-family:var(--disp); font-weight:600; font-size:.84rem; color:var(--text2); background:transparent; border:1px solid transparent; border-radius:7px; padding:9px 14px; cursor:pointer; transition:all .15s; white-space:nowrap; -webkit-tap-highlight-color:transparent}
+.tk-sec-pill:hover{color:var(--text); background:var(--bg3)}
+.tk-sec-pill.is-active{color:var(--acc); border-color:var(--acc); background:rgba(232,196,32,.1)}
+.tk-pager{display:flex; justify-content:space-between; gap:12px; max-width:1160px; margin:clamp(2.4rem,5vw,3.5rem) auto 0; padding:1.6rem 24px 0; border-top:1px solid var(--edge)}
+.tk-pager button{flex:1; max-width:48%; text-align:left; cursor:pointer; background:var(--bg2); border:1px solid var(--edge); border-radius:10px; padding:1rem 1.2rem; transition:all .2s; -webkit-tap-highlight-color:transparent}
+.tk-pager button:hover{border-color:var(--acc2); background:var(--bg3); transform:translateY(-2px)}
+.tk-pager .dir{font-family:var(--mono); font-size:.55rem; letter-spacing:.16em; text-transform:uppercase; color:var(--acc); display:block; margin-bottom:.3rem}
+.tk-pager .lbl{font-family:var(--disp); font-size:1.2rem; color:var(--text); letter-spacing:.02em; line-height:1}
+.tk-pager .next{text-align:right}
+.tk-pager .ghost{visibility:hidden}
+.tk-top{position:fixed; bottom:20px; right:20px; width:46px; height:46px; border-radius:50%; background:var(--acc); color:var(--bg); border:none; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s, transform .15s; z-index:350; box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.tk-top.show{opacity:1; pointer-events:auto} .tk-top:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+<header class="tk-header">
+  <a href="/index.html" class="tk-logo" aria-label="Whyasmek Home">
+    <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+    <span>WHY<span style="color:#e8c420;">A</span>SME<span style="color:#c42038;">K</span></span>
+  </a>
+  <nav class="tk-nav" aria-label="Guide navigation">
+    <a href="/index.html">Home</a>
+    <a href="/playlab.html">PlayLab</a>
+    <a href="/music.html" class="tk-active">Music</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/resources.html">Resources</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Compression Reference Guide</div>
+  <h1>FabFilter <em>Pro-C3</em></h1>
+  <p class="hero-sub">A complete beginner-to-intermediate reference covering every compression mode, parameter, and application — from individual drums to full mix buses.</p>
+  <div class="hero-tags">
+    <span class="htag">Pro-C3</span>
+    <span class="htag">Always after EQ</span>
+    <span class="htag">Drums · Bass · Synths · Vocals</span>
+    <span class="htag">Bus Compression</span>
+    <span class="htag">Trap / Hip-Hop / R&B</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<main id="main">
+<div id="tk-tabs"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 01 — FUNDAMENTALS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="fundamentals" data-cat="basics" data-label="Fundamentals">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <div><h2>What Is Compression? <span>— The Core Concepts</span></h2></div>
+  </div>
+  <p class="sec-intro">A compressor automatically turns down a signal when it gets too loud — then you turn it back up. The result is a tighter, more controlled, more consistent sound. Pro-C3 gives you eight different "flavours" of how that happens.</p>
+
+  <div class="callout key" style="margin-bottom:28px;">
+    <p><strong>The golden rule: EQ always comes before compression in your signal chain.</strong> Set your EQ Eight (or Pro-Q4) first — cut the mud, boost the presence. Then compress. If you compress first, the compressor reacts to the frequencies you were about to remove. You waste gain reduction on energy you didn't want anyway.</p>
+  </div>
+
+  <!-- Signal chain -->
+  <div class="chain">
+    <div class="chain-box">
+      <div class="chain-label">Step 1</div>
+      <div class="chain-name">Audio Source</div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-box">
+      <div class="chain-label">Step 2</div>
+      <div class="chain-name">EQ Eight / Pro-Q4</div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-box active">
+      <div class="chain-label">Step 3 — YOU ARE HERE</div>
+      <div class="chain-name">Pro-C3</div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-box">
+      <div class="chain-label">Step 4</div>
+      <div class="chain-name">Saturation / FX</div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-box">
+      <div class="chain-label">Step 5</div>
+      <div class="chain-name">Fader / Bus</div>
+    </div>
+    <div class="chain-note">The compressor reacts to whatever it receives. Send it a clean, EQ'd signal — not a muddy one.</div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="cc orange">
+      <span class="cc-icon">📉</span>
+      <h3>Gain Reduction (GR)</h3>
+      <p>How many dB the compressor is pulling down at the loudest moment. A GR of -6 dB means the loudest peak is being turned down by 6 dB. Watch the GR meter in Pro-C3 — it moves in real time.</p>
+      <span class="cc-tag">Target: -2 to -10 dB depending on element</span>
+    </div>
+    <div class="cc blue">
+      <span class="cc-icon">🎚</span>
+      <h3>Makeup Gain</h3>
+      <p>After compression pulls the level down, Makeup Gain pushes it back up to match the original perceived loudness. Without it, compressed sounds just seem quieter, not better. In Pro-C3, enable Auto Gain for automatic compensation.</p>
+      <span class="cc-tag">Always set after dialling ratio + threshold</span>
+    </div>
+    <div class="cc green">
+      <span class="cc-icon">⬇</span>
+      <h3>Threshold</h3>
+      <p>The level at which the compressor starts working. Everything above the threshold gets compressed. Lower the threshold = compressor activates more often and catches more of the signal. Start at -20 dBFS and adjust while watching the GR meter.</p>
+      <span class="cc-tag">Lower = more compression</span>
+    </div>
+    <div class="cc rose">
+      <span class="cc-icon">📐</span>
+      <h3>Ratio</h3>
+      <p>How aggressively the peaks are turned down once the threshold is crossed. 2:1 = gentle, musical. 4:1 = moderate, the most common. 8:1+ = heavy, used on vocals and ad-libs. ∞:1 = limiter (hard ceiling).</p>
+      <span class="cc-tag">2:1 gentle → 8:1+ heavy</span>
+    </div>
+    <div class="cc amber">
+      <span class="cc-icon">▶</span>
+      <h3>Attack</h3>
+      <p>How quickly the compressor grabs the signal after it crosses the threshold. <strong>Slow attack</strong> lets the initial transient (the "snap" or "crack") pass through untouched before compressing. <strong>Fast attack</strong> grabs immediately — useful for very consistent sounds.</p>
+      <span class="cc-tag">Slow = preserves punch · Fast = clamps peaks</span>
+    </div>
+    <div class="cc purple">
+      <span class="cc-icon">⏹</span>
+      <h3>Release</h3>
+      <p>How quickly the compressor lets go after the signal drops back below the threshold. Too fast = pumping/breathing artefacts. Too slow = compressor never fully lets go between notes. Auto release in Pro-C3 is intelligent and usually excellent.</p>
+      <span class="cc-tag">Auto release is a safe starting point</span>
+    </div>
+  </div>
+
+  <!-- GR target visual -->
+  <div class="gr-meter-wrap">
+    <h3>Gain Reduction Targets — How Hard Should You Compress Each Element?</h3>
+    <div class="gr-rows">
+      <div class="gr-row"><div class="gr-label">Ad-Lib Vocal</div><div class="gr-bar-wrap"><div class="gr-bar gr-heavy" style="width:92%"></div></div><div class="gr-val">6–10 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Lead Vocal</div><div class="gr-bar-wrap"><div class="gr-bar gr-heavy" style="width:82%"></div></div><div class="gr-val">6–10 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Backing Vocals</div><div class="gr-bar-wrap"><div class="gr-bar gr-heavy" style="width:72%"></div></div><div class="gr-val">5–8 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Kick Drum</div><div class="gr-bar-wrap"><div class="gr-bar gr-moderate" style="width:55%"></div></div><div class="gr-val">4–6 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Snare</div><div class="gr-bar-wrap"><div class="gr-bar gr-moderate" style="width:52%"></div></div><div class="gr-val">4–6 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Electric Bass</div><div class="gr-bar-wrap"><div class="gr-bar gr-moderate" style="width:50%"></div></div><div class="gr-val">4–6 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Electric Guitar</div><div class="gr-bar-wrap"><div class="gr-bar gr-moderate" style="width:50%"></div></div><div class="gr-val">4–6 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Lead Synth</div><div class="gr-bar-wrap"><div class="gr-bar gr-moderate" style="width:42%"></div></div><div class="gr-val">3–5 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Piano / Keys</div><div class="gr-bar-wrap"><div class="gr-bar gr-moderate" style="width:40%"></div></div><div class="gr-val">3–5 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Trumpet / Lead Horn</div><div class="gr-bar-wrap"><div class="gr-bar gr-moderate" style="width:38%"></div></div><div class="gr-val">3–5 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Clap</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:36%"></div></div><div class="gr-val">3–5 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Acoustic Guitar</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:34%"></div></div><div class="gr-val">3–4 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Pluck / Arp</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:32%"></div></div><div class="gr-val">3–4 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Flute / Ocarina (lead)</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:30%"></div></div><div class="gr-val">2–4 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Strings</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:26%"></div></div><div class="gr-val">2–3 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Pads / Chords</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:22%"></div></div><div class="gr-val">2–3 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Hi-Hat</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:20%"></div></div><div class="gr-val">2–3 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Overhead / Room</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:18%"></div></div><div class="gr-val">2–3 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Drums Bus</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:32%"></div></div><div class="gr-val">2–4 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Vocal Bus</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:26%"></div></div><div class="gr-val">2–3 dB GR</div></div>
+      <div class="gr-row"><div class="gr-label">Melody / Perc Bus</div><div class="gr-bar-wrap"><div class="gr-bar gr-gentle" style="width:14%"></div></div><div class="gr-val">1–2 dB GR</div></div>
+    </div>
+    <div class="gr-scale">
+      <span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10+ dB</span>
+    </div>
+    <div style="display:flex;gap:18px;margin-top:16px;font-size:11px;color:var(--text2);flex-wrap:wrap;">
+      <span style="display:flex;align-items:center;gap:6px;"><span style="width:20px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--lime),#4af08a);display:inline-block"></span>Gentle (touch)</span>
+      <span style="display:flex;align-items:center;gap:6px;"><span style="width:20px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--amber),var(--acc2));display:inline-block"></span>Moderate (control)</span>
+      <span style="display:flex;align-items:center;gap:6px;"><span style="width:20px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--rose));display:inline-block"></span>Heavy (tame)</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 02 — COMPRESSION MODES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="modes" data-cat="basics" data-label="Modes">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <div><h2>Pro-C3 Compression Modes <span>— Which One & When</span></h2></div>
+  </div>
+  <p class="sec-intro">Pro-C3's eight modes each model a different classic hardware compressor personality. The mode changes how the compressor "feels" and responds — same settings, very different results. Choosing the right mode is as important as setting the ratio.</p>
+
+  <div class="modes-grid">
+    <div class="mode-card">
+      <div class="mode-name">Classic <span class="mode-badge">TRANSPARENT</span></div>
+      <h4>Clean, precise, programme-dependent</h4>
+      <p>The most transparent and accurate mode. Behaves mathematically — exactly what you set is what you get. No character colouration.</p>
+      <div class="mode-use">→ Best for: mix buses, mastering, any time you want compression without tone-shaping</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-name">Clean <span class="mode-badge">NEUTRAL</span></div>
+      <h4>Smooth, modern, gentle compression</h4>
+      <p>Similar to Classic but with softer knee behaviour. Very gentle and musical. Excellent for sources that should feel compressed but not obviously so.</p>
+      <div class="mode-use">→ Best for: pads, strings, acoustic instruments, anything needing subtle glue</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-name">Vocal <span class="mode-badge">PROGRAMME-DEPENDENT</span></div>
+      <h4>Designed specifically for the human voice</h4>
+      <p>Attack and release adapt automatically to vocal phrases and breaths. Manages dynamic swings while keeping the performance natural. One of the most useful modes in Pro-C3.</p>
+      <div class="mode-use">→ Best for: lead vocals, rap vocals, sung vocals, spoken word</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-name">Mastering <span class="mode-badge">ULTRA-TRANSPARENT</span></div>
+      <h4>Invisible compression at the master bus</h4>
+      <p>Zero colouration. The most transparent mode available — designed for master bus work where the goal is control without any sonic footprint.</p>
+      <div class="mode-use">→ Best for: master bus, stem buses, any final output stage</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-name">Bus <span class="mode-badge">GLUE COMPRESSION</span></div>
+      <h4>Cohesion and glue across group buses</h4>
+      <p>Adds subtle harmonic density while compressing. Makes individual elements feel like they belong to the same group. The "magic glue" sound of classic SSL mix buses.</p>
+      <div class="mode-use">→ Best for: drums bus, vocal bus, melody bus, full mix bus</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-name">Pump <span class="mode-badge">SIDECHAIN / CREATIVE</span></div>
+      <h4>Sidechaining, pumping, ducking effects</h4>
+      <p>Designed for rhythmic pumping effects. When sidechained to the kick, it makes the entire mix duck rhythmically to the beat — a defining technique in electronic music.</p>
+      <div class="mode-use">→ Best for: sidechain compression, pumping pads, EDM-style ducking</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-name">Opto <span class="mode-badge">SMOOTH / MUSICAL</span></div>
+      <h4>Optical-style: smooth, slow, programme-dependent</h4>
+      <p>Models optical attenuator compressors (like the LA-2A). The release is slow and natural — release time is automatic and programme-dependent. Very musical on bass and vocals.</p>
+      <div class="mode-use">→ Best for: electric bass, lead vocal, acoustic guitar, anything needing a "vintage" feel</div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-name">Vintage <span class="mode-badge">CHARACTER / COLOUR</span></div>
+      <h4>FET-style: fast, punchy, adds harmonic colour</h4>
+      <p>Models vintage FET compressors (like the 1176). Fast attack and release. Adds harmonic colour and "snap" to the transient. The most characterful mode — you hear it working.</p>
+      <div class="mode-use">→ Best for: kick drum, snare, electric guitar, any source needing "snap" and character</div>
+    </div>
+  </div>
+
+  <!-- Quick mode pick table -->
+  <h3 style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;">Mode Quick-Pick Guide</h3>
+  <table class="ct">
+    <thead><tr><th>Situation</th><th>Recommended Mode</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Kick / Snare</td><td><span class="pill-mode pm-vin">Vintage</span></td><td class="v-tip">FET snap adds character and punch. Fast attack options let the transient breathe.</td></tr>
+      <tr><td>Electric Bass / 808</td><td><span class="pill-mode pm-opt">Opto</span></td><td class="v-tip">Smooth, musical response. Preserves the note and pick attack. Sounds natural on low frequencies.</td></tr>
+      <tr><td>Lead Vocal (any genre)</td><td><span class="pill-mode pm-std">Vocal</span></td><td class="v-tip">Programme-dependent attack/release adapts to the phrasing automatically. Designed for this job.</td></tr>
+      <tr><td>Pads / Strings</td><td><span class="pill-mode pm-std">Clean</span></td><td class="v-tip">Smooth knee, no colouration. Gentle touch that doesn't interrupt the swell or release of sustained sounds.</td></tr>
+      <tr><td>Drums Bus</td><td><span class="pill-mode pm-glue">Bus</span></td><td class="v-tip">Cohesion glue. Elements breathe together as one kit. Adds subtle density.</td></tr>
+      <tr><td>Vocal Bus</td><td><span class="pill-mode pm-glue">Bus</span></td><td class="v-tip">Makes lead, BVs, and ad-libs sit as one unified vocal group without squashing any individual element.</td></tr>
+      <tr><td>Master Bus</td><td><span class="pill-mode pm-std">Mastering</span></td><td class="v-tip">Invisible compression. No sonic footprint — just control.</td></tr>
+      <tr><td>Sidechain / Pumping</td><td><span class="pill-mode pm-std">Pump</span></td><td class="v-tip">Built specifically for rhythmic ducking and sidechain effects.</td></tr>
+      <tr><td>Overhead / Room mics</td><td><span class="pill-mode pm-glue">Bus</span> or <span class="pill-mode pm-std">Clean</span></td><td class="v-tip">Gentle glue. Ties the air of cymbals and room together without obvious compression artefacts.</td></tr>
+      <tr><td>Trumpet / Lead Brass</td><td><span class="pill-mode pm-std">Vocal</span> or <span class="pill-mode pm-vin">Vintage</span></td><td class="v-tip">Vocal mode handles dynamic phrasing well. Vintage adds character on aggressive brass lines.</td></tr>
+      <tr><td>Flute / Wind (lead)</td><td><span class="pill-mode pm-opt">Opto</span></td><td class="v-tip">Smooth optical response preserves the breathy character of wind instruments without over-clamping.</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 03 — PARAMETERS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="parameters" data-cat="basics" data-label="Parameters">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <div><h2>Every Parameter Explained <span>— What Each Knob Does</span></h2></div>
+  </div>
+  <p class="sec-intro">Pro-C3 is more complex than a basic compressor. Here is every control — what it does, what to listen for, and safe starting ranges for beginners.</p>
+
+  <div class="knob-grid">
+    <div class="knob-card">
+      <div class="knob-name">THRESHOLD</div>
+      <p>The level (in dBFS) above which compression begins. Lower = compressor activates on more of the signal. Watch the GR meter — if it's not moving, lower the threshold.</p>
+      <div class="knob-range">Start: −20 dBFS → adjust until GR meter moves at target amount</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">RATIO</div>
+      <p>How aggressively peaks above the threshold are turned down. 2:1 = for every 2 dB above threshold, only 1 dB passes. 4:1 is the most common all-purpose ratio.</p>
+      <div class="knob-range">2:1 gentle · 4:1 standard · 8:1 heavy · ∞:1 limiter</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">ATTACK</div>
+      <p>Time (in ms) before the compressor grabs after the threshold is crossed. Slow attack = transient passes through first (punchy). Fast attack = clamps immediately (consistent).</p>
+      <div class="knob-range">Drums: 10–30 ms · Vocals: 5–10 ms · Bass: 30–60 ms</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">RELEASE</div>
+      <p>Time (in ms) before the compressor lets go after the signal drops below threshold. Too fast = pumping. Too slow = compressor never resets. Auto is excellent in Pro-C3.</p>
+      <div class="knob-range">Default: Auto · Manual: 60–200 ms for most sources</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">KNEE</div>
+      <p>How abruptly the compression kicks in at the threshold. Hard knee = instant grab. Soft knee = gradual, more transparent. Soft knee sounds less obvious and is better for buses.</p>
+      <div class="knob-range">Hard: drums, transients · Soft: vocals, buses, pads</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">GAIN (MAKEUP)</div>
+      <p>Adds volume back after compression has pulled the level down. The goal: compressed and uncompressed sounds should feel equally loud (use A/B bypass to check). Enable Auto Gain for automatic compensation.</p>
+      <div class="knob-range">Add until bypass A/B sounds equal in loudness</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">MIX (PARALLEL)</div>
+      <p>Blends the compressed signal with the uncompressed dry signal. 100% = fully compressed. 50% = parallel compression. Keeps the natural dynamics while adding density underneath.</p>
+      <div class="knob-range">100% standard · 40–70% for parallel compression technique</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">LOOKAHEAD</div>
+      <p>Delays the audio slightly so the compressor can "see" peaks before they arrive. Allows faster, more accurate attack without clicks or distortion. Use 1–3 ms on transient-heavy sources.</p>
+      <div class="knob-range">0 ms default · 1–3 ms on drums and peaks</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">HOLD</div>
+      <p>Keeps the compressor engaged for a set time after the signal drops below threshold. Prevents the compressor from "breathing" on rhythmic material. Most useful on drums and bass.</p>
+      <div class="knob-range">0 ms default · 20–50 ms on kick/snare if pumping</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">CHANNEL LINK</div>
+      <p>On stereo tracks, Link = both channels compress together (avoids stereo image shifting). Mid/Side = compress the centre and sides independently. Link is the safe default for most sources.</p>
+      <div class="knob-range">Always Link stereo tracks · M/S for creative bus shaping</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">SC EQ (SIDECHAIN)</div>
+      <p>Filters what the compressor "listens to" before making decisions. High-pass the sidechain signal so low-frequency energy doesn't trigger compression unnecessarily on the vocal or mix bus.</p>
+      <div class="knob-range">HP at 80–200 Hz on vocal sidechain to avoid bass-triggered compression</div>
+    </div>
+    <div class="knob-card">
+      <div class="knob-name">OVERSAMPLING</div>
+      <p>Increases internal processing resolution for cleaner transient handling, especially at high GR settings. Increases CPU use. Enable on individual tracks needing precision; disable on buses for efficiency.</p>
+      <div class="knob-range">Off default · Enable on lead vocal or kick at heavy GR</div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <p><strong>Attack & Release interaction:</strong> These two work together. Fast attack + fast release = pumping. Slow attack + slow release = smooth but may not catch peaks quickly enough. For most sources: start with the attack time that preserves the transient you want, then set release to Auto and let Pro-C3 decide. Adjust manually only if you hear pumping or breathing artefacts.</p>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 04 — WORKFLOW -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="workflow" data-cat="basics" data-label="Workflow">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <div><h2>Step-by-Step Workflow <span>— How to Set Up Pro-C3 Every Time</span></h2></div>
+  </div>
+  <p class="sec-intro">Follow this order every single time you open Pro-C3 on a new track. Doing it out of order leads to inconsistent results and missed compression.</p>
+
+  <div class="workflow">
+    <h4>The Compression Workflow — In Order</h4>
+    <div class="wf-steps">
+      <div class="wf-step s-eq">
+        <div class="wf-n">1</div>
+        <div class="wf-body">
+          <h5>EQ first — always</h5>
+          <p>Open your EQ Eight or Pro-Q4. Make all your cuts (mud, mud zone, HP filter) and boosts (presence, air) before touching the compressor. The compressor will now only react to the frequency-balanced signal you want.</p>
+        </div>
+      </div>
+      <div class="wf-step s-comp">
+        <div class="wf-n">2</div>
+        <div class="wf-body">
+          <h5>Choose the correct mode</h5>
+          <p>Select the Pro-C3 mode for your source (see the Modes section). Vintage for drums/kick. Opto for bass. Vocal for lead vocals. Bus for group buses. The mode defines the character before you touch any other control.</p>
+        </div>
+      </div>
+      <div class="wf-step s-comp">
+        <div class="wf-n">3</div>
+        <div class="wf-body">
+          <h5>Set ratio first, threshold second</h5>
+          <p>Set your target ratio for the source (e.g. 4:1 for kick). Then slowly lower the threshold while watching the GR meter until it hits your target GR range (e.g. -4 to -6 dB for kick). Don't set threshold then ratio — you'll overshoot.</p>
+        </div>
+      </div>
+      <div class="wf-step s-comp">
+        <div class="wf-n">4</div>
+        <div class="wf-body">
+          <h5>Set attack to preserve the transient you want</h5>
+          <p>Ask: do I want this sound to "hit" first, then get compressed? Then use a slow attack (20–30 ms for kick). Do I want it controlled immediately? Then use a fast attack (5–10 ms for vocal). Listen to the transient, not the level.</p>
+        </div>
+      </div>
+      <div class="wf-step s-comp">
+        <div class="wf-n">5</div>
+        <div class="wf-body">
+          <h5>Set release — start with Auto</h5>
+          <p>Leave release on Auto. Pro-C3's Auto release is musically intelligent and avoids pumping in most cases. Only switch to manual if you hear the compressor "breathing" between notes or the sustain sounds unnatural.</p>
+        </div>
+      </div>
+      <div class="wf-step s-gain">
+        <div class="wf-n">6</div>
+        <div class="wf-body">
+          <h5>Apply Makeup Gain</h5>
+          <p>Enable Auto Gain or manually add gain until the compressed signal sounds the same loudness as the uncompressed signal when you toggle bypass. This is critical — without makeup gain, compression just sounds like "quieter," not "better."</p>
+        </div>
+      </div>
+      <div class="wf-step s-check">
+        <div class="wf-n">7</div>
+        <div class="wf-body">
+          <h5>A/B bypass check in context</h5>
+          <p>Toggle Pro-C3's bypass in the full mix (not soloed). The compressed version should sound more controlled and consistent — not obviously "pumping" or "squashed." If it sounds worse, reduce the ratio or raise the threshold.</p>
+        </div>
+      </div>
+      <div class="wf-step s-check">
+        <div class="wf-n">8</div>
+        <div class="wf-body">
+          <h5>Consider the Mix knob (parallel compression)</h5>
+          <p>If the compression sounds great but is killing some of the natural dynamics or life of the performance, pull the Mix knob back to 50–70%. This is parallel compression — you get the density and punch of heavy compression while keeping the original dynamics underneath.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <p><strong>The bypass A/B test is mandatory.</strong> Your ears adapt to compression quickly. After setting it up, bypass Pro-C3 and listen. If both sound equally loud (you set makeup gain correctly) and the compressed version feels more controlled without sounding "squashed," you've done it right. If the bypass sounds more alive, you are over-compressing.</p>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 05 — DRUMS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="drums" data-cat="sources" data-label="Drums">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <div><h2>Drums <span>— Kick, Snare, Clap, Hats, Overheads</span></h2></div>
+  </div>
+  <p class="sec-intro">Drums are all about transients. The goal of compression on individual drum elements is to control the sustain and consistency while leaving the initial "hit" intact. The attack time is the most critical setting.</p>
+
+  <div class="callout info" style="margin-bottom:28px;">
+    <p><strong>Key principle for drums:</strong> Use a <strong>slow attack</strong> to let the transient punch through first, then the compressor grabs the tail. Too fast an attack on a kick or snare squashes the snap that makes it feel physical and impactful. If your kick sounds "small" after compression, your attack is too fast.</p>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🥁</span><h3>Kick Drum</h3><span class="cat-pill p-drums">DRUMS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-vin">Vintage</span></td>
+          <td><span class="v-ratio">4:1</span></td>
+          <td><span class="v-time">20–30 ms</span></td>
+          <td><span class="v-time">Auto / 50 ms</span></td>
+          <td><span class="v-gr">4–6 dB</span></td>
+          <td class="v-tip"><strong>Slow attack is the entire point.</strong> It lets the "thwack" of the beater hit pass through completely before the compressor grabs the sustain and body. Vintage mode adds FET-style snap and harmonic character. If the kick sounds thin, raise the release time.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout warn" style="margin-top:10px;">
+      <p><strong>Practical example:</strong> Set attack to 25 ms. Play the kick. The initial punch should feel unaffected — the compression only catches the "boom" after the attack. If it sounds like the punch is being swallowed, increase the attack time to 35–40 ms.</p>
+    </div>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎯</span><h3>Snare / Rim</h3><span class="cat-pill p-drums">DRUMS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-vin">Vintage</span></td>
+          <td><span class="v-ratio">3:1 – 4:1</span></td>
+          <td><span class="v-time">8–15 ms</span></td>
+          <td><span class="v-time">60–100 ms</span></td>
+          <td><span class="v-gr">4–6 dB</span></td>
+          <td class="v-tip">Snare needs a faster response than kick because the crack is much shorter. <strong>Compression adds consistency</strong> — it catches the louder hits and raises the quieter ones. Vintage mode adds the "snap" that makes snares feel present and alive.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">👏</span><h3>Clap</h3><span class="cat-pill p-drums">DRUMS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">4:1</span></td>
+          <td><span class="v-time">5–10 ms</span></td>
+          <td><span class="v-time">60–80 ms</span></td>
+          <td><span class="v-gr">3–5 dB</span></td>
+          <td class="v-tip">Claps are extremely transient-heavy. <strong>Compression tames the loudest hits without killing the crack.</strong> Classic mode keeps it clean and transparent. Fast release ensures the compressor resets before the next hit.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🔔</span><h3>Hi-Hat (Closed / Open)</h3><span class="cat-pill p-drums">DRUMS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">2:1 – 3:1</span></td>
+          <td><span class="v-time">Fastest available</span></td>
+          <td><span class="v-time">40–60 ms</span></td>
+          <td><span class="v-gr">2–3 dB</span></td>
+          <td class="v-tip"><strong>Gentle compression only.</strong> Too much kills the natural shimmer and openness. The goal is light consistency — not taming. Often hats need no compression at all if they were recorded or sampled at consistent levels.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">✨</span><h3>Overhead / Room Mics</h3><span class="cat-pill p-drums">DRUMS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-glue">Bus</span></td>
+          <td><span class="v-ratio">2:1</span></td>
+          <td><span class="v-time">30 ms</span></td>
+          <td><span class="v-time">Auto</span></td>
+          <td><span class="v-gr">2–3 dB</span></td>
+          <td class="v-tip"><strong>Gentle glue.</strong> Ties cymbals and room ambience together without killing dynamics. Bus mode adds subtle cohesion. When the kick hits, all the overhead elements duck slightly together — they breathe as a unit.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 06 — BASS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="bass" data-cat="sources" data-label="Bass">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <div><h2>Bass <span>— 808, Electric Bass, Synth Bass</span></h2></div>
+  </div>
+  <p class="sec-intro">The goal of bass compression is evenness. Notes played softly and notes played hard should have similar perceived volumes. Bass is also where a limiter on the bus matters — a rogue bass peak can clip the master before you notice it.</p>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">💀</span><h3>808 / Sub Bass</h3><span class="cat-pill p-bass">BASS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-mb">Multiband / Opto</span></td>
+          <td><span class="v-ratio">3:1 (low band)</span></td>
+          <td><span class="v-time">Auto (optical-like)</span></td>
+          <td><span class="v-time">Auto</span></td>
+          <td><span class="v-gr">Even sustain</span></td>
+          <td class="v-tip"><strong>On 808s, the goal is consistent sustain across every note</strong> — not peak control. Low notes on an 808 are naturally louder than high notes. Opto mode (or Multiband Dynamics with only the low band active, below 200 Hz) smooths this out musically. Behaves like an optical compressor — slow and programme-dependent. <strong>Do not over-compress 808 or you lose the sub weight entirely.</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎸</span><h3>Electric Bass</h3><span class="cat-pill p-bass">BASS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-opt">Opto</span></td>
+          <td><span class="v-ratio">3:1 – 4:1</span></td>
+          <td><span class="v-time">40–60 ms</span></td>
+          <td><span class="v-time">120–180 ms</span></td>
+          <td><span class="v-gr">4–6 dB</span></td>
+          <td class="v-tip">Opto mode on bass is the most musical choice. <strong>The slow, programme-dependent response of optical compression preserves the pick/finger attack</strong> while levelling out the body of each note. Longer release prevents the compressor from "breathing" between bass notes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎛</span><h3>Synth Bass</h3><span class="cat-pill p-bass">BASS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">4:1</span></td>
+          <td><span class="v-time">10–20 ms</span></td>
+          <td><span class="v-time">100–150 ms</span></td>
+          <td><span class="v-gr">4–6 dB</span></td>
+          <td class="v-tip">Synth bass is often more consistent than electric bass, so you might need less compression. Use Classic mode for transparent control. The faster attack (vs. electric bass) works because synth bass transients are shorter and sharper than finger-played notes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 07 — MELODIC INSTRUMENTS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="melodic" data-cat="sources" data-label="Melodic">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">07</div>
+    <div><h2>Melodic Instruments <span>— Synths, Keys, Strings, Guitar</span></h2></div>
+  </div>
+  <p class="sec-intro">Melodic instruments generally need gentler compression than drums and bass. The goal is usually consistency and control — not character. Err on the side of less compression and preserve the dynamic expression of the performance.</p>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎹</span><h3>Lead Synth</h3><span class="cat-pill p-synth">SYNTH</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">3:1</span></td>
+          <td><span class="v-time">15–25 ms</span></td>
+          <td><span class="v-time">80–120 ms</span></td>
+          <td><span class="v-gr">3–5 dB</span></td>
+          <td class="v-tip"><strong>Controls peaks without squashing the character.</strong> The lead synth should feel dynamic and expressive — not clamped. If you're using the Mix knob (parallel compression at 60–70%), you can push the ratio harder and still keep the natural dynamics.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🌊</span><h3>Pad / Chord Synth</h3><span class="cat-pill p-synth">SYNTH</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Clean</span></td>
+          <td><span class="v-ratio">2:1</span></td>
+          <td><span class="v-time">30–50 ms</span></td>
+          <td><span class="v-time">150–200 ms</span></td>
+          <td><span class="v-gr">2–3 dB</span></td>
+          <td class="v-tip"><strong>Very gentle. Pads should breathe.</strong> Too much compression kills the natural swell and release that makes pads feel spatial and immersive. Clean mode is invisible — you'll barely notice it's there, which is the goal. Long release prevents the pad from "pumping" between chords.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎵</span><h3>Piano / Rhodes / Keys</h3><span class="cat-pill p-synth">KEYS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">3:1</span></td>
+          <td><span class="v-time">10–20 ms</span></td>
+          <td><span class="v-time">100–150 ms</span></td>
+          <td><span class="v-gr">3–5 dB</span></td>
+          <td class="v-tip">Piano has high transient peaks when keys are struck hard. <strong>Compression controls the loudest notes for an even performance</strong> — especially useful for sampled pianos where velocity layers can be uneven. Rhodes benefits more from Opto mode for a vintage character.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🪕</span><h3>Pluck / Arp</h3><span class="cat-pill p-synth">SYNTH</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">3:1</span></td>
+          <td><span class="v-time">5–10 ms</span></td>
+          <td><span class="v-time">60–80 ms</span></td>
+          <td><span class="v-gr">3–4 dB</span></td>
+          <td class="v-tip"><strong>Tighten the attack consistency across the arp pattern.</strong> Individual hits in an arp pattern can vary in level (especially from MIDI velocity). Compression ensures each pluck hits at a consistent level, making the rhythmic pattern feel locked in.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎻</span><h3>Strings / Violin Section / Ensemble</h3><span class="cat-pill p-strings">STRINGS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Clean</span></td>
+          <td><span class="v-ratio">2:1</span></td>
+          <td><span class="v-time">30–50 ms</span></td>
+          <td><span class="v-time">200–300 ms</span></td>
+          <td><span class="v-gr">2–3 dB</span></td>
+          <td class="v-tip"><strong>Strings need the longest release times of any instrument.</strong> Too short a release and the sustained bowing feels unnatural — the compressor pumps visibly between bow strokes. Use very gentle compression to control the initial bow attack while letting the sustain breathe freely.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎸</span><h3>Electric Guitar</h3><span class="cat-pill p-guitar">GUITAR</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-vin">Vintage</span></td>
+          <td><span class="v-ratio">4:1</span></td>
+          <td><span class="v-time">5–15 ms</span></td>
+          <td><span class="v-time">80–120 ms</span></td>
+          <td><span class="v-gr">4–6 dB</span></td>
+          <td class="v-tip"><strong>Electric guitar benefits from heavy compression.</strong> It adds sustain (notes ring longer), evenness, and the vintage FET character of the Vintage mode adds the "snap" that defines classic rock and modern guitar tones. For clean guitars, use Clean mode instead for a more transparent result.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🪸</span><h3>Acoustic Guitar</h3><span class="cat-pill p-guitar">GUITAR</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">3:1</span></td>
+          <td><span class="v-time">15–25 ms</span></td>
+          <td><span class="v-time">100–150 ms</span></td>
+          <td><span class="v-gr">3–4 dB</span></td>
+          <td class="v-tip"><strong>Moderate comp only. Acoustic guitars should still feel dynamic and alive.</strong> Too much compression on acoustic guitar kills the natural pick attack and the "bloom" of the body resonance. Use the Mix knob (70–80%) to blend in parallel compression if you want density without losing the openness.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 08 — VOCALS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="vocals" data-cat="sources" data-label="Vocals">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">08</div>
+    <div><h2>Vocals <span>— Lead, Backing Vocals, Ad-Libs</span></h2></div>
+  </div>
+  <p class="sec-intro">Vocals are the most compressed element in almost every modern production. The dynamic range of a rapper or singer can vary by 20+ dB from whisper to shout. Compression (often in two passes) brings everything to a consistent, intelligible level.</p>
+
+  <div class="callout key" style="margin-bottom:28px;">
+    <p><strong>Two-pass serial compression for lead vocals:</strong> Use two compressors in series. The <strong>first compressor</strong> catches the loudest peaks (ratio 4:1, fast attack, 3–5 dB GR). The <strong>second compressor</strong> adds consistent density (ratio 2:1, slower attack, 2–3 dB GR). The result is smoother than one compressor doing all the work at a high ratio. Less pumping, more natural.</p>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎤</span><h3>Lead Vocal — Rap / Trap</h3><span class="cat-pill p-vocal">VOCAL</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Vocal</span></td>
+          <td><span class="v-ratio">4:1 – 6:1</span></td>
+          <td><span class="v-time">5–10 ms</span></td>
+          <td><span class="v-time">100–150 ms</span></td>
+          <td><span class="v-gr">6–10 dB</span></td>
+          <td class="v-tip"><strong>Heavy compression is normal on rap vocals.</strong> The dynamic variation from verse to hook can be enormous. 6:1 ratio and 6–10 dB GR is a reasonable starting point. Vocal mode's programme-dependent behaviour adapts to phrasing automatically. Use two compressors in serial if pumping occurs. Enable SC EQ HP at 100 Hz so low rumble doesn't trigger the compressor.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎤</span><h3>Lead Vocal — R&B / Sung</h3><span class="cat-pill p-vocal">VOCAL</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Vocal</span></td>
+          <td><span class="v-ratio">4:1</span></td>
+          <td><span class="v-time">5–10 ms</span></td>
+          <td><span class="v-time">120–160 ms</span></td>
+          <td><span class="v-gr">6–8 dB</span></td>
+          <td class="v-tip">Sung R&B vocals benefit from a slightly longer release (vs. rap) to maintain the smoothness and sustain of held notes. <strong>The Vocal mode handles the contrast between quiet verses and loud choruses</strong> intelligently. Longer release times prevent the compressor from "pumping" between held notes and phrases.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎤</span><h3>Lead Vocal — Melodic / AutoTune</h3><span class="cat-pill p-vocal">VOCAL</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Vocal</span></td>
+          <td><span class="v-ratio">4:1 – 5:1</span></td>
+          <td><span class="v-time">8–12 ms</span></td>
+          <td><span class="v-time">100–140 ms</span></td>
+          <td><span class="v-gr">6–8 dB</span></td>
+          <td class="v-tip"><strong>AutoTune / melodic vocals often have uneven gain from pitch processing artefacts.</strong> Compression after pitch correction is especially important to smooth out these level inconsistencies. Run the vocal chain: EQ → Pitch Correction → Pro-C3. The compressor sees the final processed signal.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎶</span><h3>Backing Vocals / Harmonies</h3><span class="cat-pill p-vocal">VOCAL</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">4:1</span></td>
+          <td><span class="v-time">5–10 ms</span></td>
+          <td><span class="v-time">80–120 ms</span></td>
+          <td><span class="v-gr">5–8 dB</span></td>
+          <td class="v-tip"><strong>BVs need to be consistent so they sit as a solid wall behind the lead.</strong> Heavy compression is appropriate here because BVs are background — they should feel dense and consistent, not dynamic and expressive. The lead vocal carries the expression. BVs carry the harmony bed.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">✨</span><h3>Ad-Libs</h3><span class="cat-pill p-vocal">VOCAL</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">6:1 – 8:1</span></td>
+          <td><span class="v-time">3–8 ms</span></td>
+          <td><span class="v-time">80 ms</span></td>
+          <td><span class="v-gr">6–10 dB</span></td>
+          <td class="v-tip"><strong>Ad-libs jump around dynamically — heavy compression tames them without losing energy.</strong> High ratio (6:1–8:1) and fast attack keeps them from jumping out unpredictably. The goal is consistent energy behind the lead vocal, not a featured performance. If an ad-lib still feels too dynamic, automate its volume down by 3–4 dB in the loudest moments.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 09 — WIND & BRASS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="wind" data-cat="sources" data-label="Wind &amp; Brass">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">09</div>
+    <div><h2>Wind & Brass <span>— Flute, Trumpet, Sax, Trombone, Tuba</span></h2></div>
+  </div>
+  <p class="sec-intro">Wind and brass instruments have wide dynamic ranges — especially when moving between registers or playing from pianissimo to fortissimo. Compression helps control these swings while preserving the "breath" and articulation that make these instruments expressive.</p>
+
+  <div class="callout info" style="margin-bottom:28px;">
+    <p><strong>Wind instrument principle:</strong> Always use a slower attack than you think you need. The "blowing start" of a wind note is the equivalent of a transient — if you compress it too quickly, the instrument sounds like it has no beginning. Let the attack breathe, then compress the sustain. The Opto or Vocal mode handles this naturally.</p>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🪈</span><h3>Flute / Ocarina (Lead Role)</h3><span class="cat-pill p-wind">WIND</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-opt">Opto</span></td>
+          <td><span class="v-ratio">3:1</span></td>
+          <td><span class="v-time">20–35 ms</span></td>
+          <td><span class="v-time">120–180 ms</span></td>
+          <td><span class="v-gr">2–4 dB</span></td>
+          <td class="v-tip"><strong>Opto preserves the breathy, organic quality of flute and ocarina.</strong> The slow, programme-dependent release of optical compression lets the sustained note develop naturally before any gain reduction kicks in. Avoid fast attack — it kills the characteristic breath attack of wind instruments. In a supporting role, use half these GR values.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎺</span><h3>Trumpet / Lead Horn</h3><span class="cat-pill p-wind">BRASS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Vocal</span></td>
+          <td><span class="v-ratio">3:1 – 4:1</span></td>
+          <td><span class="v-time">15–25 ms</span></td>
+          <td><span class="v-time">100–150 ms</span></td>
+          <td><span class="v-gr">3–5 dB</span></td>
+          <td class="v-tip">Trumpet dynamics can swing dramatically between registers. <strong>Vocal mode is ideal</strong> because its programme-dependent algorithm naturally handles the phrasing of a lead brass instrument the same way it handles a singer. Vintage mode works too if you want more character and "blare."</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎷</span><h3>Alto / Tenor Saxophone</h3><span class="cat-pill p-wind">BRASS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-opt">Opto</span></td>
+          <td><span class="v-ratio">3:1 – 4:1</span></td>
+          <td><span class="v-time">25–40 ms</span></td>
+          <td><span class="v-time">150–200 ms</span></td>
+          <td><span class="v-gr">3–5 dB</span></td>
+          <td class="v-tip">Sax has a wide dynamic range and significant character differences between registers. <strong>Opto mode's smooth, slow response preserves the reed character and squawk without clamping.</strong> The longer release time prevents pumping between notes and phrases. SC EQ: HP at 150 Hz to prevent the low fundamental from triggering compression on higher notes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎺</span><h3>Trombone (Supporting)</h3><span class="cat-pill p-wind">BRASS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Classic</span></td>
+          <td><span class="v-ratio">2:1 – 3:1</span></td>
+          <td><span class="v-time">25–40 ms</span></td>
+          <td><span class="v-time">150–200 ms</span></td>
+          <td><span class="v-gr">2–4 dB</span></td>
+          <td class="v-tip">Trombone in a supporting role needs gentle compression. <strong>Its low fundamental (82 Hz) can trigger compression disproportionately</strong> — use the SC EQ to high-pass at 100–150 Hz so the compressor responds to the midrange character, not the sub energy. Classic mode keeps it transparent and supportive.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎺</span><h3>Tuba / Bass Horn</h3><span class="cat-pill p-wind">BRASS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-opt">Opto</span></td>
+          <td><span class="v-ratio">3:1</span></td>
+          <td><span class="v-time">30–50 ms</span></td>
+          <td><span class="v-time">200–300 ms</span></td>
+          <td><span class="v-gr">3–5 dB</span></td>
+          <td class="v-tip"><strong>Tuba behaves more like a bass instrument than a brass instrument from a compression standpoint.</strong> Treat it similarly to electric bass — Opto mode, slow attack, long release. Use SC EQ to HP at 80 Hz so sub frequencies don't dominate the gain reduction detector. If tuba co-exists with 808/bass, sidechain one to the other.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎵</span><h3>Clarinet</h3><span class="cat-pill p-wind">WIND</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-std">Clean</span></td>
+          <td><span class="v-ratio">2:1 – 3:1</span></td>
+          <td><span class="v-time">20–30 ms</span></td>
+          <td><span class="v-time">120–160 ms</span></td>
+          <td><span class="v-gr">2–4 dB</span></td>
+          <td class="v-tip">Clarinet has a distinctive hollow tone that compression can make worse if overdone. <strong>Clean mode, gentle ratio, and a light touch preserve the characteristic wooden resonance.</strong> The 250–500 Hz hollow zone should already be addressed in EQ — do not rely on compression to fix tonal problems.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎺</span><h3>Brass Section (Ensemble)</h3><span class="cat-pill p-wind">BRASS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-glue">Bus</span></td>
+          <td><span class="v-ratio">2:1</span></td>
+          <td><span class="v-time">25–40 ms</span></td>
+          <td><span class="v-time">150–200 ms</span></td>
+          <td><span class="v-gr">2–3 dB</span></td>
+          <td class="v-tip"><strong>Bus the entire brass section and apply glue compression.</strong> Individual brass instruments have different attack characters — bussing them together and applying light Bus mode compression makes them breathe as one unified section. When the trumpet peaks, the whole section ducks slightly together, creating cohesion.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 10 — GROUP BUSES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="buses" data-cat="sources" data-label="Buses">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">10</div>
+    <div><h2>Group Buses <span>— Glue, Consistency & Control at the Group Level</span></h2></div>
+  </div>
+  <p class="sec-intro">Bus compression is different from track compression. The goal on buses is <em>cohesion</em> — making individual elements feel like they belong to the same group. Less is always more at the bus stage. If you can clearly hear the bus compressor working, it's doing too much.</p>
+
+  <div class="callout key" style="margin-bottom:28px;">
+    <p><strong>The bus compression rule:</strong> Individual track compression handles peak control and character. Bus compression handles cohesion and glue. Never use bus compression to fix problems that should have been addressed on the individual tracks. If you're pushing 6+ dB GR on a bus, something is wrong upstream.</p>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🥁</span><h3>DRUMS Bus</h3><span class="cat-pill p-bus">BUS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-glue">Bus</span></td>
+          <td><span class="v-ratio">2:1</span></td>
+          <td><span class="v-time">Auto (fastest)</span></td>
+          <td><span class="v-time">Auto</span></td>
+          <td><span class="v-gr">2–4 dB</span></td>
+          <td class="v-tip"><strong>When the kick hits, the whole drum bus compresses — all elements breathe together as one kit.</strong> This is the "glue" sound of classic SSL mix buses. Bus mode at 2:1 is gentle but creates a sense of cohesion that makes the kit feel like it was recorded in the same room. Auto attack and release let Pro-C3 handle the rhythmic pumping intelligently.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">💀</span><h3>BASS Bus</h3><span class="cat-pill p-bus">BUS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-lim">Limiter</span></td>
+          <td><span class="v-ratio">∞:1 — Hard Limit</span></td>
+          <td><span class="v-time">N/A</span></td>
+          <td><span class="v-time">N/A</span></td>
+          <td><span class="v-gr">Safety ceiling −3 dBFS</span></td>
+          <td class="v-tip"><strong>A safety limiter on the bass bus catches any rogue peaks that survived individual track compression.</strong> Set the ceiling at -3 dBFS. Bass instruments — especially 808s on low notes — can have unpredictable sub peaks that clip the master before you notice. This limiter is insurance, not processing. If it's triggering more than occasionally, fix the individual tracks.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎹</span><h3>MELODY Bus</h3><span class="cat-pill p-bus">BUS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-glue">Bus</span></td>
+          <td><span class="v-ratio">1.5:1 – 2:1</span></td>
+          <td><span class="v-time">30 ms</span></td>
+          <td><span class="v-time">150 ms</span></td>
+          <td><span class="v-gr">1–2 dB</span></td>
+          <td class="v-tip"><strong>Very gentle glue. Melodic elements should feel cohesive, not squashed.</strong> The melody bus contains synths, keys, strings, plucks — instruments that should retain their individual character. Barely 1–2 dB GR is enough to create cohesion. If you can hear it obviously working, you are over-compressing the melody bus.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎤</span><h3>VOCAL Bus</h3><span class="cat-pill p-bus">BUS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-glue">Bus</span></td>
+          <td><span class="v-ratio">2:1</span></td>
+          <td><span class="v-time">10 ms</span></td>
+          <td><span class="v-time">100 ms</span></td>
+          <td><span class="v-gr">2–3 dB</span></td>
+          <td class="v-tip"><strong>Glues all vocal elements — lead, BVs, and ad-libs — into one consistent vocal group.</strong> A faster attack than the melody bus (10 ms vs. 30 ms) because vocals are more transient-heavy. The vocal bus should feel like one unified voice, not a collection of separate recordings stacked together.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🪘</span><h3>PERCUSSION Bus</h3><span class="cat-pill p-bus">BUS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-glue">Bus</span></td>
+          <td><span class="v-ratio">2:1</span></td>
+          <td><span class="v-time">Auto</span></td>
+          <td><span class="v-time">Auto</span></td>
+          <td><span class="v-gr">2–3 dB</span></td>
+          <td class="v-tip"><strong>Light glue so all percussion elements sit at the same perceived energy level.</strong> Shakers, tambourines, congas, and bongos can vary significantly in level. Bus compression ensures they form a coherent rhythmic texture rather than individual hits jumping out unpredictably.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="inst-block">
+    <div class="inst-head"><span class="ico">🎺</span><h3>BRASS / WIND Bus</h3><span class="cat-pill p-wind">BRASS BUS</span></div>
+    <table class="ct">
+      <thead><tr><th>Mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill-mode pm-glue">Bus</span></td>
+          <td><span class="v-ratio">2:1</span></td>
+          <td><span class="v-time">25–40 ms</span></td>
+          <td><span class="v-time">150–200 ms</span></td>
+          <td><span class="v-gr">2–3 dB</span></td>
+          <td class="v-tip"><strong>Bus your entire brass/wind section together.</strong> Apply Bus mode glue compression — when the loudest brass instrument peaks, the whole section ducks slightly, making them feel like one ensemble. Slower attack than the vocal bus preserves the wind instrument breath attack that defines their character.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 11 — PRO TIPS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section tk-panel" id="tips" data-cat="tips" data-label="Pro Tips">
+<div class="container">
+  <div class="sec-head">
+    <div class="sec-num">11</div>
+    <div><h2>Pro Tips <span>— Habits of Experienced Mixers</span></h2></div>
+  </div>
+  <p class="sec-intro">These are the principles that separate compression that sounds professional from compression that sounds like compression.</p>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-n">01</div>
+      <div><h4>EQ before compression — always</h4><p>The compressor reacts to every frequency it receives. If you haven't cut the mud at 300 Hz yet, the compressor will duck every time that low-mid energy peaks — wasting gain reduction on something you were going to remove anyway.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">02</div>
+      <div><h4>The bypass test is mandatory</h4><p>After setting up compression, toggle bypass while keeping makeup gain matched. If the bypassed version sounds more alive and punchy, you are over-compressing. If the compressed version sounds more controlled and even, you have it right.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">03</div>
+      <div><h4>If you can hear it obviously, it's doing too much</h4><p>Good compression on buses and melodic instruments is invisible. You only notice it's gone when you bypass it. If you can clearly hear the compressor pumping or ducking on pads, keys, or the vocal bus, reduce the ratio or raise the threshold.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">04</div>
+      <div><h4>Parallel compression for density without squash</h4><p>Set the Mix knob to 50–70% instead of 100%. You hear both the heavily compressed version (dense, punchy) and the uncompressed version (dynamic, alive) at the same time. Used on drums, bass, and vocals to add thickness while keeping the transients natural.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">05</div>
+      <div><h4>Two compressors in series for vocals</h4><p>First compressor: 4:1 ratio, fast attack, 3–4 dB GR — catches the loudest peaks. Second compressor: 2:1 ratio, slower attack, 2–3 dB GR — adds density. The result is smoother than one compressor at a high ratio. Less pumping, more natural.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">06</div>
+      <div><h4>Slow attack = preserve transients, fast attack = clamp peaks</h4><p>Every time you open Pro-C3, ask: do I want the attack of this sound to feel natural and punchy? Slow attack. Do I want consistent, clamped peaks? Fast attack. On drums, almost always slow. On vocals, almost always fast.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">07</div>
+      <div><h4>Use SC EQ to filter the detection signal</h4><p>HP the sidechain signal at 80–120 Hz on vocals so low-frequency energy from room noise and breath doesn't trigger the compressor. On bass, HP the sidechain at 150 Hz so the very lowest sub frequencies (which vary a lot) don't cause inconsistent gain reduction.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">08</div>
+      <div><h4>Auto release is not a shortcut — it's often the best choice</h4><p>Pro-C3's auto release is programme-dependent and intelligent. For most sources, it avoids pumping better than a manually set release time. Only go manual when you hear a specific problem — breathing between phrases, unnatural sustain — that auto isn't solving.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">09</div>
+      <div><h4>Match loudness when comparing compressed vs. bypassed</h4><p>Louder always sounds better to the human ear. If your compressed version is 2 dB louder than the bypassed version, it will always sound "better" — even if the compression is terrible. Set makeup gain so both sound equally loud before judging the compression.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">10</div>
+      <div><h4>Watch the GR meter, not just the audio</h4><p>The GR meter in Pro-C3 shows exactly how hard the compressor is working in real time. If it's barely moving, lower the threshold. If it's pegged constantly at -10 dB, raise the threshold or lower the ratio. Target GR should only reach peak values on the loudest moments, not constantly.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">11</div>
+      <div><h4>Less compression on buses, more on tracks</h4><p>Individual tracks can handle 4–10 dB GR. Buses should rarely exceed 3–4 dB GR. Bus compression is glue, not correction. If you need to compress a bus heavily, the individual tracks aren't compressed correctly.</p></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-n">12</div>
+      <div><h4>Mode first, settings second</h4><p>Before touching any knob, select the mode. Vintage mode for the kick changes everything about how the attack and release behave compared to Clean mode. The wrong mode with perfect settings will sound worse than the right mode with imperfect settings.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p><strong>FabFilter Pro-C3 — Complete Compression Reference Guide</strong><br>
+  Settings derived from the provided compression data and standard mixing practice.<br>
+  Signal chain order: <strong>Audio Source → EQ (Pro-Q4 / EQ Eight) → Pro-C3 → FX → Fader</strong><br>
+  <em style="color:var(--text3);font-size:11px;">Trust your ears. Use the bypass button. If you can hear it pumping, it's doing too much.</em></p>
+</div>
+
+<script>
+/* Move each settings table's Notes/Why cell into a full-width row beneath. */
+(function(){
+  document.querySelectorAll('table.ct').forEach(function(tbl){
+    if(!tbl.parentElement.classList.contains('ct-wrap')){
+      var w=document.createElement('div'); w.className='ct-wrap'; tbl.parentNode.insertBefore(w,tbl); w.appendChild(tbl);
+    }
+    var firstTip=tbl.querySelector('tbody td.v-tip'); if(!firstTip) return;
+    var noteIdx=firstTip.cellIndex, heads=tbl.querySelectorAll('thead th');
+    var noteLabel=heads[noteIdx]?heads[noteIdx].textContent.trim():'Notes';
+    if(heads[noteIdx]) heads[noteIdx].remove();
+    var colspan=tbl.querySelectorAll('thead th').length||1;
+    Array.prototype.slice.call(tbl.querySelectorAll('tbody tr')).forEach(function(tr){
+      if(tr.classList.contains('ct-note-row')) return;
+      var tip=tr.cells[noteIdx]; if(!tip) return;
+      Array.prototype.slice.call(tr.querySelectorAll('td')).forEach(function(td){ td.style.borderBottom='none'; });
+      var nr=document.createElement('tr'); nr.className='ct-note-row';
+      var td=document.createElement('td'); td.colSpan=colspan; td.className='v-tip ct-note-cell';
+      td.innerHTML='<span class="ct-note-lbl">'+noteLabel+'</span>'+tip.innerHTML;
+      nr.appendChild(td); tip.remove(); tr.parentNode.insertBefore(nr, tr.nextSibling);
+    });
+  });
+})();
+window.TOOLKIT_CONFIG = {
+  categories: [ {id:'basics',label:'Basics'}, {id:'sources',label:'By Source'}, {id:'tips',label:'Pro Tips'} ],
+  start: 'fundamentals'
+};
+</script>
+<script src="/js/toolkit.js" defer></script>
+</main>
+</body>
+</html>

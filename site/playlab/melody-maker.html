@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Turn a chord progression into a memorable, singable melody. An interactive melody generator plus the craft behind it — chord tones, tension & release, motifs, phrasing — and how to lay it down in Ableton. A Whyasmek toolkit.">
+<meta property="og:title" content="Melody Maker — Whyasmek">
+<meta name="theme-color" content="#e8c420">
+<title>In-Depth Melody Maker — Toolkit — Whyasmek</title>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-47FCM78ST4');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/toolkit.css">
+
+<style>
+  .ml-out{margin-top:1.6rem}
+  .ml-key{font-family:var(--disp);font-size:clamp(1.8rem,5vw,2.6rem);color:var(--gold);letter-spacing:.02em;line-height:.9;margin-bottom:.3rem}
+  .ml-sub{font-family:var(--ui);font-size:.92rem;color:var(--text2);line-height:1.6;margin-bottom:1rem;max-width:64ch}
+  .ml-lbl{font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin:1.6rem 0 .7rem}
+
+  /* melody phrase display — bars of note cells */
+  .ml-bars{display:flex;flex-wrap:wrap;gap:8px}
+  .ml-bar{background:var(--bg2);border:1px solid var(--edge);border-radius:var(--r-sm);padding:10px;min-width:0}
+  .ml-bar__chord{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text2);margin-bottom:7px}
+  .ml-bar__chord b{color:var(--gold)}
+  .ml-notes{display:flex;gap:4px}
+  .ml-note{width:34px;height:42px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;background:var(--bg3);border:1px solid var(--edge2);color:var(--text2);transition:all .1s}
+  .ml-note.ct{color:var(--void);background:var(--gold);border-color:var(--gold);font-weight:700}
+  .ml-note.lit{outline:2px solid var(--crimson-bright);outline-offset:1px}
+
+  .ml-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--text2)}
+  .ml-legend span{display:inline-flex;align-items:center;gap:6px} .ml-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+  .ml-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.3rem}
+  .vx-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:var(--r-sm);transition:all .2s var(--ease);min-height:44px;cursor:pointer;border:none}
+  .vx-btn--gold{background:var(--gold);color:var(--void)} .vx-btn--gold:hover{background:var(--gold-bright);transform:translateY(-2px)}
+  .vx-btn--ghost{border:1px solid var(--edge2);color:var(--bone);background:transparent} .vx-btn--ghost:hover{border-color:var(--gold);color:var(--gold)}
+</style>
+</head>
+<body>
+<a href="#lab" class="tk-skip">Skip to content</a>
+
+<header class="tk-header">
+  <a href="/index.html" class="tk-logo" aria-label="Whyasmek Home">
+    <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+    <span>WHY<span style="color:#e8c420;">A</span>SME<span style="color:#c42038;">K</span></span>
+  </a>
+  <nav class="tk-globalnav" aria-label="Site navigation">
+    <a href="/index.html">Home</a>
+    <a href="/playlab.html" class="is-current">PlayLab</a>
+    <a href="/music.html">Music</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/resources.html">Resources</a>
+  </nav>
+</header>
+
+<header class="tk-hero">
+  <div class="tk-hero__mesh"></div><div class="tk-hero__scan"></div>
+  <div class="tk-hero__inner">
+    <span class="tk-kicker">Toolkit · Interactive</span>
+    <h1 class="tk-hero__title">Melody <span class="hl">Maker.</span></h1>
+    <p class="tk-hero__lead">You've got chords — now write the line on top. This generates a <strong>memorable, singable melody</strong>
+      from your key (it lands on chord tones, repeats a motif, and resolves home), plays it, and teaches you <em>why</em> it
+      works so you can write your own.</p>
+    <div class="tk-hero__meta">
+      <span class="tk-chip-meta"><ion-icon name="sparkles-outline"></ion-icon> Melody generator</span>
+      <span class="tk-chip-meta"><ion-icon name="musical-notes-outline"></ion-icon> Plays &amp; lights keys</span>
+      <span class="tk-chip-meta"><ion-icon name="bulb-outline"></ion-icon> The craft, explained</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div id="tk-tabs"></div>
+
+<!-- ════ MELODY LAB ════ -->
+<section class="tk-panel" id="lab" data-cat="create" data-label="Melody Lab">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">01</span>
+      <div><h2 class="tk-sec-title">Melody lab</h2>
+      <p class="tk-sec-intro">Pick a mood and a root, then <strong>Generate</strong>. You get a 4-bar melody built the way good
+        ones are: a short <strong>motif</strong>, <strong>repeated</strong>, then <strong>sequenced</strong> (same shape, higher),
+        then <strong>resolved</strong> home. Gold cells are chord tones (the safe landing notes); plain cells are passing notes.</p></div>
+    </div>
+
+    <div class="tk-lab tk-reveal">
+      <div class="tk-lab__bar"><span class="tk-lab__label"><span class="dot"></span> Interactive · Melody Engine</span>
+        <button class="tk-lab__reset" id="mlGen" type="button">↻ New melody</button></div>
+
+      <div class="lab-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1.2rem;align-items:end;">
+        <div class="tk-field"><span class="tk-field__label">Mood</span><div class="tk-opts" id="mlMoods"></div></div>
+        <div class="tk-field"><span class="tk-field__label">Root</span><div class="tk-opts" id="mlRoots"></div></div>
+      </div>
+
+      <div class="ml-out">
+        <div class="ml-key" id="mlKey">—</div>
+        <p class="ml-sub" id="mlSub"></p>
+
+        <span class="ml-lbl">The melody — over its progression</span>
+        <div class="ml-bars" id="mlBars"></div>
+        <div class="ml-legend">
+          <span><i style="background:var(--gold)"></i> Chord tone (lands here)</span>
+          <span><i style="background:var(--bg3);border:1px solid var(--edge2)"></i> Passing note</span>
+        </div>
+
+        <div class="ml-row">
+          <button class="vx-btn vx-btn--gold" id="mlPlay" type="button"><ion-icon name="play"></ion-icon> Play melody</button>
+          <button class="vx-btn vx-btn--ghost" id="mlPlayBoth" type="button"><ion-icon name="albums-outline"></ion-icon> Melody + chords</button>
+          <button class="vx-btn vx-btn--ghost" id="mlPlayChords" type="button"><ion-icon name="layers-outline"></ion-icon> Just the chords</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tk-callout tk-reveal" style="margin-top:2rem;">
+      <ion-icon name="bulb-outline"></ion-icon>
+      <div><p class="tk-callout__title">Read it like a writer</p>
+        <p>Notice the shape: bars 1 and 2 are <strong>identical</strong> (repetition is what makes a hook stick), bar 3 is the
+          <strong>same idea moved up</strong> (a sequence — development without a new idea), and bar 4 <strong>walks home</strong> to
+          the root. Steal that structure and drop your own notes into it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ THE CRAFT ════ -->
+<section class="tk-panel" id="craft" data-cat="learn" data-label="The Craft">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">02</span>
+      <div><h2 class="tk-sec-title">How melodies actually work</h2>
+      <p class="tk-sec-intro">Six ideas do most of the heavy lifting. Once you hear them in the lab above, you'll spot them in every song you love.</p></div>
+    </div>
+    <div class="tk-grid tk-reveal">
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="locate-outline"></ion-icon>
+        <h3 class="tk-card__title">Land on chord tones</h3>
+        <p class="tk-card__body">On the strong beats (especially beat 1), land on a note that's <strong>in the current chord</strong>. That's what makes a melody sound "right" over the harmony. Everything else is decoration between those landings.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="swap-vertical-outline"></ion-icon>
+        <h3 class="tk-card__title">Tension &amp; release</h3>
+        <p class="tk-card__body">Notes <em>not</em> in the chord (passing tones) create gentle tension; stepping to a chord tone <strong>releases</strong> it. That push-and-pull is the feeling of a melody. Use tension on weak beats, resolve on strong ones.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="walk-outline"></ion-icon>
+        <h3 class="tk-card__title">Steps, not leaps</h3>
+        <p class="tk-card__body">Singable melodies move mostly <strong>by step</strong> (to the next scale note). Save big <strong>leaps</strong> for impact — and after a leap, step back the other way. Random jumping around the scale is the #1 thing that sounds amateur.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="repeat-outline"></ion-icon>
+        <h3 class="tk-card__title">Motif + repetition</h3>
+        <p class="tk-card__body">A <strong>motif</strong> is a tiny memorable idea (3–5 notes). <strong>Repeat it.</strong> Hooks aren't long — they're short ideas you hear several times. Repetition is the difference between a melody and a string of notes.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="trending-up-outline"></ion-icon>
+        <h3 class="tk-card__title">Sequence to develop</h3>
+        <p class="tk-card__body">Want movement without a new idea? Play the same motif <strong>shifted up or down</strong> the scale (a "sequence"). It feels fresh but familiar — the engine above does this in bar 3.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="chatbubbles-outline"></ion-icon>
+        <h3 class="tk-card__title">Call &amp; response · phrasing</h3>
+        <p class="tk-card__body">Treat it like a conversation: a <strong>question</strong> phrase that hangs, then an <strong>answer</strong> that resolves. And <strong>leave space</strong> — rests are part of the melody. Don't fill every beat.</p></div>
+    </div>
+
+    <div class="tk-callout tk-callout--warn tk-reveal" style="margin-top:2rem;">
+      <ion-icon name="warning-outline"></ion-icon>
+      <div><p class="tk-callout__title">The common pitfalls</p>
+        <p><strong>Too many notes</strong> (silence is powerful) · <strong>no repetition</strong> (nothing to remember) ·
+        <strong>random leaps</strong> (unsingable) · <strong>ignoring the chords</strong> (clashes) · <strong>no resolution</strong>
+        (never lands home). Fix any one of these and your melodies jump a level.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ IN ABLETON ════ -->
+<section class="tk-panel" id="ableton" data-cat="create" data-label="In Ableton">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">03</span>
+      <div><h2 class="tk-sec-title">Lay it down in Ableton</h2>
+      <p class="tk-sec-intro">A melody is <strong>one note at a time</strong> (unlike chords, you don't stack them). Here's the fastest way to get it in.</p></div>
+    </div>
+    <div class="tk-steps tk-reveal">
+      <div class="tk-step"><span class="tk-step__n">1</span><div class="tk-step__body"><h3 class="tk-step__title">New MIDI track <small>a lead sound</small></h3><p>Make a new MIDI track with a <strong>lead/pluck/synth</strong> — something brighter than your chord pad so the melody cuts through. Double-click a slot to open a clip.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">2</span><div class="tk-step__body"><h3 class="tk-step__title">Stay in key automatically <small>Scale device</small></h3><p>Drop a <strong>Scale</strong> MIDI device on the track and set its key — now every note you draw is forced in-key, so you literally can't play a wrong note. Use the lab above to read off the right key.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">3</span><div class="tk-step__body"><h3 class="tk-step__title">Draw the notes <small>one at a time</small></h3><p>Press <strong>B</strong> for Draw mode and click in notes left-to-right along the timeline — no stacking. Land on a chord tone at the start of each bar, step between. Set the grid to <strong>1/8</strong> for typical melody motion.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">4</span><div class="tk-step__body"><h3 class="tk-step__title">Or play it in <small>record + Capture</small></h3><p>Even with no keyboard skill: noodle on a MIDI keyboard (or your computer keys), and after something nice slips out, hit <strong>Capture MIDI</strong> — Ableton grabs what you just played into a clip. Then <strong>quantize</strong> (Cmd/Ctrl + U) to tidy the timing.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">5</span><div class="tk-step__body"><h3 class="tk-step__title">Make it feel human <small>velocity &amp; length</small></h3><p>Vary <strong>velocities</strong> (70–110) so it breathes; shorten or lengthen notes for phrasing; leave <strong>rests</strong>. Try the <strong>Arpeggiator</strong> on a held chord for instant moving lines if you're stuck.</p></div></div>
+    </div>
+    <div class="vx-btn-row tk-reveal" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:2.4rem;">
+      <a href="chord-progression.html" class="vx-btn vx-btn--gold"><ion-icon name="git-branch"></ion-icon> Get a chord progression first</a>
+      <a href="music-theory.html" class="vx-btn vx-btn--ghost">Music Theory toolkit <ion-icon name="arrow-forward"></ion-icon></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="tk-footer">
+  <p>Whyasmek · Play. Laugh. Repeat. · <a href="/index.html">whyasmek.digital</a></p>
+</footer>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script>
+window.TOOLKIT_CONFIG = {
+  categories: [ {id:'create',label:'Create'}, {id:'learn',label:'Learn'} ],
+  start: 'lab',
+  dock: { type:'keyboard', range:[48,84] }
+};
+</script>
+<script src="/js/toolkit.js" defer></script>
+
+<!-- ── MELODY ENGINE ── -->
+<script>
+(function () {
+  'use strict';
+  var SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+  var PC={C:0,'C#':1,DB:1,D:2,'D#':3,EB:3,E:4,F:5,'F#':6,GB:6,G:7,'G#':8,AB:8,A:9,'A#':10,BB:10,B:11};
+  var FLATKEYS=[3,8,10,1,5,6];
+  function pcOf(n){ var v=PC[n.toUpperCase()]; return v==null?0:v; }
+  function spell(pc){ pc=((pc%12)+12)%12; return (FLATKEYS.indexOf(pc)>-1?FLAT:SHARP)[pc]; }
+
+  var MOODS=[
+    { id:'sad',  name:'Sad',    f:[0,2,3,5,7,8,10], prog:[1,6,3,7], rn:['i','♭VI','♭III','♭VII'], root:'A',
+      sub:'Natural minor. Stepwise, mournful, lands soft.' },
+    { id:'happy',name:'Happy',  f:[0,2,4,5,7,9,11], prog:[1,5,6,4], rn:['I','V','vi','IV'], root:'C',
+      sub:'Major. Bright, bouncy, resolves home.' },
+    { id:'chill',name:'Chill',  f:[0,2,3,5,7,9,10], prog:[1,4,7,1], rn:['i','IV','♭VII','i'], root:'D',
+      sub:'Dorian. Smooth, jazzy, that lo-fi colour.' },
+    { id:'dark', name:'Dark',   f:[0,1,3,5,7,8,10], prog:[1,7,6,2], rn:['i','♭vii','♭VI','♭II'], root:'Eb',
+      sub:'Phrygian. Tense, exotic, leans on the ♭II.' },
+    { id:'dreamy',name:'Dreamy',f:[0,2,4,6,7,9,11], prog:[1,2,6,1], rn:['I','II','vi','I'], root:'D',
+      sub:'Lydian. Floating, wondrous, weightless.' }
+  ];
+  var CONTOURS=[[1,1,-1],[-1,-1,1],[1,-1,1],[2,-1,-1],[-1,1,-1],[1,1,1],[0,1,-2]];
+
+  var cur=MOODS[0], curRoot=pcOf(MOODS[0].root), melody=null;
+  var elKey=document.getElementById('mlKey'), elSub=document.getElementById('mlSub'), elBars=document.getElementById('mlBars');
+
+  function scalePcs(){ return cur.f.map(function(s){ return (curRoot+s)%12; }); }
+  // diatonic triad pcs for progression degree d
+  function chordPcs(d){ var sp=scalePcs(), i=(d-1)%7; return [sp[i],sp[(i+2)%7],sp[(i+4)%7]]; }
+  function chordMidis(d){ var p=chordPcs(d), base=48+p[0], m=[base]; for(var k=1;k<3;k++){var x=48+p[k]; while(x<=m[m.length-1])x+=12; m.push(x);} return m; }
+  function chordName(d){ var p=chordPcs(d), t=((p[1]-p[0])%12+12)%12, f=((p[2]-p[0])%12+12)%12, q=(t===4&&f===7)?'':(t===3&&f===7)?'m':(t===3&&f===6)?'°':(t===4&&f===8)?'+':''; return spell(p[0])+q; }
+  // scale-degree index -> midi (melody octave), clamped to dock range
+  function degMidi(i){ var oct=Math.floor(i/7), w=((i%7)+7)%7, m=60+curRoot+cur.f[w]+12*oct; while(m>79)m-=12; while(m<55)m+=12; return m; }
+
+  function generate(){
+    if(typeof mlStop==='function'){ mlStop(); ensureMlControls(); }
+    var sp=scalePcs();
+    var contour=CONTOURS[Math.floor(Math.random()*CONTOURS.length)];
+    // bar 1 motif: downbeat on tonic-ish chord tone (degree of chord root), then walk by contour
+    var d0=(cur.prog[0]-1); // scale-degree index of bar1 chord root
+    var b1=[d0]; for(var c=0;c<contour.length;c++){ var n=b1[b1.length-1]+contour[c]; n=Math.max(0,Math.min(9,n)); b1.push(n); }
+    var b2=b1.slice();                              // repetition
+    var b3=b1.map(function(x){ return Math.min(11,x+2); }); // sequence up a 3rd
+    // bar 4: descending resolution from b3 end down to tonic (degree 0)
+    var start=b3[b3.length-1], b4=[start];
+    while(b4.length<4){ var nx=b4[b4.length-1]-1; if(nx<0)nx=0; b4.push(nx); }
+    b4[b4.length-1]=0; // land on tonic
+    var bars=[b1,b2,b3,b4];
+    // build note objects with chord-tone flag (vs that bar's chord)
+    melody=bars.map(function(degs,bar){
+      var ctPcs=chordPcs(cur.prog[bar]);
+      return { d:cur.prog[bar], notes: degs.map(function(di){
+        var m=degMidi(di); return { midi:m, name:spell(m%12), ct: ctPcs.indexOf(m%12)>-1 };
+      }) };
+    });
+    render();
+  }
+
+  function render(){
+    elKey.textContent = spell(curRoot)+' '+({sad:'Minor',happy:'Major',chill:'Dorian',dark:'Phrygian',dreamy:'Lydian'}[cur.id]);
+    elSub.textContent = cur.sub + '  Progression: ' + cur.prog.map(function(d,i){ return cur.rn[i]; }).join(' – ') + ' (' + cur.prog.map(chordName).join(' ') + ').';
+    elBars.innerHTML='';
+    melody.forEach(function(bar,bi){
+      var div=document.createElement('div'); div.className='ml-bar';
+      div.innerHTML='<div class="ml-bar__chord">Bar '+(bi+1)+' · <b>'+chordName(bar.d)+'</b></div>'+
+        '<div class="ml-notes">'+bar.notes.map(function(n,ni){ return '<span class="ml-note'+(n.ct?' ct':'')+'" data-bar="'+bi+'" data-i="'+ni+'">'+n.name+'</span>'; }).join('')+'</div>';
+      elBars.appendChild(div);
+    });
+    // tap a note to hear it
+    Array.prototype.forEach.call(elBars.querySelectorAll('.ml-note'), function(el){
+      el.addEventListener('click', function(){ var n=melody[+el.dataset.bar].notes[+el.dataset.i];
+        if(window.Toolkit){ Toolkit.audio.play(n.midi,0,0.7); Toolkit.dock.light([n.midi],n.midi); } });
+    });
+  }
+
+  /* ── Playback: loop + tempo (lab upgrade) ── */
+  var mlState={bpm:110,loop:true,playing:false,timers:[],withChords:false};
+  var BEAT=60/110;
+  function flashCell(bar,i){ var el=elBars.querySelector('.ml-note[data-bar="'+bar+'"][data-i="'+i+'"]'); if(el){ el.classList.add('lit'); setTimeout(function(){el.classList.remove('lit');},BEAT*1000*0.9); } }
+  function mlClear(){ mlState.timers.forEach(clearTimeout); mlState.timers=[]; }
+  function setPlayBtns(on,withChords){
+    var pm=document.getElementById('mlPlay'), pb=document.getElementById('mlPlayBoth');
+    if(pm) pm.innerHTML=(on&&!withChords)?'<ion-icon name="stop"></ion-icon> Stop':'<ion-icon name="play"></ion-icon> Play melody';
+    if(pb) pb.innerHTML=(on&&withChords)?'<ion-icon name="stop"></ion-icon> Stop':'<ion-icon name="albums-outline"></ion-icon> Melody + chords';
+  }
+  function mlStop(){ mlState.playing=false; mlClear(); setPlayBtns(false,false); if(elBars) Array.prototype.forEach.call(elBars.querySelectorAll('.ml-note.lit'),function(x){x.classList.remove('lit');}); }
+  function onePass(withChords){
+    BEAT=60/mlState.bpm;
+    melody.forEach(function(bar,bi){
+      if(withChords) Toolkit.audio.chord(chordMidis(bar.d), bi*4*BEAT, 4*BEAT*0.95);
+      bar.notes.forEach(function(n,ni){
+        var when=(bi*4+ni)*BEAT;
+        Toolkit.audio.play(n.midi, when, BEAT*0.95, 0.2);
+        mlState.timers.push(setTimeout(function(){ if(window.Toolkit){Toolkit.dock.light([n.midi],n.midi);} flashCell(bi,ni); }, when*1000));
+      });
+    });
+    return 16*BEAT;
+  }
+  function mlPlay(withChords){
+    if(mlState.playing && mlState.withChords===withChords){ mlStop(); return; }
+    mlStop();
+    if(!window.Toolkit||!melody) return;
+    mlState.playing=true; mlState.withChords=withChords; setPlayBtns(true,withChords);
+    (function loop(){ if(!mlState.playing) return; var period=onePass(withChords); mlState.timers.push(setTimeout(mlState.loop?loop:mlStop, period*1000)); })();
+  }
+  function ensureMlControls(){
+    if(document.getElementById('ml-controls')) return;
+    var row=document.getElementById('mlPlay'); row=row&&row.closest('.ml-row'); if(!row) return;
+    if(!document.getElementById('ml-style')){
+      var st=document.createElement('style'); st.id='ml-style';
+      st.textContent='.ml-controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:.72rem;color:var(--text2);}.ml-controls label{display:flex;align-items:center;gap:8px;}.ml-controls b{color:var(--gold);}.ml-controls input[type=range]{width:120px;accent-color:var(--gold);}';
+      document.head.appendChild(st);
+    }
+    var bar=document.createElement('div'); bar.className='ml-controls'; bar.id='ml-controls';
+    bar.innerHTML='<label><input type="checkbox" id="ml-loop" checked> Loop</label><label>Tempo <input type="range" id="ml-bpm" min="60" max="170" value="110"><b id="ml-bpm-val">110</b> BPM</label>';
+    row.parentNode.insertBefore(bar, row.nextSibling);
+    bar.querySelector('#ml-bpm').addEventListener('input', function(){ mlState.bpm=+this.value; document.getElementById('ml-bpm-val').textContent=this.value; });
+    bar.querySelector('#ml-loop').addEventListener('change', function(){ mlState.loop=this.checked; });
+  }
+  function playChordsOnly(){ if(!window.Toolkit||!melody) return; melody.forEach(function(bar,bi){ Toolkit.audio.chord(chordMidis(bar.d), bi*4*BEAT, 4*BEAT*0.95); }); }
+
+  // controls
+  var moodsWrap=document.getElementById('mlMoods'), rootsWrap=document.getElementById('mlRoots');
+  MOODS.forEach(function(m,i){ var b=document.createElement('button'); b.className='tk-opt'+(i===0?' is-on':''); b.type='button'; b.textContent=m.name;
+    b.addEventListener('click', function(){ cur=m; curRoot=pcOf(m.root); moodsWrap.querySelectorAll('.tk-opt').forEach(function(x){x.classList.remove('is-on');}); b.classList.add('is-on'); buildRoots(); generate(); });
+    moodsWrap.appendChild(b); });
+  function buildRoots(){ rootsWrap.innerHTML=''; [0,1,2,3,4,5,6,7,8,9,10,11].forEach(function(pc){ var b=document.createElement('button'); b.className='tk-opt'+(pc===curRoot?' is-on':''); b.type='button'; b.textContent=spell(pc);
+    b.addEventListener('click', function(){ curRoot=pc; rootsWrap.querySelectorAll('.tk-opt').forEach(function(x){x.classList.remove('is-on');}); b.classList.add('is-on'); generate(); }); rootsWrap.appendChild(b); }); }
+
+  document.getElementById('mlGen').addEventListener('click', generate);
+  document.getElementById('mlPlay').addEventListener('click', function(){ mlPlay(false); });
+  document.getElementById('mlPlayBoth').addEventListener('click', function(){ mlPlay(true); });
+  document.getElementById('mlPlayChords').addEventListener('click', playChordsOnly);
+
+  buildRoots(); generate();
+})();
+</script>
+
+</body>
+</html>

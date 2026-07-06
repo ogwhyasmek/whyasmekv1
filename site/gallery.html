@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Whyasmek's gallery — logo design work and street photography from Los Angeles, New York, and Boston.">
+  <meta property="og:title" content="Gallery — Whyasmek">
+  <meta property="og:url" content="https://whyasmek.digital/gallery.html">
+  <meta name="theme-color" content="#e8c420">
+  <title>Gallery — Whyasmek</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-47FCM78ST4');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+
+
+    /* ── HERO ── */
+    .page-hero {
+      min-height: 70vh; position: relative;
+      display: flex; align-items: flex-end;
+      padding: calc(var(--header-h) + 4rem) clamp(1.5rem, 6vw, 4rem) clamp(3rem, 8vh, 5rem);
+      overflow: hidden; background: var(--void);
+    }
+    .hero-mesh {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(155,26,42,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 10% 80%, rgba(232,196,32,0.07) 0%, transparent 55%);
+      animation: meshDrift 12s ease-in-out infinite alternate;
+    }
+    @keyframes meshDrift {
+      from { opacity: 0.7; transform: scale(1); }
+      to   { opacity: 1; transform: scale(1.04); }
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(232,196,32,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,196,32,0.035) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 160px; background: linear-gradient(to bottom, transparent, var(--void));
+      z-index: 3; pointer-events: none;
+    }
+    .page-hero__content { position: relative; z-index: 4; max-width: var(--container-w); margin-inline: auto; width: 100%; }
+
+    /* ── LOGOS SECTION ── */
+    .logos-section {
+      background: var(--void); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+
+    /* Featured brand — full-width split card */
+    .logo-featured {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      margin-bottom: 2px; overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .logo-featured:hover { border-color: var(--border-bright); }
+
+    .logo-featured__canvas {
+      background: var(--surface-2); min-height: 360px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      border-right: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .logo-featured:hover .logo-featured__canvas { background: var(--surface-3); }
+    /* Corner accents */
+    .logo-featured__canvas::before {
+      content: ''; position: absolute; top: 14px; left: 14px;
+      width: 20px; height: 20px;
+      border-top: 1px solid var(--border-bright); border-left: 1px solid var(--border-bright);
+      transition: border-color 0.3s;
+    }
+    .logo-featured__canvas::after {
+      content: ''; position: absolute; bottom: 14px; right: 14px;
+      width: 20px; height: 20px;
+      border-bottom: 1px solid var(--border-bright); border-right: 1px solid var(--border-bright);
+      transition: border-color 0.3s;
+    }
+    .logo-featured:hover .logo-featured__canvas::before,
+    .logo-featured:hover .logo-featured__canvas::after { border-color: var(--gold-dim); }
+
+    /* Placeholder mark */
+    .logo-ph-mark {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 10vw, 9rem);
+      color: transparent; -webkit-text-stroke: 1px var(--border-bright);
+      user-select: none; transition: -webkit-text-stroke-color 0.3s;
+    }
+    .logo-featured:hover .logo-ph-mark { -webkit-text-stroke-color: var(--gold-dim); }
+
+    .logo-featured__info {
+      background: var(--surface-1);
+      padding: clamp(2.5rem,5vw,4rem);
+      display: flex; flex-direction: column; justify-content: center; gap: 1.2rem;
+    }
+    .logo-client-label {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold);
+    }
+    .logo-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      line-height: 0.92; letter-spacing: 0.03em; color: var(--bone);
+    }
+    .logo-desc {
+      font-family: var(--font-ui); font-size: 0.96rem;
+      color: var(--text-secondary); line-height: 1.8; max-width: 380px;
+    }
+    .logo-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .logo-tag {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      border: 1px solid var(--border-bright); color: var(--text-muted);
+      padding: 4px 10px; border-radius: 2px;
+    }
+
+    /* Grid of 4 remaining logos */
+    .logo-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+      margin-bottom: 2.5rem;
+    }
+    .logo-card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .logo-card:hover { border-color: var(--border-bright); }
+    .logo-card::before {
+      content: ''; display: block; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .logo-card:hover::before { transform: scaleX(1); }
+
+    .logo-card__canvas {
+      aspect-ratio: 1/1; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; transition: background 0.3s; position: relative;
+    }
+    .logo-card:hover .logo-card__canvas { background: var(--surface-3); }
+
+    .logo-card__canvas img {
+      width: 65%; height: 65%; object-fit: contain;
+      filter: brightness(0.9); transition: filter 0.3s, transform 0.4s var(--ease);
+    }
+    .logo-card:hover .logo-card__canvas img { filter: brightness(1.05); transform: scale(1.08); }
+
+    .logo-card__ph {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: transparent; -webkit-text-stroke: 1px var(--border-bright);
+      user-select: none; transition: -webkit-text-stroke-color 0.3s;
+    }
+    .logo-card:hover .logo-card__ph { -webkit-text-stroke-color: var(--gold-dim); }
+
+    .logo-card__info { padding: 1.2rem 1.3rem 1.5rem; border-top: 1px solid var(--border); }
+    .logo-card__client {
+      font-family: var(--font-mono); font-size: 0.55rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem;
+    }
+    .logo-card__name {
+      font-family: var(--font-display); font-size: 1.2rem;
+      color: var(--bone); letter-spacing: 0.04em; line-height: 1;
+    }
+    .logo-card__type {
+      font-family: var(--font-mono); font-size: 0.55rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.3rem;
+    }
+
+    /* ── SUPPORT / CASHAPP ── */
+    .support-section {
+      background: var(--surface-1); position: relative; z-index: 2;
+      border-top: 1px solid var(--border); overflow: hidden;
+    }
+    .support-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .support-inner {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: clamp(2rem,5vw,5rem); align-items: center;
+      padding-block: clamp(3.5rem,7vw,6rem);
+    }
+    .support-text { display: flex; flex-direction: column; gap: 1.2rem; }
+    .support-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      line-height: 0.92; letter-spacing: 0.02em; color: var(--bone);
+    }
+    .support-text h2 span { color: var(--gold); }
+    .support-text p {
+      font-family: var(--font-ui); font-size: 0.96rem;
+      color: var(--text-secondary); line-height: 1.85; max-width: 500px;
+    }
+    .support-text strong { color: var(--bone); }
+    .support-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* CashApp card */
+    .cashapp-card {
+      background: var(--void); border: 1px solid var(--border);
+      border-top: 4px solid #00D54B;
+      padding: 2.5rem 2rem;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1rem; text-decoration: none;
+      min-width: 210px; text-align: center;
+      transition: transform 0.3s var(--ease-bounce), box-shadow 0.3s, border-color 0.3s;
+    }
+    .cashapp-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,213,75,0.08);
+      border-color: #00D54B;
+    }
+    .cashapp-icon {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: #00D54B;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.5rem; color: #fff; line-height: 1;
+    }
+    .cashapp-handle {
+      font-family: var(--font-display); font-size: 2rem;
+      letter-spacing: 0.04em; color: var(--gold); line-height: 1;
+    }
+    .cashapp-sub {
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .cashapp-btn {
+      display: block; width: 100%;
+      font-family: var(--font-mono); font-size: 0.64rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      background: #00D54B; color: #fff; text-align: center;
+      padding: 11px 0; margin-top: 0.3rem;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      transition: background 0.2s;
+    }
+    .cashapp-card:hover .cashapp-btn { background: #00b840; }
+
+    /* ── SECTION RULE ── */
+    .section-rule { height: 1px; background: var(--border); position: relative; overflow: hidden; z-index: 2; }
+    .section-rule::before {
+      content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 60px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      animation: ruleSlide 4s ease-in-out infinite;
+    }
+    @keyframes ruleSlide {
+      0%,100% { transform: translateX(0); opacity: 1; }
+      50%     { transform: translateX(140px); opacity: 0.6; }
+    }
+
+    /* ── PHOTOGRAPHY ── */
+    .photo-section {
+      background: var(--void); padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.5rem; }
+    .filter-btn {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-muted); background: transparent;
+      border: 1px solid var(--border); padding: 7px 16px;
+      cursor: none; border-radius: 2px; transition: all 0.2s var(--ease);
+    }
+    .filter-btn:hover { color: var(--bone); border-color: var(--border-bright); }
+    .filter-btn.active { color: var(--void); background: var(--gold); border-color: var(--gold); }
+
+    /* Masonry grid */
+    .photo-grid {
+      columns: 3; column-gap: 3px;
+      margin-top: 2.5rem;
+    }
+    .photo-item {
+      break-inside: avoid; display: block;
+      position: relative; overflow: hidden;
+      background: var(--surface-2); cursor: none;
+      margin-bottom: 3px;
+    }
+    .photo-item.hidden { display: none; }
+
+    .photo-item__img {
+      width: 100%; display: block;
+      filter: brightness(0.78) saturate(0.85) sepia(5%);
+      transform: scale(1.03);
+      transition: filter 0.5s var(--ease), transform 0.55s var(--ease);
+    }
+    .photo-item:hover .photo-item__img {
+      filter: brightness(0.96) saturate(1.1);
+      transform: scale(1);
+    }
+
+    .photo-item__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,10,9,0.92) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.4rem; opacity: 0;
+      transition: opacity 0.3s var(--ease);
+    }
+    .photo-item:hover .photo-item__overlay { opacity: 1; }
+    .photo-item__title {
+      font-family: var(--font-display); font-size: 1.35rem;
+      color: var(--bone); letter-spacing: 0.03em; line-height: 1;
+    }
+    .photo-item__meta {
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-top: 0.3rem;
+    }
+
+    /* Placeholder photo items */
+    .photo-item--ph { min-height: 260px; background: var(--surface-2); }
+    .photo-item--ph .photo-item__img { display: none; }
+    .photo-ph-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-ph-letter {
+      font-family: var(--font-display);
+      font-size: clamp(3rem,8vw,6rem);
+      color: transparent; -webkit-text-stroke: 1px var(--border-bright);
+      user-select: none;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(5,3,2,0.97);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+    }
+    .lightbox.active { opacity: 1; visibility: visible; }
+    .lightbox-content { position: relative; max-width: 90vw; max-height: 85vh; }
+    .lightbox-img { max-width: 100%; max-height: 82vh; object-fit: contain; border: 1px solid var(--border); transition: opacity 0.2s; }
+    .lightbox-close {
+      position: fixed; top: 1.5rem; right: 1.5rem;
+      width: 40px; height: 40px; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--text-secondary);
+      cursor: none; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; border-radius: 2px; transition: all 0.2s;
+    }
+    .lightbox-close:hover { color: var(--crimson-bright); border-color: var(--crimson-bright); }
+    .lightbox-nav {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--text-secondary);
+      cursor: none; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; border-radius: 2px; transition: all 0.2s;
+    }
+    .lightbox-nav:hover { color: var(--gold); border-color: var(--gold); }
+    .lightbox-prev { left: 1.5rem; }
+    .lightbox-next { right: 1.5rem; }
+    .lightbox-caption { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); text-align: center; }
+    .lightbox-caption h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--bone); }
+    .lightbox-caption p { font-family: var(--font-mono); font-size: 0.6rem; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; }
+    .lightbox-counter { position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; color: var(--text-muted); }
+
+    /* ── HERO PORTRAIT PICKS (random verticals, click to expand) ── */
+    .hero-portraits {
+      display: flex; gap: 8px; margin-top: 2rem; flex-wrap: wrap;
+    }
+    .hero-portrait {
+      width: clamp(70px, 9vw, 104px); aspect-ratio: 2/3;
+      padding: 0; border: 1px solid var(--border); background: var(--surface-2);
+      overflow: hidden; cursor: none; position: relative;
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .hero-portrait:hover { border-color: var(--gold-dim); transform: translateY(-3px); }
+    .hero-portrait img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.85) saturate(0.92); transition: filter 0.3s var(--ease), transform 0.4s var(--ease);
+      transform: scale(1.03);
+    }
+    .hero-portrait:hover img { filter: brightness(1) saturate(1.08); transform: scale(1); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) { .logo-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 960px) {
+      .logo-featured { grid-template-columns: 1fr; }
+      .logo-featured__canvas { border-right: none; border-bottom: 1px solid var(--border); min-height: 260px; }
+      .support-inner { grid-template-columns: 1fr; }
+      .cashapp-card { width: 100%; min-width: unset; }
+      .photo-grid { columns: 2; }
+      .vshowcase-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .logo-grid { grid-template-columns: 1fr; }
+      .photo-grid { columns: 1; }
+      .vshowcase-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+  </style>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="site-header" data-site-header>
+    <a href="/index.html" class="logo-link" aria-label="Whyasmek Home">
+      <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+      <span class="logo-wordmark">WHY<span class="accent-gold">A</span>SME<span class="accent-red">K</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/index.html"     class="nav-link">Home</a></li>
+        <li><a href="/about.html"     class="nav-link">About</a></li>
+        <li><a href="/gaming.html"    class="nav-link">Gaming</a></li>
+        <li><a href="/music.html"     class="nav-link">Music</a></li>
+        <li><a href="/gallery.html"   class="nav-link" aria-current="page" style="color:var(--gold);">Gallery</a></li>
+        <li><a href="/blog.html"      class="nav-link">Blog</a></li>
+        <li><a href="/resources.html" class="nav-link">Resources</a></li>
+        <li><a href="/contact.html"   class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════ -->
+    <section class="page-hero" aria-label="Gallery hero">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="page-hero__content">
+        <p class="hero-eyebrow fade-in">Design · Photography · Moments</p>
+        <h1 class="t-display-xl fade-in fade-in-delay-1">GALLERY</h1>
+        <p class="t-body-lg fade-in fade-in-delay-2" style="max-width:520px; margin-top:1.5rem; color:var(--text-secondary);">
+          Logo design work and street photography — two different lenses on the same creative instinct.
+        </p>
+        <!-- Random portrait picks — click to expand -->
+        <div class="hero-portraits fade-in fade-in-delay-3" id="heroPortraitStrip" aria-label="Random vertical photography — click to expand"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         LOGO DESIGN
+    ════════════════════════════════════════ -->
+    <div class="tabs gallery-tabs" data-tabs>
+<div class="tablist" role="tablist" aria-label="Gallery">
+  <button role="tab" aria-controls="logos-panel">Logos</button>
+  <button role="tab" aria-controls="photos-panel">Photos</button>
+</div>
+<section class="logos-section tab-panel" id="logos-panel" role="tabpanel" aria-labelledby="logos-heading">
+      <div class="container">
+
+        <div class="fade-in" style="margin-bottom: clamp(2.5rem,5vw,4rem);">
+          <p class="section-label">Brand Identity Work</p>
+          <h2 class="t-display-lg" id="logos-heading">Logo <span class="text-gold">Design.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:560px; margin-top:1rem;">
+            From education platforms to personal brands — each mark built to carry weight and stay recognizable.
+            Drop your own logo files into the images folder to replace the placeholders.
+          </p>
+        </div>
+
+        <!-- Featured: Whyasmek -->
+        <div class="logo-featured fade-in">
+          <div class="logo-featured__canvas">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:1rem; padding:3rem;">
+              <img src="/images/whyasmek_logo.webp" alt="Whyasmek logo"
+                style="width:130px; height:130px; object-fit:contain; border-radius:12px;"
+                onerror="this.style.display='none'" loading="lazy" decoding="async">
+              <span class="logo-ph-mark" style="display:none;">W</span>
+              <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted);">whyasmek.digital</span>
+            </div>
+          </div>
+          <div class="logo-featured__info">
+            <span class="logo-client-label">Personal Brand</span>
+            <h3 class="logo-name">Whyasmek</h3>
+            <p class="logo-desc">
+              The mark behind everything on this site. Built to reflect the identity —
+              bold, dark, and distinctly personal. Gold and crimson run through every page.
+            </p>
+            <div class="logo-tags">
+              <span class="logo-tag">Brand Identity</span>
+              <span class="logo-tag">Digital</span>
+              <span class="logo-tag">Personal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-up grid -->
+        <div class="logo-grid">
+
+          <!-- Apex Academy -->
+          <div class="logo-card fade-in">
+            <div class="logo-card__canvas">
+              <img src="/images/Gallery-images/Logos/apex-academy-logo.webp" alt="Apex Academy logo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" loading="lazy" decoding="async">
+              <span class="logo-card__ph" style="display:none;">AA</span>
+            </div>
+            <div class="logo-card__info">
+              <span class="logo-card__client">Education</span>
+              <h3 class="logo-card__name">Apex Academy</h3>
+              <span class="logo-card__type">Brand Identity · Education</span>
+            </div>
+          </div>
+
+          <!-- Matrix Academy -->
+          <div class="logo-card fade-in fade-in-delay-1">
+            <div class="logo-card__canvas">
+              <img src="/images/Gallery-images/Logos/matrix-academy-logo.webp" alt="Matrix Academy logo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" loading="lazy" decoding="async">
+              <span class="logo-card__ph" style="display:none;">MA</span>
+            </div>
+            <div class="logo-card__info">
+              <span class="logo-card__client">Education</span>
+              <h3 class="logo-card__name">Matrix Academy</h3>
+              <span class="logo-card__type">Brand Identity · Education</span>
+            </div>
+          </div>
+
+          <!-- PAZLO Education -->
+          <div class="logo-card fade-in fade-in-delay-2">
+            <div class="logo-card__canvas">
+              <img src="/images/Gallery-images/Logos/pazlo-education-logo.webp" alt="PAZLO Education logo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" loading="lazy" decoding="async">
+              <span class="logo-card__ph" style="display:none;">PZ</span>
+            </div>
+            <div class="logo-card__info">
+              <span class="logo-card__client">Education</span>
+              <h3 class="logo-card__name">PAZLO Education</h3>
+              <span class="logo-card__type">Brand Identity · Education</span>
+            </div>
+          </div>
+
+          <!-- Whypsych -->
+          <div class="logo-card fade-in fade-in-delay-3">
+            <div class="logo-card__canvas">
+              <img src="/images/Gallery-images/Logos/whypsych-logo.webp" alt="Whypsych logo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" loading="lazy" decoding="async">
+              <span class="logo-card__ph" style="display:none;">WP</span>
+            </div>
+            <div class="logo-card__info">
+              <span class="logo-card__client">Personal Brand</span>
+              <h3 class="logo-card__name">Whypsych</h3>
+              <span class="logo-card__type">Brand Identity · Digital</span>
+            </div>
+          </div>
+
+        </div><!-- /logo-grid -->
+
+        <!-- Logo / Brand Identity CTA -->
+        <div class="fade-in" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; padding: 1.8rem 2rem; background:var(--surface-1); border:1px solid var(--border); border-left:3px solid var(--gold);">
+          <div>
+            <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em; line-height:1;">Need a logo or brand identity?</p>
+            <p class="t-body" style="color:var(--text-secondary); margin-top:0.3rem;">
+              I can walk you through the process. Contact me to learn more.
+              <strong style="color:var(--gold);">Cash App me $100.</strong>
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/contact.html" class="btn btn-gold">Contact Me →</a>
+            <a href="https://cash.app/$whyasmek" target="_blank" rel="noopener" class="btn btn-ghost">Cash App $100 →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SUPPORT / CASHAPP
+    ════════════════════════════════════════ -->
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         PHOTOGRAPHY
+    ════════════════════════════════════════ -->
+    <section class="photo-section tab-panel" id="photos-panel" role="tabpanel" aria-labelledby="photo-heading">
+      <div class="container">
+
+        <div class="fade-in">
+          <p class="section-label">Street Photography</p>
+          <h2 class="t-display-lg" id="photo-heading">Moments <span class="text-gold">Captured.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:520px; margin-top:1rem;">
+            Shot across Los Angeles, New York, and Boston.
+            Not chasing perfection — chasing the moment that earns a second look.
+          </p>
+
+          <div class="filter-bar" role="group" aria-label="Filter photos">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="los-angeles">Los Angeles</button>
+            <button class="filter-btn" data-filter="boston">Boston</button>
+            <button class="filter-btn" data-filter="new-york">New York</button>
+            <button class="filter-btn" data-filter="festival">Festival</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+          </div>
+        </div>
+
+        <!-- CSS columns masonry — populated from images/Gallery-images by JS -->
+        <div class="photo-grid" id="photoGrid"></div><!-- /photo-grid -->
+
+      </div>
+    </section>
+</div>
+    <section class="support-section" aria-labelledby="support-heading">
+      <div class="container">
+        <div class="support-inner">
+
+          <div class="support-text fade-in">
+            <p class="section-label">Support the Work</p>
+            <h2 id="support-heading">
+              If it hits —<br><span>show love.</span>
+            </h2>
+            <p>
+              Everything here is made independently —
+              <strong>the photography, the logos, the music, all of it.</strong>
+              No sponsors, no brand deals. If something resonated and you want to
+              support what gets made next, any amount genuinely goes a long way.
+              It goes straight back into the work.
+            </p>
+            <div class="support-ctas">
+              <a href="https://cash.app/$whyasmek" target="_blank" rel="noopener" class="btn btn-gold">
+                Send via Cash App →
+              </a>
+              <a href="/contact.html" class="btn btn-ghost">Commission Work →</a>
+            </div>
+          </div>
+
+          <a href="https://cash.app/$whyasmek" target="_blank" rel="noopener"
+             class="cashapp-card fade-in fade-in-delay-1"
+             aria-label="Support Whyasmek on Cash App">
+            <div class="cashapp-icon" aria-hidden="true">$</div>
+            <span class="cashapp-handle">$whyasmek</span>
+            <span class="cashapp-sub">Cash App · Support the Work</span>
+            <span class="cashapp-btn">Send Support</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button class="lightbox-close" aria-label="Close">×</button>
+      <div class="lightbox-content">
+        <img src="" alt="" class="lightbox-img" loading="lazy" decoding="async">
+      </div>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous photo">←</button>
+      <button class="lightbox-nav lightbox-next" aria-label="Next photo">→</button>
+      <div class="lightbox-caption"><h3></h3><p></p></div>
+      <div class="lightbox-counter"></div>
+    </div>
+
+    <!-- Hero portraits lightbox -->
+    <div class="lightbox" id="heroLightbox" role="dialog" aria-modal="true" aria-label="Portrait viewer">
+      <button class="lightbox-close" aria-label="Close">×</button>
+      <div class="lightbox-content">
+        <img src="" alt="" class="lightbox-img" loading="lazy" decoding="async">
+      </div>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous photo">←</button>
+      <button class="lightbox-nav lightbox-next" aria-label="Next photo">→</button>
+      <div class="lightbox-caption"><h3></h3><p></p></div>
+      <div class="lightbox-counter"></div>
+    </div>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-wordmark">WHY<span style="color:var(--gold)">A</span>SME<span style="color:var(--crimson-bright)">K</span></span>
+        <p class="footer-tagline">Play. Laugh. Repeat.<br>A digital space fueled by pure passion and creativity.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Find Me Online</h4>
+        <ul class="social-links">
+          <li><a href="https://discord.gg/8yQym9S" class="social-link" target="_blank" rel="noopener" aria-label="Discord"><ion-icon name="logo-discord"></ion-icon></a></li>
+          <li><a href="https://www.twitch.tv/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="Twitch"><ion-icon name="logo-twitch"></ion-icon></a></li>
+          <li><a href="https://www.youtube.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a></li>
+          <li><a href="https://instagram.com/whyasmek/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="https://soundcloud.com/why-asmek" class="social-link" target="_blank" rel="noopener" aria-label="SoundCloud">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
+              <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+            </svg>
+          </a></li>
+          <li><a href="https://www.tiktok.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a></li>
+          <li><a href="https://x.com/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 WHYASMEK. ALL RIGHTS RESERVED.</p>
+      <p class="footer-copy" style="color:var(--gold);">PLAY. LAUGH. REPEAT.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // ── CURSOR ──
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+    document.querySelectorAll('a, button, .photo-item, .logo-card, .logo-featured').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+
+    // ── GALLERY DATA (o: 'V' = vertical/portrait, 'H' = horizontal) ──
+    const GALLERY_FOLDER = 'images/Gallery-images/';
+    const imgURL = f => GALLERY_FOLDER + encodeURIComponent(f);
+    const PHOTOS = [
+      { f:'los-angeles-street-photo-skyline-black&white.webp',          t:'LA Skyline',          m:'Los Angeles · B&W',     c:'los-angeles', o:'H' },
+      { f:'los-angeles-street-photo-6th street-bridge-black&white.webp', t:'6th Street Bridge',   m:'Los Angeles · B&W',     c:'los-angeles', o:'H' },
+      { f:'los-angeles-street-photo-taco-clean-up.webp',               t:'Taco Clean-Up',        m:'Los Angeles · Street',  c:'los-angeles', o:'H' },
+      { f:'los-angeles-street-photo-wisdom-tree-night.webp',           t:'Wisdom Tree',          m:'Los Angeles · Night',   c:'los-angeles', o:'H' },
+      { f:'los-angeles-street-photo-LA-river.webp',                    t:'LA River',             m:'Los Angeles · Street',  c:'los-angeles', o:'H' },
+      { f:'event-photography-academy-LA.webp',                         t:'Academy LA',           m:'Event · Los Angeles',   c:'los-angeles', o:'H' },
+      { f:'new-york-city-street-photo-time-sqaure.webp',               t:'Times Square',         m:'New York · Street',     c:'new-york',    o:'H' },
+      { f:'boston-street-photo-Photographer.webp',                     t:'The Photographer',     m:'Boston · Street',       c:'boston',      o:'H' },
+      { f:'boston-street-photo-Car-light-streaks.webp',                t:'Light Streaks',        m:'Boston · Night',        c:'boston',      o:'H' },
+      { f:'boston-street-photo-downtown-boston.webp',                  t:'Downtown Boston',      m:'Boston · Street',       c:'boston',      o:'H' },
+      { f:'boston-street-photo-state-house-protest.webp',              t:'State House Protest',  m:'Boston · Street',       c:'boston',      o:'H' },
+      { f:'boston-street-photo-theater-district.webp',                 t:'Theater District',     m:'Boston · Street',       c:'boston',      o:'V' },
+      { f:'Boston-street-photo-construction-workers.webp',             t:'Construction Workers', m:'Boston · Street',       c:'boston',      o:'H' },
+      { f:'Boston-street-photo-train-station.webp',                    t:'Train Station',        m:'Boston · Street',       c:'boston',      o:'H' },
+      { f:'Boston-street-photo-bus-stop-lady.webp',                    t:'Bus Stop',             m:'Boston · People',       c:'boston',      o:'H' },
+      { f:'Boston-commons-street-photography-couple.webp',             t:'Boston Commons',       m:'Boston · People',       c:'boston',      o:'H' },
+      { f:'philly-street-photo-Genos-steaks.webp',                     t:"Geno's Steaks",        m:'Philadelphia · Street', c:'',            o:'H' },
+      { f:'san-francisco-street-photo-downtown-car.webp',              t:'Downtown SF',          m:'San Francisco · Street',c:'',            o:'V' },
+      { f:'San-diego-street-photo-boat.webp',                          t:'Harbor Boat',          m:'San Diego · Street',    c:'',            o:'V' },
+      { f:'joshua-tree-dessert-photo-silhouettes.webp',                t:'Silhouettes',          m:'Joshua Tree · Desert',  c:'nature',      o:'V' },
+      { f:'Festival-photographry-EDCLV.webp',                          t:'EDC Las Vegas',        m:'Festival · EDC',        c:'festival',    o:'H' },
+      { f:'eyes-dont-lie-festival-photo.webp',                         t:"Eyes Don't Lie",       m:'Festival · Portrait',   c:'festival',    o:'V' },
+      { f:'watch-a-rose-die.webp',                                     t:'Watch a Rose Die',     m:'Macro · Nature',        c:'nature',      o:'V' },
+      { f:'Spiderweb-photo.webp',                                      t:'Spiderweb',            m:'Macro · Nature',        c:'nature',      o:'V' }
+    ];
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+      return arr;
+    }
+
+    // Build the full masonry grid — shuffled order on every load (random "All")
+    (function buildPhotoGrid() {
+      const grid = document.getElementById('photoGrid');
+      if (!grid) return;
+      grid.innerHTML = shuffle(PHOTOS.slice()).map(p => `
+        <div class="photo-item fade-in" data-category="${p.c}" data-title="${p.t}" data-meta="${p.m}">
+          <img src="${imgURL(p.f)}" alt="${p.t}" class="photo-item__img" loading="lazy">
+          <div class="photo-item__overlay">
+            <h3 class="photo-item__title">${p.t}</h3>
+            <p class="photo-item__meta">${p.m}</p>
+          </div>
+        </div>`).join('');
+    })();
+
+    // Hero portraits — random verticals each load, expand in a lightbox (no download)
+    (function buildHeroPortraits() {
+      const strip = document.getElementById('heroPortraitStrip');
+      const lb = document.getElementById('heroLightbox');
+      if (!strip || !lb) return;
+      const verts = shuffle(PHOTOS.filter(p => p.o === 'V').slice()).slice(0, 5);
+      strip.innerHTML = verts.map((p, i) => `
+        <button type="button" class="hero-portrait" data-idx="${i}" aria-label="View ${p.t}">
+          <img src="${imgURL(p.f)}" alt="${p.t}" loading="lazy">
+        </button>`).join('');
+      const lbImg = lb.querySelector('.lightbox-img');
+      const lbT = lb.querySelector('.lightbox-caption h3');
+      const lbM = lb.querySelector('.lightbox-caption p');
+      const lbC = lb.querySelector('.lightbox-counter');
+      let idx = 0;
+      function render() { const p = verts[idx]; lbImg.src = imgURL(p.f); lbImg.alt = p.t; lbT.textContent = p.t; lbM.textContent = p.m; lbC.textContent = (idx + 1) + ' / ' + verts.length; }
+      function open(i) { idx = i; render(); lb.classList.add('active'); document.body.style.overflow = 'hidden'; }
+      function close() { lb.classList.remove('active'); document.body.style.overflow = ''; }
+      function nav(d) { idx = (idx + d + verts.length) % verts.length; render(); }
+      strip.addEventListener('click', e => { const b = e.target.closest('.hero-portrait'); if (b) open(+b.dataset.idx); });
+      lb.querySelector('.lightbox-close').addEventListener('click', close);
+      lb.querySelector('.lightbox-prev').addEventListener('click', () => nav(-1));
+      lb.querySelector('.lightbox-next').addEventListener('click', () => nav(1));
+      lb.addEventListener('click', e => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('active')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') nav(-1);
+        if (e.key === 'ArrowRight') nav(1);
+      });
+    })();
+
+    // ── PHOTO FILTER ──
+    let visibleItems = Array.from(document.querySelectorAll('.photo-item'));
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.photo-item').forEach(item => {
+          const cats = (item.dataset.category || '').split(' ');
+          item.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+        });
+        visibleItems = Array.from(document.querySelectorAll('.photo-item:not(.hidden)'));
+      });
+    });
+
+    // ── LIGHTBOX ──
+    let currentIdx = 0;
+    const lightbox  = document.getElementById('lightbox');
+    const lbImg     = lightbox.querySelector('.lightbox-img');
+    const lbTitle   = lightbox.querySelector('.lightbox-caption h3');
+    const lbMeta    = lightbox.querySelector('.lightbox-caption p');
+    const lbCounter = lightbox.querySelector('.lightbox-counter');
+
+    function openLightbox(item) {
+      visibleItems = Array.from(document.querySelectorAll('.photo-item:not(.hidden)'));
+      currentIdx = visibleItems.indexOf(item);
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      updateLightbox();
+      lightbox.querySelector('.lightbox-close').focus();
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function navigate(dir) {
+      currentIdx = (currentIdx + dir + visibleItems.length) % visibleItems.length;
+      updateLightbox();
+    }
+    function updateLightbox() {
+      const item = visibleItems[currentIdx];
+      if (!item) return;
+      const img = item.querySelector('.photo-item__img');
+      if (!img) return;
+      lbImg.style.opacity = '0';
+      const loader = new Image();
+      loader.onload = () => { lbImg.src = img.src; lbImg.alt = img.alt; lbImg.style.opacity = '1'; };
+      loader.src = img.src;
+      lbTitle.textContent = item.dataset.title || '';
+      lbMeta.textContent  = item.dataset.meta  || '';
+      lbCounter.textContent = (currentIdx + 1) + ' / ' + visibleItems.length;
+    }
+
+    document.querySelectorAll('.photo-item').forEach(item => {
+      item.addEventListener('click', () => openLightbox(item));
+    });
+    lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.querySelector('.lightbox-prev').addEventListener('click', () => navigate(-1));
+    lightbox.querySelector('.lightbox-next').addEventListener('click', () => navigate(1));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape')     closeLightbox();
+      if (e.key === 'ArrowLeft')  navigate(-1);
+      if (e.key === 'ArrowRight') navigate(1);
+    });
+    let touchStart = 0;
+    lightbox.addEventListener('touchstart', e => { touchStart = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStart;
+      if (Math.abs(dx) > 50) navigate(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // ── FADE-IN OBSERVER ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script src="/js/whyasmek-ui.js" defer></script>
+</body>
+</html>

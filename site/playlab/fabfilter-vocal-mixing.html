@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A step-by-step FabFilter vocal mixing chain — Pro-Q 4 EQ, Pro-C 2 compression, Pro-DS de-essing, Saturn 2 colour and space. Interactive signal chain and frequency guide. Whyasmek toolkit.">
+  <meta property="og:title" content="Vocal Mixing — Whyasmek">
+  <meta name="theme-color" content="#e8c420">
+  <title>Vocal Mixing — FabFilter Chain — Whyasmek</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-47FCM78ST4');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/toolkit.css">
+
+  <style>
+    /* ── Interactive signal-chain stepper ── */
+    .vx-chain { display:flex; flex-wrap:wrap; gap:8px; }
+    .vx-node { cursor:pointer; display:flex; flex-direction:column; gap:3px; min-width:118px; background:var(--bg2); border:1px solid var(--edge); border-radius:3px; padding:12px 14px; transition:all .2s var(--ease); }
+    .vx-node:hover { border-color:var(--gold-dim); transform:translateY(-2px); }
+    .vx-node.is-on { border-color:var(--gold); background:var(--bg3); box-shadow:inset 0 0 0 1px var(--gold); }
+    .vx-node__step { font-family:var(--mono); font-size:.5rem; letter-spacing:.16em; color:var(--text3); }
+    .vx-node__name { font-family:var(--disp); font-size:1.15rem; color:var(--bone); letter-spacing:.02em; line-height:1; }
+    .vx-node.is-on .vx-node__name { color:var(--gold); }
+    .vx-node__role { font-family:var(--mono); font-size:.5rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-dim); }
+    .vx-detail { margin-top:1.6rem; background:var(--void); border:1px solid var(--edge2); padding:clamp(1.3rem,3vw,2rem); }
+    .vx-detail__head { display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; margin-bottom:.4rem; }
+    .vx-detail__name { font-family:var(--disp); font-size:1.8rem; color:var(--gold); letter-spacing:.02em; }
+    .vx-detail__plugin { font-family:var(--mono); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text2); }
+    .vx-detail__why { font-family:var(--ui); font-size:.96rem; color:var(--text2); line-height:1.8; margin-bottom:1.2rem; }
+    .vx-detail__why strong { color:var(--bone); }
+    .vx-settings { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr)); gap:2px; }
+    .vx-set { background:var(--bg2); border:1px solid var(--edge); padding:.7rem .9rem; }
+    .vx-set .k { font-family:var(--mono); font-size:.52rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text3); display:block; }
+    .vx-set .v { font-family:var(--mono); font-size:.9rem; color:var(--gold); }
+
+    /* ── Interactive EQ frequency guide ── */
+    .eq-guide { display:flex; flex-direction:column; gap:1rem; }
+    .eq-bands { display:flex; height:120px; gap:2px; align-items:flex-end; }
+    .eq-band { cursor:pointer; flex:1; background:var(--bg3); border:1px solid var(--edge2); border-bottom:none; display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; transition:all .18s var(--ease); }
+    .eq-band span { font-family:var(--mono); font-size:.52rem; letter-spacing:.06em; color:var(--text2); writing-mode:vertical-rl; transform:rotate(180deg); }
+    .eq-band:hover { background:var(--bg4); }
+    .eq-band.is-on { background:linear-gradient(180deg, rgba(232,196,32,.25), var(--bg3)); border-color:var(--gold); }
+    .eq-band.is-on span { color:var(--gold); }
+    .eq-readout { background:var(--void); border:1px solid var(--edge2); border-left:3px solid var(--gold); padding:1.1rem 1.4rem; min-height:92px; }
+    .eq-readout__hz { font-family:var(--disp); font-size:1.5rem; color:var(--gold); letter-spacing:.03em; }
+    .eq-readout__move { font-family:var(--mono); font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; color:var(--crimson-bright); margin:.2rem 0 .5rem; }
+    .eq-readout__txt { font-family:var(--ui); font-size:.92rem; color:var(--text2); line-height:1.7; }
+
+    /* ── Foot CTA ── */
+    .vx-foot { padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,6vw,4rem); text-align:center; border-top:1px solid var(--edge); }
+    .vx-foot h2 { font-family:var(--disp); font-size:clamp(2rem,5vw,3.5rem); color:var(--bone); letter-spacing:.03em; margin-bottom:1.2rem; }
+    .vx-btn-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .vx-btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; padding:13px 22px; border-radius:var(--r-sm); transition:all .2s var(--ease); min-height:44px; }
+    .vx-btn--gold { background:var(--gold); color:var(--void); } .vx-btn--gold:hover { background:var(--gold-bright); transform:translateY(-2px); }
+    .vx-btn--ghost { border:1px solid var(--edge2); color:var(--bone); } .vx-btn--ghost:hover { border-color:var(--gold); color:var(--gold); }
+  </style>
+</head>
+<body>
+<a href="#chain" class="tk-skip">Skip to content</a>
+
+<header class="tk-header">
+  <a href="/index.html" class="tk-logo" aria-label="Whyasmek Home">
+    <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+    <span>WHY<span style="color:#e8c420;">A</span>SME<span style="color:#c42038;">K</span></span>
+  </a>
+  <nav class="tk-globalnav" aria-label="Site navigation">
+    <a href="/index.html">Home</a>
+    <a href="/playlab.html">PlayLab</a>
+    <a href="/music.html" class="is-current">Music</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/resources.html">Resources</a>
+  </nav>
+</header>
+
+<header class="tk-hero">
+  <div class="tk-hero__mesh"></div><div class="tk-hero__scan"></div>
+  <div class="tk-hero__inner">
+    <span class="tk-kicker">Toolkit · FabFilter</span>
+    <h1 class="tk-hero__title">Vocal <span class="hl">Mixing.</span></h1>
+    <p class="tk-hero__lead">The exact <strong>FabFilter</strong> chain I run on vocals — Pro-Q 4, Pro-C 2, Pro-DS and
+      Saturn 2 — in the order that actually works: <strong>clean → control → shine → tame → colour → space</strong>.
+      Tap any stage to see its settings and why it's there.</p>
+    <div class="tk-hero__meta">
+      <span class="tk-chip-meta"><ion-icon name="git-network-outline"></ion-icon> Interactive signal chain</span>
+      <span class="tk-chip-meta"><ion-icon name="options-outline"></ion-icon> Real starting settings</span>
+      <span class="tk-chip-meta"><ion-icon name="pulse-outline"></ion-icon> Frequency guide</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div id="tk-tabs"></div>
+
+<!-- THE CHAIN -->
+<section class="tk-panel" id="chain" data-cat="overview" data-label="The Chain">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">01</span>
+      <div><h2 class="tk-sec-title">The chain, in order</h2>
+      <p class="tk-sec-intro">Order matters more than any single setting. You <strong>subtract before you add</strong>,
+        <strong>control before you colour</strong>, and put time-based effects (reverb, delay) last on sends. Tap a stage:</p></div>
+    </div>
+    <div class="tk-lab tk-reveal">
+      <div class="tk-lab__bar"><span class="tk-lab__label"><span class="dot"></span> Interactive · Vocal Chain</span></div>
+      <div class="vx-chain" id="vxChain"></div>
+      <div class="vx-detail" id="vxDetail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQ -->
+<section class="tk-panel" id="eq" data-cat="plugins" data-label="EQ · Pro-Q 4">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">02</span>
+      <div><h2 class="tk-sec-title">EQ — FabFilter Pro-Q 4</h2>
+      <p class="tk-sec-intro">Two passes. The <strong>first</strong> Pro-Q 4 (before compression) is surgical: high-pass
+        the rumble and cut the mud so the compressor isn't reacting to junk. The <strong>second</strong> (after compression)
+        is musical: gentle shelves for presence and air. Tap the spectrum to learn each band.</p></div>
+    </div>
+    <div class="tk-lab tk-reveal">
+      <div class="tk-lab__bar"><span class="tk-lab__label"><span class="dot"></span> Interactive · Vocal Frequency Map</span></div>
+      <div class="eq-guide">
+        <div class="eq-bands" id="eqBands"></div>
+        <div class="eq-readout" id="eqReadout">
+          <div class="eq-readout__hz">Tap a band</div>
+          <div class="eq-readout__txt">Each region of the spectrum does a specific job on a vocal. Tap one to see what to cut or boost.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tk-grid tk-reveal" style="margin-top:2px;">
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="cut-outline"></ion-icon>
+        <h3 class="tk-card__title">Pass 1 — subtractive</h3>
+        <p class="tk-card__body">High-pass at <strong>80–110 Hz</strong> (24 dB/oct). Dynamic cut at <strong>200–400 Hz</strong>
+          for boxiness. Hunt and notch harsh resonances by boosting a narrow band, sweeping, then cutting 3–6 dB.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="sparkles-outline"></ion-icon>
+        <h3 class="tk-card__title">Pass 2 — additive</h3>
+        <p class="tk-card__body">After compression: a gentle <strong>presence</strong> bump around <strong>3–5 kHz</strong> for
+          intelligibility, and a high <strong>shelf above 10 kHz</strong> (+1 to +3 dB) for air. Small moves only.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="color-wand-outline"></ion-icon>
+        <h3 class="tk-card__title">Use Pro-Q 4's tools</h3>
+        <p class="tk-card__body">Turn on <strong>EQ Sketch</strong> / Spectrum Grab to drag bands straight onto problem
+          frequencies, and use <strong>dynamic bands</strong> so a cut only engages when the harshness actually spikes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPRESSION -->
+<section class="tk-panel" id="comp" data-cat="plugins" data-label="Compression">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">03</span>
+      <div><h2 class="tk-sec-title">Compression — FabFilter Pro-C 2</h2>
+      <p class="tk-sec-intro">One compressor working hard sounds squashed. <strong>Two working gently</strong> sounds
+        expensive. Stack them: the first catches peaks, the second levels the body.</p></div>
+    </div>
+    <div class="tk-steps tk-reveal">
+      <div class="tk-step"><span class="tk-step__n">A</span><div class="tk-step__body">
+        <h3 class="tk-step__title">Catch the peaks <small>Pro-C 2 · #1</small></h3>
+        <p>Style <strong>Vocal</strong> or <strong>Opto</strong>. Ratio <strong>2:1</strong>, attack <strong>medium
+          (5–15 ms)</strong> to let consonants through, release <strong>Auto</strong>. Aim for <strong>2–4 dB</strong> of
+          gain reduction only on the loudest words.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">B</span><div class="tk-step__body">
+        <h3 class="tk-step__title">Level the body <small>Pro-C 2 · #2</small></h3>
+        <p>Style <strong>Clean</strong>. Ratio <strong>2:1–3:1</strong>, faster attack, fast release for consistency.
+          Another <strong>2–3 dB</strong>. Together you've controlled ~6 dB without ever slamming the vocal.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">C</span><div class="tk-step__body">
+        <h3 class="tk-step__title">Set it by feel <small>gain match</small></h3>
+        <p>Turn Pro-C 2's <strong>Auto Gain</strong> off and match input/output by ear so louder ≠ "better." The vocal should
+          sit forward and steady, not pumping. Watch the <strong>knee</strong> — softer knee = more transparent.</p></div></div>
+    </div>
+    <div class="tk-callout tk-reveal" style="margin-top:2px;">
+      <ion-icon name="bulb-outline"></ion-icon>
+      <div><p class="tk-callout__title">Parallel trick</p>
+        <p>Want density without losing dynamics? Run a heavily-compressed duplicate underneath (Pro-C 2, ratio 4:1+, 6–10 dB GR)
+          and blend it in <strong>20–40%</strong>. All the thickness, none of the squash.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DE-ESS -->
+<section class="tk-panel" id="deess" data-cat="plugins" data-label="De-essing">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">04</span>
+      <div><h2 class="tk-sec-title">De-essing — FabFilter Pro-DS</h2>
+      <p class="tk-sec-intro">Compression and presence boosts make <strong>"S", "T", "SH" and "CH"</strong> sounds spit.
+        Pro-DS tames them without dulling the whole vocal.</p></div>
+    </div>
+    <div class="tk-grid tk-reveal">
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="locate-outline"></ion-icon>
+        <h3 class="tk-card__title">Find the sibilance</h3>
+        <p class="tk-card__body">Set mode to <strong>Single Vocal</strong>, hit <strong>Audition</strong> and sweep the
+          range until only the harsh "ss" plays — usually <strong>5–9 kHz</strong> (higher for bright/female vocals).</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="hand-right-outline"></ion-icon>
+        <h3 class="tk-card__title">Reduce gently</h3>
+        <p class="tk-card__body">Lower the threshold until the meter catches only the esses. Aim for <strong>3–6 dB</strong> of
+          reduction on the worst ones. If the whole vocal dulls, you've gone too far.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="git-branch-outline"></ion-icon>
+        <h3 class="tk-card__title">Split vs wideband</h3>
+        <p class="tk-card__body">Use <strong>Split</strong> mode so only the high band ducks (keeps the body intact). One
+          instance handles most vocals; add a second, narrower one if a few words still sizzle.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOUR & SPACE -->
+<section class="tk-panel" id="colour" data-cat="plugins" data-label="Colour &amp; Space">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">05</span>
+      <div><h2 class="tk-sec-title">Colour &amp; space — Saturn 2, reverb, delay</h2>
+      <p class="tk-sec-intro">The last 10%. Saturation glues the vocal into the beat; reverb and delay place it in a room.
+        These always go <strong>last</strong>.</p></div>
+    </div>
+    <div class="tk-grid tk-reveal">
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="flame-outline"></ion-icon>
+        <h3 class="tk-card__title">Saturn 2 — warmth</h3>
+        <p class="tk-card__body">A touch of <strong>Tube</strong> or <strong>Tape</strong> adds harmonics that help a vocal cut
+          through on phone speakers. Keep Drive low; use <strong>multiband</strong> to saturate the highs more than the lows,
+          and mix <strong>to taste, not to obvious</strong>.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="albums-outline"></ion-icon>
+        <h3 class="tk-card__title">Reverb — on a send</h3>
+        <p class="tk-card__body">Use a <strong>send</strong>, not an insert, so you control the wet level independently.
+          High-pass the reverb return above <strong>300 Hz</strong> and low-pass around <strong>8 kHz</strong> so it sits
+          behind the dry vocal instead of washing over it.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="time-outline"></ion-icon>
+        <h3 class="tk-card__title">Delay — for depth</h3>
+        <p class="tk-card__body">A tempo-synced <strong>1/4 or 1/8 dotted</strong> delay, low in the mix, adds width and depth
+          without the mud of long reverb. Filter it the same way and automate it up on ad-libs and line-ends.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="tk-panel" id="workflow" data-cat="apply" data-label="Workflow">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">06</span>
+      <div><h2 class="tk-sec-title">The 8-step workflow</h2>
+      <p class="tk-sec-intro">Print this. Run it top to bottom every time and your vocals stay consistent track to track.</p></div>
+    </div>
+    <div class="tk-steps tk-reveal">
+      <div class="tk-step"><span class="tk-step__n">1</span><div class="tk-step__body"><h3 class="tk-step__title">Clean the take</h3><p>Comp the best lines, fix timing/tuning, remove breaths/clicks. Mixing can't fix a messy take.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">2</span><div class="tk-step__body"><h3 class="tk-step__title">Subtractive EQ</h3><p>Pro-Q 4 #1 — high-pass, cut mud (200–400 Hz), notch resonances.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">3</span><div class="tk-step__body"><h3 class="tk-step__title">Compress in two stages</h3><p>Pro-C 2 #1 catches peaks (2–4 dB), Pro-C 2 #2 levels the body (2–3 dB).</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">4</span><div class="tk-step__body"><h3 class="tk-step__title">Additive EQ</h3><p>Pro-Q 4 #2 — gentle presence (3–5 kHz) and an air shelf above 10 kHz.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">5</span><div class="tk-step__body"><h3 class="tk-step__title">De-ess</h3><p>Pro-DS on the 5–9 kHz sibilance, 3–6 dB on the worst esses.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">6</span><div class="tk-step__body"><h3 class="tk-step__title">Saturate</h3><p>Saturn 2 — subtle tube/tape, multiband to taste.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">7</span><div class="tk-step__body"><h3 class="tk-step__title">Space on sends</h3><p>Reverb + delay returns, filtered, sitting behind the dry vocal.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">8</span><div class="tk-step__body"><h3 class="tk-step__title">Automate &amp; check</h3><p>Ride the fader word-to-word, then check on phone speakers. If it works there, it works.</p></div></div>
+    </div>
+    <div class="vx-foot" style="border:none; padding-inline:0;">
+      <h2>Clean → control → colour → space.</h2>
+      <div class="vx-btn-row">
+        <a href="compression.html" class="vx-btn vx-btn--gold"><ion-icon name="pulse"></ion-icon> Go deeper on compression</a>
+        <a href="/playlab.html" class="vx-btn vx-btn--ghost">More toolkits <ion-icon name="arrow-forward"></ion-icon></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="tk-footer">
+  <p>Whyasmek · Play. Laugh. Repeat. · <a href="/index.html">whyasmek.digital</a></p>
+</footer>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<script>
+window.TOOLKIT_CONFIG = {
+  categories: [ {id:'overview',label:'Overview'}, {id:'plugins',label:'By Plugin'}, {id:'apply',label:'Apply'} ],
+  start: 'chain'
+};
+</script>
+<script src="/js/toolkit.js" defer></script>
+
+<script>
+(function () {
+  'use strict';
+  /* ── Signal-chain stepper ── */
+  var STAGES = [
+    { name: 'Pro-Q 4', plugin: 'EQ · subtractive', role: 'Clean',
+      why: 'High-pass the rumble and carve out mud <strong>before</strong> anything else so the compressor only reacts to the real vocal.',
+      set: [['High-pass','80–110 Hz'],['Mud cut','200–400 Hz'],['Slope','24 dB/oct'],['Resonances','notch 3–6 dB']] },
+    { name: 'Pro-C 2', plugin: 'Compressor #1', role: 'Control',
+      why: 'A gentle first pass that <strong>catches the loudest peaks</strong> only, so nothing jumps out of the mix.',
+      set: [['Style','Vocal / Opto'],['Ratio','2:1'],['Attack','5–15 ms'],['Gain reduction','2–4 dB']] },
+    { name: 'Pro-C 2', plugin: 'Compressor #2', role: 'Level',
+      why: 'A second light pass <strong>evens out the body</strong> so every word sits at the same level.',
+      set: [['Style','Clean'],['Ratio','2:1–3:1'],['Release','Fast / Auto'],['Gain reduction','2–3 dB']] },
+    { name: 'Pro-Q 4', plugin: 'EQ · additive', role: 'Shine',
+      why: 'Now that it\'s controlled, add <strong>presence and air</strong> with gentle shelves — small moves only.',
+      set: [['Presence','+2–3 dB @ 3–5 kHz'],['Air','+1–3 dB shelf @ 10 kHz+'],['Q','wide / musical']] },
+    { name: 'Pro-DS', plugin: 'De-esser', role: 'Tame',
+      why: 'Compression and the presence boost make esses spit. <strong>Duck the sibilance</strong> without dulling the vocal.',
+      set: [['Range','5–9 kHz'],['Mode','Single Vocal · Split'],['Reduction','3–6 dB']] },
+    { name: 'Saturn 2', plugin: 'Saturation', role: 'Colour',
+      why: 'A little <strong>tube/tape harmonics</strong> glues the vocal into the beat and helps it cut on small speakers.',
+      set: [['Type','Tube / Tape'],['Drive','low'],['Mode','multiband'],['Mix','to taste']] },
+    { name: 'Reverb + Delay', plugin: 'Sends · last', role: 'Space',
+      why: 'Time-based effects go <strong>last, on sends</strong>. Filter the returns so space sits behind the dry vocal.',
+      set: [['Reverb','send, HP 300 Hz'],['Delay','1/8 dotted, synced'],['Return LP','~8 kHz']] }
+  ];
+  var chain = document.getElementById('vxChain'), detail = document.getElementById('vxDetail');
+  function showStage(i) {
+    chain.querySelectorAll('.vx-node').forEach(function (n, j) { n.classList.toggle('is-on', j === i); });
+    var s = STAGES[i];
+    detail.innerHTML =
+      '<div class="vx-detail__head"><span class="vx-detail__name">' + s.name + '</span>' +
+      '<span class="vx-detail__plugin">' + s.plugin + '</span></div>' +
+      '<p class="vx-detail__why">' + s.why + '</p>' +
+      '<div class="vx-settings">' + s.set.map(function (kv) {
+        return '<div class="vx-set"><span class="k">' + kv[0] + '</span><span class="v">' + kv[1] + '</span></div>';
+      }).join('') + '</div>';
+  }
+  STAGES.forEach(function (s, i) {
+    var n = document.createElement('button'); n.className = 'vx-node'; n.type = 'button';
+    n.innerHTML = '<span class="vx-node__step">STAGE ' + (i + 1) + '</span>' +
+      '<span class="vx-node__name">' + s.name + '</span>' +
+      '<span class="vx-node__role">' + s.role + '</span>';
+    n.addEventListener('click', function () { showStage(i); });
+    chain.appendChild(n);
+  });
+  showStage(0);
+
+  /* ── EQ frequency guide ── */
+  var BANDS = [
+    { hz: '20–80 Hz', move: 'Cut / high-pass', t: 'Rumble, plosives, AC hum. Vocals rarely need anything here — high-pass it out so the low end stays clean for the kick and bass.' },
+    { hz: '80–250 Hz', move: 'Handle with care', t: 'Weight and warmth (the "chest"). Too much = muddy and boomy. A gentle cut cleans it; a tiny boost can add body to a thin voice.' },
+    { hz: '250–500 Hz', move: 'Usually cut', t: 'Boxiness and mud live here. A broad 2–4 dB cut around 300–400 Hz is the single most common vocal EQ move — it instantly opens the voice up.' },
+    { hz: '500 Hz–2 kHz', move: 'Body & nasal', t: 'Fundamental tone and intelligibility. Around 1 kHz can get nasal/honky — sweep and notch if it sounds pinched.' },
+    { hz: '2–5 kHz', move: 'Presence boost', t: 'Clarity and "forward". A gentle boost here pushes the vocal to the front of the mix and helps lyrics cut through. Don\'t overdo it — it gets harsh fast.' },
+    { hz: '5–9 kHz', move: 'Sibilance', t: 'Where "S", "T", "SH" live. This is the de-esser\'s target. Boosting adds edge but also spit — control it with Pro-DS rather than EQ.' },
+    { hz: '10 kHz+', move: 'Air shelf', t: 'Sparkle and "expensive" sheen. A gentle high shelf (+1–3 dB) adds air and detail. This is the last EQ move, after compression.' }
+  ];
+  var eqBands = document.getElementById('eqBands'), eqOut = document.getElementById('eqReadout');
+  BANDS.forEach(function (b, i) {
+    var el = document.createElement('button'); el.className = 'eq-band'; el.type = 'button';
+    el.style.height = (55 + Math.abs(i - 2.2) * 9) + '%';
+    el.innerHTML = '<span>' + b.hz + '</span>';
+    el.addEventListener('click', function () {
+      eqBands.querySelectorAll('.eq-band').forEach(function (x) { x.classList.remove('is-on'); });
+      el.classList.add('is-on');
+      eqOut.innerHTML = '<div class="eq-readout__hz">' + b.hz + '</div>' +
+        '<div class="eq-readout__move">' + b.move + '</div>' +
+        '<div class="eq-readout__txt">' + b.t + '</div>';
+    });
+    eqBands.appendChild(el);
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+/toolkits.html   /playlab.html    301
+/toolkits/*      /playlab/:splat  301

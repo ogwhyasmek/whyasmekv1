@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Whyasmek — A digital space fueled by pure passion and creativity. Gaming, music, street photography, and everything in between.">
+  <meta property="og:title" content="Whyasmek — Play. Laugh. Repeat.">
+  <meta property="og:description" content="Gaming. Music. Photography. No brand deals, no algorithm chasing. Just what's real.">
+  <meta property="og:image" content="/images/whyasmek_logo.webp">
+  <meta property="og:url" content="https://whyasmek.digital">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e8c420">
+  <title>Whyasmek — Play. Laugh. Repeat.</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-47FCM78ST4');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/images/hero-img-paralax.webp" as="image">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+
+
+    /* ── HERO ── */
+    .home-hero {
+      min-height: 100vh; position: relative;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: calc(var(--header-h) + 3rem) clamp(1.5rem, 6vw, 4rem) clamp(4rem, 10vh, 7rem);
+      overflow: hidden;
+    }
+    .home-hero__bg {
+      position: absolute; inset: 0;
+      background-image: url('/images/hero-img-paralax.webp');
+      background-size: cover; background-position: center 30%;
+      filter: brightness(0.2) saturate(1.15);
+      will-change: transform;
+    }
+    .home-hero__bg::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 60%, rgba(155,26,42,0.22) 0%, transparent 65%),
+        linear-gradient(to top, rgba(13,10,9,0.9) 0%, rgba(13,10,9,0.1) 55%, transparent 100%);
+    }
+    /* Scanlines */
+    .home-hero__bg::before {
+      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.07) 3px, rgba(0,0,0,0.07) 4px);
+    }
+    /* Gold top rule */
+    .home-hero::before {
+      content: ''; position: absolute;
+      top: var(--header-h); left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      z-index: 3; opacity: 0.4;
+    }
+    .home-hero::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 160px;
+      background: linear-gradient(to bottom, transparent, var(--void));
+      z-index: 3; pointer-events: none;
+    }
+    .home-hero__content {
+      position: relative; z-index: 4;
+      max-width: var(--container-w); margin-inline: auto; width: 100%;
+    }
+
+    /* Kicker */
+    .hero-kicker {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
+      display: flex; align-items: center; gap: 14px; margin-bottom: 1.4rem;
+      opacity: 0; animation: heroUp 0.7s var(--ease) 0.2s forwards;
+    }
+    .hero-kicker::before { content: ''; width: 40px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+    /* Big headline */
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 14vw, 12rem);
+      line-height: 0.85; letter-spacing: 0.02em; color: var(--bone);
+      margin-bottom: 0.4rem;
+      opacity: 0; animation: heroUp 0.8s var(--ease) 0.35s forwards;
+    }
+    .hero-headline .accent-gold { color: var(--gold); }
+    .hero-headline .accent-red  { color: var(--crimson-bright); }
+
+    /* Tagline */
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.5vw, 3rem);
+      letter-spacing: 0.18em; color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: heroUp 0.8s var(--ease) 0.5s forwards;
+    }
+
+    /* CTAs */
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: heroUp 0.8s var(--ease) 0.64s forwards;
+    }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute; bottom: clamp(2rem,5vh,3.5rem); right: clamp(1.5rem,5vw,4rem);
+      z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0; animation: heroUp 1s var(--ease) 1s forwards;
+    }
+    .hero-scroll span {
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted);
+      writing-mode: vertical-rl;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--gold-dim), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{ opacity:0.4; } 50%{ opacity:1; } }
+    @keyframes heroUp { from{ opacity:0; transform:translateY(28px); } to{ opacity:1; transform:translateY(0); } }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--surface-1); border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative; z-index: 2;
+    }
+    .stats-bar__inner {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      max-width: var(--container-w); margin-inline: auto;
+      padding-inline: clamp(1.5rem,5vw,3rem);
+    }
+    .stat-item {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 0.4rem;
+      position: relative;
+    }
+    .stat-item:last-child { border-right: none; }
+    /* Clickable stat — Days Making Beats links to Music */
+    a.stat-item--link { text-decoration: none; color: inherit; cursor: none; transition: background 0.25s var(--ease); }
+    a.stat-item--link:hover { background: var(--surface-2); }
+    a.stat-item--link:hover .stat-num { color: var(--gold-bright); }
+    a.stat-item--link:hover .stat-label { color: var(--gold); }
+    .stat-item::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .stat-item:hover::before { transform: scaleX(1); }
+    .stat-num {
+      font-family: var(--font-display); font-size: 2.8rem;
+      color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted);
+    }
+
+    /* ── SECTION NAV CARDS ── */
+    .nav-cards-section {
+      padding-block: clamp(4rem,8vw,7rem);
+      background: var(--void); position: relative; z-index: 2;
+    }
+    .section-intro { margin-bottom: clamp(2.5rem,5vw,4rem); }
+
+    .nav-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .nav-card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      padding: clamp(2rem,4vw,3rem);
+      display: flex; flex-direction: column; gap: 1.2rem;
+      text-decoration: none; color: inherit;
+      position: relative; overflow: hidden;
+      transition: border-color 0.28s var(--ease), transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+    .nav-card::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, var(--crimson), var(--gold));
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.3s var(--ease);
+    }
+    .nav-card::after {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: 40px; height: 40px;
+      border-top: 1px solid var(--border-bright); border-right: 1px solid var(--border-bright);
+      transition: border-color 0.3s;
+    }
+    .nav-card:hover { border-color: var(--border-bright); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+    .nav-card:hover::before { transform: scaleY(1); }
+    .nav-card:hover::after { border-color: var(--gold-dim); }
+
+    .nav-card__icon { font-size: 1.8rem; color: var(--gold-dim); transition: color 0.25s, transform 0.3s var(--ease-bounce); line-height: 1; }
+    .nav-card:hover .nav-card__icon { color: var(--gold); transform: scale(1.12); }
+    .nav-card__num { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted); }
+    .nav-card__title { font-family: var(--font-display); font-size: 2rem; color: var(--bone); letter-spacing: 0.04em; line-height: 1; transition: color 0.25s; }
+    .nav-card:hover .nav-card__title { color: var(--gold); }
+    .nav-card__desc { font-family: var(--font-ui); font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; flex: 1; }
+    .nav-card__arrow {
+      font-family: var(--font-mono); font-size: 0.65rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-dim); display: flex; align-items: center; gap: 8px;
+      margin-top: auto; transition: color 0.25s, gap 0.25s var(--ease-bounce);
+    }
+    .nav-card:hover .nav-card__arrow { color: var(--gold); gap: 14px; }
+    .nav-card__arrow::after { content: '→'; font-size: 1rem; }
+
+    /* ── LIVE / STREAMING STRIP ── */
+    .live-strip {
+      background: var(--crimson-dim); border-top: 1px solid var(--crimson);
+      border-bottom: 1px solid var(--crimson);
+      position: relative; z-index: 2; overflow: hidden;
+    }
+    .live-strip::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, rgba(155,26,42,0.3) 0%, transparent 50%, rgba(155,26,42,0.3) 100%);
+      animation: liveShimmer 4s ease-in-out infinite alternate;
+    }
+    @keyframes liveShimmer { from{ opacity:0.5; } to{ opacity:1; } }
+    .live-strip__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem; padding-block: 1.2rem;
+      max-width: var(--container-w); margin-inline: auto;
+      padding-inline: clamp(1.5rem,5vw,3rem);
+      position: relative; z-index: 1;
+    }
+    .live-strip__left { display: flex; align-items: center; gap: 1.2rem; }
+    .live-strip__badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--bone); background: var(--crimson-bright);
+      padding: 5px 12px; border-radius: 2px;
+    }
+    .live-strip__badge .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bone); animation: livePulse 1.5s ease-in-out infinite; }
+    @keyframes livePulse { 0%,100%{ opacity:1; } 50%{ opacity:0.25; } }
+    .live-strip__text { font-family: var(--font-ui); font-size: 0.9rem; color: rgba(232,224,208,0.85); }
+    .live-strip__schedule {
+      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em;
+      color: var(--bone); margin-top: 0.5rem; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .live-strip__schedule ion-icon { color: var(--gold); font-size: 0.95rem; }
+    .live-strip__schedule strong { color: var(--gold-bright); }
+    .live-strip__text strong { color: var(--bone); }
+    .live-strip__ctas { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      background: var(--surface-1);
+      padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .about-strip::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .about-strip__inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem,6vw,6rem); align-items: center;
+    }
+    .about-strip__text { display: flex; flex-direction: column; gap: 1.4rem; }
+    .about-strip__heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem,5vw,4.5rem);
+      line-height: 0.9; letter-spacing: 0.03em; color: var(--bone);
+    }
+    .about-strip__body {
+      font-family: var(--font-ui); font-size: 1rem;
+      color: var(--text-secondary); line-height: 1.85; max-width: 440px;
+    }
+    /* Large decorative outlined letters */
+    .about-strip__deco {
+      font-family: var(--font-display);
+      font-size: clamp(6rem,14vw,13rem);
+      line-height: 0.82; letter-spacing: 0.04em;
+      color: transparent; -webkit-text-stroke: 1px var(--border-bright);
+      user-select: none; text-align: right; pointer-events: none;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .section-rule { height: 1px; background: var(--border); position: relative; overflow: hidden; z-index: 2; }
+    .section-rule::before {
+      content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 60px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      animation: ruleSlide 4s ease-in-out infinite;
+    }
+    @keyframes ruleSlide { 0%,100%{ transform:translateX(0); opacity:1; } 50%{ transform:translateX(140px); opacity:0.6; } }
+
+    /* ── LATEST FROM SECTIONS ── */
+    .latest-section {
+      background: var(--void);
+      padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+
+    /* 2-up content row */
+    .latest-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px; margin-top: clamp(2.5rem,5vw,4rem);
+    }
+
+    /* Latest blog post card */
+    .latest-post {
+      background: var(--surface-1); border: 1px solid var(--border);
+      padding: clamp(2rem,4vw,3rem);
+      display: flex; flex-direction: column; gap: 1rem;
+      position: relative; overflow: hidden;
+      text-decoration: none; color: inherit;
+      transition: border-color 0.3s var(--ease);
+    }
+    .latest-post::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .latest-post:hover { border-color: var(--border-bright); }
+    .latest-post:hover::before { transform: scaleX(1); }
+
+    .latest-post__num {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 10vw, 8rem);
+      color: transparent; -webkit-text-stroke: 1px var(--border-bright);
+      line-height: 1; user-select: none;
+      transition: -webkit-text-stroke-color 0.3s;
+    }
+    .latest-post:hover .latest-post__num { -webkit-text-stroke-color: var(--gold-dim); }
+
+    /* Latest post with cover art */
+    .latest-post--cover {
+      display: grid; grid-template-columns: minmax(220px, 360px) 1fr;
+      gap: 0; padding: 0; align-items: stretch;
+      margin-top: clamp(2.5rem,5vw,4rem);
+    }
+    .latest-post__art { position: relative; overflow: hidden; background: var(--surface-2); border-right: 1px solid var(--border); }
+    .latest-post__art img {
+      width: 100%; height: 100%; object-fit: cover; display: block; min-height: 280px;
+      filter: brightness(0.95) saturate(1); transition: filter 0.4s var(--ease), transform 0.5s var(--ease);
+    }
+    .latest-post--cover:hover .latest-post__art img { filter: brightness(1.06) saturate(1.06); transform: scale(1.03); }
+    .latest-post__main { padding: clamp(2rem,4vw,3rem); display: flex; flex-direction: column; gap: 1rem; }
+    @media (max-width: 700px) {
+      .latest-post--cover { grid-template-columns: 1fr; }
+      .latest-post__art { border-right: none; border-bottom: 1px solid var(--border); }
+      .latest-post__art img { min-height: 200px; }
+    }
+
+    .latest-post__cat { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .latest-post__title { font-family: var(--font-display); font-size: clamp(1.4rem,2.5vw,2rem); color: var(--bone); letter-spacing: 0.03em; line-height: 1.05; transition: color 0.2s; }
+    .latest-post:hover .latest-post__title { color: var(--gold); }
+    .latest-post__excerpt { font-family: var(--font-ui); font-size: 0.9rem; color: var(--text-secondary); line-height: 1.75; flex: 1; }
+    .latest-post__footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.5rem; }
+    .latest-post__date { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+
+    /* Latest vlog card */
+    .latest-vlog {
+      background: var(--surface-1); border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .latest-vlog:hover { border-color: var(--border-bright); }
+    .latest-vlog::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease); z-index: 1;
+    }
+    .latest-vlog:hover::before { transform: scaleX(1); }
+
+    .vlog-embed-wrap {
+      position: relative; aspect-ratio: 16/9;
+      background: var(--surface-2); overflow: hidden;
+    }
+    .vlog-embed-wrap::after {
+      content: ''; position: absolute; top: 8px; left: 8px;
+      width: 16px; height: 16px;
+      border-top: 1px solid var(--gold); border-left: 1px solid var(--gold);
+      z-index: 2; pointer-events: none; opacity: 0.7;
+    }
+    .vlog-corner-br {
+      position: absolute; bottom: 8px; right: 8px;
+      width: 16px; height: 16px;
+      border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold);
+      z-index: 2; pointer-events: none; opacity: 0.7;
+    }
+    .vlog-embed-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+    .vlog-body { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+    .vlog-episode { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .vlog-title { font-family: var(--font-display); font-size: 1.3rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1.1; }
+    .vlog-desc { font-family: var(--font-ui); font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; flex: 1; }
+
+    /* ── GALLERY PREVIEW ── */
+    .gallery-strip {
+      background: var(--surface-1);
+      padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .gallery-strip::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+
+    .gallery-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: clamp(220px, 24vw, 320px);
+      gap: 3px; margin-top: clamp(2.5rem,5vw,4rem);
+    }
+
+    .gallery-preview-item {
+      background: var(--surface-2); overflow: hidden;
+      position: relative; cursor: none;
+      text-decoration: none; color: inherit; display: block;
+    }
+
+    .gallery-preview-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.75) saturate(0.85) sepia(5%);
+      transform: scale(1.04); transition: filter 0.5s var(--ease), transform 0.55s var(--ease);
+    }
+    .gallery-preview-item:hover img { filter: brightness(0.95) saturate(1.08); transform: scale(1); }
+
+    .gallery-preview-item__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,10,9,0.88) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1rem; opacity: 0; transition: opacity 0.3s var(--ease);
+    }
+    .gallery-preview-item:hover .gallery-preview-item__overlay { opacity: 1; }
+    .gallery-preview-item__title { font-family: var(--font-display); font-size: 1.1rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1; }
+    .gallery-preview-item__meta { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-top: 0.25rem; }
+    /* showcase items are buttons that open the lightbox */
+    button.gallery-preview-item { width: 100%; height: 100%; border: 0; padding: 0; font: inherit; cursor: none; }
+
+    /* Showcase lightbox */
+    .hp-lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(5,3,2,0.96);
+      display: flex; align-items: center; justify-content: center; padding: 2rem;
+      opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s;
+    }
+    .hp-lightbox.active { opacity: 1; visibility: visible; }
+    .hp-lightbox__content { max-width: 92vw; max-height: 88vh; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+    .hp-lightbox__content img { max-width: 100%; max-height: 82vh; object-fit: contain; border: 1px solid var(--border); display: block; }
+    .hp-lightbox__content figcaption { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .hp-lightbox__close {
+      position: fixed; top: 1.5rem; right: 1.5rem;
+      width: 42px; height: 42px; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--text-secondary); cursor: none;
+      font-size: 1.3rem; border-radius: 2px; display: flex; align-items: center; justify-content: center;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .hp-lightbox__close:hover { color: var(--crimson-bright); border-color: var(--crimson-bright); }
+
+    /* Placeholder items (no image) */
+    .gallery-preview-item--ph { background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%); }
+    .gallery-preview-item--ph img { display: none; }
+    .gallery-ph-letter {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: clamp(3rem,6vw,5rem);
+      color: transparent; -webkit-text-stroke: 1px var(--border-bright); user-select: none;
+    }
+
+    /* Gallery CTA strip */
+    .gallery-cta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; margin-top: 2px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.4rem 2rem;
+    }
+    .gallery-cta p { font-family: var(--font-ui); font-size: 0.9rem; color: var(--text-secondary); }
+    .gallery-cta strong { color: var(--bone); }
+
+    /* ── SUPPORT CALLOUT ── */
+    .support-callout {
+      background: var(--void);
+      padding-block: clamp(3.5rem,7vw,5.5rem);
+      position: relative; z-index: 2; overflow: hidden;
+    }
+    .support-callout::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 60% at 50% 50%, rgba(155,26,42,0.1) 0%, transparent 65%);
+    }
+    .support-callout__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 2rem; position: relative; z-index: 1;
+    }
+    .support-callout__text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem,4.5vw,3.8rem);
+      line-height: 0.92; color: var(--bone); margin-bottom: 0.8rem;
+    }
+    .support-callout__text h2 span { color: var(--gold); }
+    .support-callout__text p { font-family: var(--font-ui); font-size: 0.96rem; color: var(--text-secondary); line-height: 1.8; max-width: 460px; }
+    .support-callout__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1000px) {
+      .stats-bar__inner { grid-template-columns: repeat(3, 1fr); }
+      .gallery-preview-grid { grid-template-columns: repeat(2, 1fr); }
+      .games-rotation__grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .nav-cards-grid { grid-template-columns: 1fr; }
+      .about-strip__inner { grid-template-columns: 1fr; }
+      .about-strip__deco { text-align: left; }
+      .latest-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-headline { font-size: clamp(3.8rem,18vw,6rem); }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; justify-content: center; }
+      .hero-scroll { display: none; }
+      .stats-bar__inner { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+      .live-strip__ctas { width: 100%; }
+      .gallery-preview-grid { grid-template-columns: repeat(2, 1fr); }
+      .games-rotation__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── GAMES IN ROTATION ── */
+    .games-rotation {
+      background: var(--surface-1);
+      padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .games-rotation::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+    .games-rotation__grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 3px; margin-top: clamp(2.5rem,5vw,4rem);
+    }
+    .game-rot-card {
+      position: relative; overflow: hidden; cursor: none;
+      background: var(--surface-2); border: 1px solid var(--border);
+      aspect-ratio: 3 / 4; text-decoration: none; color: inherit;
+      transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+    .game-rot-card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+    .game-rot-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.7) saturate(0.9);
+      transform: scale(1.03); transition: filter 0.45s var(--ease), transform 0.5s var(--ease);
+    }
+    .game-rot-card:hover img { filter: brightness(1) saturate(1.08); transform: scale(1); }
+    .game-rot-card__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,10,9,0.92) 0%, transparent 60%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 0.9rem;
+    }
+    .game-rot-card__title { font-family: var(--font-display); font-size: 1.05rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1; }
+    .game-rot-card__meta { font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-top: 0.3rem; }
+
+  </style>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="site-header" data-site-header>
+    <a href="/index.html" class="logo-link" aria-label="Whyasmek Home">
+      <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+      <span class="logo-wordmark">WHY<span class="accent-gold">A</span>SME<span class="accent-red">K</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/index.html"     class="nav-link" aria-current="page" style="color:var(--gold);">Home</a></li>
+        <li><a href="/about.html"     class="nav-link">About</a></li>
+        <li><a href="/gaming.html"    class="nav-link">Gaming</a></li>
+        <li><a href="/music.html"     class="nav-link">Music</a></li>
+        <li><a href="/gallery.html"   class="nav-link">Gallery</a></li>
+        <li><a href="/blog.html"      class="nav-link">Blog</a></li>
+        <li><a href="/resources.html" class="nav-link">Resources</a></li>
+        <li><a href="/contact.html"   class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════ -->
+    <section class="home-hero" aria-label="Hero">
+      <div class="home-hero__bg" aria-hidden="true"></div>
+
+      <div class="home-hero__content">
+        <p class="hero-kicker">whyasmek.digital · Los Angeles</p>
+        <h1 class="hero-headline">
+          WHY<span class="accent-gold">A</span>SME<span class="accent-red">K</span>
+        </h1>
+        <p class="hero-tagline">Play. Laugh. Repeat.</p>
+        <div class="hero-ctas">
+          <a href="#explore" class="btn btn-gold">Explore ↓</a>
+          <a href="/about.html" class="btn btn-ghost">About Me</a>
+        </div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         STATS BAR
+    ════════════════════════════════════════ -->
+    <div class="stats-bar">
+      <div class="stats-bar__inner">
+        <div class="stat-item">
+          <span class="stat-num">LA</span>
+          <span class="stat-label">Born &amp; Raised</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Games in Rotation</span>
+        </div>
+        <a class="stat-item stat-item--link" href="/music.html" aria-label="Days making beats — open the Music page">
+          <span class="stat-num" id="days-making-beats">—</span>
+          <span class="stat-label">Days Making Beats →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         SECTION NAV CARDS
+    ════════════════════════════════════════ -->
+    <section class="nav-cards-section" id="explore" aria-labelledby="explore-heading">
+      <div class="container">
+
+        <div class="section-intro fade-in">
+          <p class="section-label">What's Here</p>
+          <h2 class="t-display-lg" id="explore-heading">
+            Find Your<br><span class="text-gold">Corner.</span>
+          </h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:480px; margin-top:1rem;">
+            Eight pages. All of it real. Pick where you want to start.
+          </p>
+        </div>
+
+        <div class="nav-cards-grid" style="margin-top: clamp(2.5rem,5vw,4rem);">
+
+          <a href="/gaming.html" class="nav-card fade-in fade-in-delay-1">
+            <div class="nav-card__icon" aria-hidden="true"><ion-icon name="game-controller-outline"></ion-icon></div>
+            <span class="nav-card__num">01</span>
+            <h3 class="nav-card__title">Gaming</h3>
+            <p class="nav-card__desc">Single-player obsessions, Resident Evil cultism, retro classics, Steam Deck picks, and live on Twitch &amp; YouTube.</p>
+            <span class="nav-card__arrow">Enter</span>
+          </a>
+
+          <a href="/music.html" class="nav-card fade-in fade-in-delay-2">
+            <div class="nav-card__icon" aria-hidden="true"><ion-icon name="musical-notes-outline"></ion-icon></div>
+            <span class="nav-card__num">02</span>
+            <h3 class="nav-card__title">Music</h3>
+            <p class="nav-card__desc">Hip-hop made in Ableton every day since April 2024. The full story, the process, and beats to actually listen to.</p>
+            <span class="nav-card__arrow">Listen</span>
+          </a>
+
+          <a href="/gallery.html" class="nav-card fade-in fade-in-delay-3">
+            <div class="nav-card__icon" aria-hidden="true"><ion-icon name="camera-outline"></ion-icon></div>
+            <span class="nav-card__num">03</span>
+            <h3 class="nav-card__title">Gallery</h3>
+            <p class="nav-card__desc">Logo design work and street photography shot across LA, New York, and Boston. Support the work via Cash App.</p>
+            <span class="nav-card__arrow">View</span>
+          </a>
+
+          <a href="/blog.html" class="nav-card fade-in fade-in-delay-1">
+            <div class="nav-card__icon" aria-hidden="true"><ion-icon name="reader-outline"></ion-icon></div>
+            <span class="nav-card__num">04</span>
+            <h3 class="nav-card__title">Blog</h3>
+            <p class="nav-card__desc">Vlogs, game reviews, music production notes, and whatever's on my mind. No schedule, just when it's worth saying.</p>
+            <span class="nav-card__arrow">Read</span>
+          </a>
+
+          <a href="/resources.html" class="nav-card fade-in fade-in-delay-2">
+            <div class="nav-card__icon" aria-hidden="true"><ion-icon name="bookmark-outline"></ion-icon></div>
+            <span class="nav-card__num">05</span>
+            <h3 class="nav-card__title">Resources</h3>
+            <p class="nav-card__desc">Abandonware sites, game mods, downloads, tools I actually use, and the Zelda 64 decompilation project.</p>
+            <span class="nav-card__arrow">Explore</span>
+          </a>
+
+          <a href="/contact.html" class="nav-card fade-in fade-in-delay-3">
+            <div class="nav-card__icon" aria-hidden="true"><ion-icon name="chatbubble-ellipses-outline"></ion-icon></div>
+            <span class="nav-card__num">06</span>
+            <h3 class="nav-card__title">Contact</h3>
+            <p class="nav-card__desc">Discord, Steam, all platforms in one place. Commission design work or just say something — the door's open.</p>
+            <span class="nav-card__arrow">Connect</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         LIVE STRIP — Twitch / YouTube CTA
+    ════════════════════════════════════════ -->
+    <div class="live-strip" role="complementary" aria-label="Streaming platforms">
+      <div class="live-strip__inner">
+        <div class="live-strip__left">
+          <span class="live-strip__badge">
+            <span class="live-dot" aria-hidden="true"></span> Streaming
+          </span>
+          <div>
+            <p class="live-strip__text">
+              <strong>Catch me live</strong> — Beat Rush sessions and gaming. No scripts, no edits. Just the real thing.
+            </p>
+            <p class="live-strip__schedule">
+              <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+              <span><strong>Mon · Wed · Fri</strong> &mdash; 5:30–6:15 AM PST</span>
+            </p>
+          </div>
+        </div>
+        <div class="live-strip__ctas">
+          <a href="https://www.twitch.tv/whyasmek" target="_blank" rel="noopener" class="btn btn-crimson">
+            <ion-icon name="logo-twitch" aria-hidden="true"></ion-icon> Follow on Twitch
+          </a>
+          <a href="https://www.youtube.com/@whyasmek" target="_blank" rel="noopener" class="btn btn-ghost" style="border-color:rgba(232,224,208,0.3); color:var(--bone);">
+            <ion-icon name="logo-youtube" aria-hidden="true"></ion-icon> Subscribe on YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         BEAT RUSH SERIES
+    ════════════════════════════════════════ -->
+    <section class="beat-rush-strip" aria-labelledby="beatrush-heading" style="background:var(--surface-1); padding-block:clamp(3.5rem,7vw,5.5rem); position:relative; z-index:2;">
+      <div class="container">
+        <div class="fade-in" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;">
+          <div style="max-width:580px;">
+            <p class="section-label">The Beat Rush Series</p>
+            <h2 class="t-display-md" id="beatrush-heading" style="margin-top:0.4rem;">Make a beat. <span class="text-gold">Beat the clock.</span></h2>
+            <p class="t-body" style="color:var(--text-secondary); margin-top:0.8rem; line-height:1.85;">
+              A quick beat made in 20–30 minutes right before heading to work — make something, experiment, and see what emerges, capturing the whole process. Some of my best beats came together in 10–15 minutes. This series is me getting back in the streaming chair.
+            </p>
+          </div>
+          <a href="/beat-rush.html" class="btn btn-gold" style="flex-shrink:0;">Learn About Beat Rush →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         GAMES IN ROTATION
+    ════════════════════════════════════════ -->
+    <section class="games-rotation" aria-labelledby="rotation-heading">
+      <div class="container">
+
+        <div class="fade-in" style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <p class="section-label">Now Playing</p>
+            <h2 class="t-display-lg" id="rotation-heading">
+              Games in <span class="text-gold">Rotation.</span>
+            </h2>
+            <p class="t-body" style="color:var(--text-secondary); max-width:480px; margin-top:0.8rem;">
+              What's installed and getting hours right now. Single-player worlds, mostly — the kind you lose a weekend to.
+            </p>
+          </div>
+          <a href="/gaming.html" class="btn btn-ghost">All Games →</a>
+        </div>
+
+        <div class="games-rotation__grid fade-in">
+
+          <a href="/gaming.html" class="game-rot-card">
+            <img src="/images/Game-cover-art/Resident-evil-requiem-cover-art.webp" alt="Resident Evil Requiem cover art" loading="lazy">
+            <div class="game-rot-card__overlay">
+              <span class="game-rot-card__title">Resident Evil Requiem</span>
+              <span class="game-rot-card__meta">Survival Horror</span>
+            </div>
+          </a>
+
+          <a href="/gaming.html" class="game-rot-card">
+            <img src="/images/Game-cover-art/Pragmata-game-cover-art.webp" alt="Pragmata cover art" loading="lazy">
+            <div class="game-rot-card__overlay">
+              <span class="game-rot-card__title">Pragmata</span>
+              <span class="game-rot-card__meta">Sci-Fi · Action</span>
+            </div>
+          </a>
+
+          <a href="/gaming.html" class="game-rot-card">
+            <img src="/images/Game-cover-art/Zelda-twilight-princess_cover_art.webp" alt="The Legend of Zelda: Twilight Princess cover art" loading="lazy">
+            <div class="game-rot-card__overlay">
+              <span class="game-rot-card__title">Zelda: Twilight Princess</span>
+              <span class="game-rot-card__meta">Action · Adventure</span>
+            </div>
+          </a>
+
+          <a href="/gaming.html" class="game-rot-card">
+            <img src="/images/Game-cover-art/007-first-light_cover_art.webp" alt="007: First Light cover art" loading="lazy">
+            <div class="game-rot-card__overlay">
+              <span class="game-rot-card__title">007: First Light</span>
+              <span class="game-rot-card__meta">Action · Adventure</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         ABOUT STRIP
+    ════════════════════════════════════════ -->
+    <section class="about-strip" aria-labelledby="about-strip-heading">
+      <div class="container">
+        <div class="about-strip__inner">
+
+          <div class="about-strip__text fade-in">
+            <p class="section-label">The Person</p>
+            <h2 class="about-strip__heading" id="about-strip-heading">
+              Creative by nature.<br>
+              <span class="text-gold">Gamer</span> by heart.
+            </h2>
+            <p class="about-strip__body">
+              Born and raised in Los Angeles. I make hip-hop in Ableton every single day,
+              lose myself in single-player worlds, and photograph the city when the light is right.
+              This site is just me — no brand deals, no algorithm chasing, no performance.
+            </p>
+            <a href="/about.html" class="btn btn-ghost">The Full Story →</a>
+          </div>
+
+          <div class="about-strip__deco fade-in fade-in-delay-2" aria-hidden="true"
+               style="font-size:clamp(3rem,10vw,7.5rem); line-height:1; word-break:break-word;">
+            why<span class="text-gold">A</span>smek
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         LATEST — Blog Post + Vlog side by side
+    ════════════════════════════════════════ -->
+    <section class="latest-section" aria-labelledby="latest-heading">
+      <div class="container">
+
+        <div class="fade-in" style="margin-bottom: clamp(2rem,4vw,3rem);">
+          <p class="section-label">Latest</p>
+          <h2 class="t-display-lg" id="latest-heading">
+            What's <span class="text-gold">New.</span>
+          </h2>
+        </div>
+
+        <!-- Latest blog post only -->
+        <a href="/post.html?slug=post-spectral-spaceships" class="latest-post latest-post--cover fade-in">
+          <div class="latest-post__art">
+            <img src="/images/Song-cover-art/Spectral_Spaceships.webp" alt="Spectral Spaceships cover art" loading="lazy">
+          </div>
+          <div class="latest-post__main">
+            <span class="latest-post__cat">Music · New</span>
+            <h3 class="latest-post__title">
+              Spectral Spaceships — Writing a Song About Space with Bojangles
+            </h3>
+            <p class="latest-post__excerpt">
+              The challenge from Bojangles was simple and strange: make a track that's all about space. Here's how Spectral Spaceships came together — the sounds, the theme, and getting it to a finished single.
+            </p>
+            <div class="latest-post__footer">
+              <span class="latest-post__date">June 2025 · 4 min read</span>
+              <span class="btn btn-gold" style="font-size:0.62rem; padding:10px 20px;">Read →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         GALLERY PREVIEW
+    ════════════════════════════════════════ -->
+    <section class="gallery-strip" aria-labelledby="gallery-heading">
+      <div class="container">
+
+        <div class="fade-in">
+          <p class="section-label">Gallery</p>
+          <h2 class="t-display-lg" id="gallery-heading">
+            Moments <span class="text-gold">Captured.</span>
+          </h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:480px; margin-top:0.8rem;">
+            Street photography and logo design — shot across LA, New York, and Boston.
+          </p>
+        </div>
+
+        <!-- Photo preview grid — 4 random shots, reshuffled on every page load -->
+        <div class="gallery-preview-grid fade-in" id="showcase-grid" aria-label="Random photography showcase"></div>
+
+        <!-- Gallery CTA -->
+        <div class="gallery-cta fade-in">
+          <p><strong>Logos, street photography, and design work.</strong> All of it in the gallery — click to explore the full collection.</p>
+          <a href="/gallery.html" class="btn btn-gold">View Full Gallery →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         SUPPORT CALLOUT
+    ════════════════════════════════════════ -->
+    <section class="support-callout" aria-labelledby="support-heading">
+      <div class="container">
+        <div class="support-callout__inner">
+
+          <div class="support-callout__text fade-in">
+            <p class="section-label">Support</p>
+            <h2 id="support-heading">
+              If the work hits —<br><span>show love.</span>
+            </h2>
+            <p>
+              No sponsors. No brand deals. Everything here is made independently.
+              If something resonated, Cash App is the most direct way to say thanks.
+            </p>
+          </div>
+
+          <div class="support-callout__actions fade-in fade-in-delay-1">
+            <a href="https://cash.app/$whyasmek" target="_blank" rel="noopener" class="btn btn-gold">
+              Send via Cash App — $whyasmek →
+            </a>
+            <a href="/contact.html" class="btn btn-ghost">Commission Work →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-wordmark">WHY<span style="color:var(--gold)">A</span>SME<span style="color:var(--crimson-bright)">K</span></span>
+        <p class="footer-tagline">Play. Laugh. Repeat.<br>A digital space fueled by pure passion and creativity.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Find Me Online</h4>
+        <ul class="social-links">
+          <li><a href="https://discord.gg/8yQym9S"          class="social-link" target="_blank" rel="noopener" aria-label="Discord"><ion-icon name="logo-discord"></ion-icon></a></li>
+          <li><a href="https://www.twitch.tv/whyasmek"      class="social-link" target="_blank" rel="noopener" aria-label="Twitch"><ion-icon name="logo-twitch"></ion-icon></a></li>
+          <li><a href="https://www.youtube.com/@whyasmek"   class="social-link" target="_blank" rel="noopener" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a></li>
+          <li><a href="https://instagram.com/whyasmek/"     class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="https://soundcloud.com/why-asmek"    class="social-link" target="_blank" rel="noopener" aria-label="SoundCloud">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
+              <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+            </svg>
+          </a></li>
+          <li><a href="https://www.tiktok.com/@whyasmek"   class="social-link" target="_blank" rel="noopener" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a></li>
+          <li><a href="https://x.com/whyasmek"              class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 WHYASMEK. ALL RIGHTS RESERVED.</p>
+      <p class="footer-copy" style="color:var(--gold);">PLAY. LAUGH. REPEAT.</p>
+    </div>
+  </footer>
+
+  <!-- ── SHOWCASE LIGHTBOX ── -->
+  <div class="hp-lightbox" id="hpLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <button class="hp-lightbox__close" id="hpLbClose" aria-label="Close">&times;</button>
+    <figure class="hp-lightbox__content">
+      <img id="hpLbImg" src="" alt="" loading="lazy" decoding="async">
+      <figcaption id="hpLbCap"></figcaption>
+    </figure>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // ── CURSOR ──
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+    document.querySelectorAll('a, button, .nav-card, .gallery-preview-item, .stat-item').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+
+    // ── HERO PARALLAX ──
+    const heroBg = document.querySelector('.home-hero__bg');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrolled = window.scrollY;
+          if (heroBg && scrolled < window.innerHeight) {
+            heroBg.style.transform = `translateY(${scrolled * 0.35}px)`;
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // ── SMOOTH SCROLL ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── DAYS MAKING BEATS — counts up from April 15, 2024 ──
+    (function daysMakingBeats() {
+      const el = document.getElementById('days-making-beats');
+      if (!el) return;
+      const start = new Date(2024, 3, 15); // months are 0-indexed → April
+      const days = Math.max(0, Math.floor((Date.now() - start.getTime()) / 86400000));
+
+      // Reduced motion or no observer support → just show the number.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        el.textContent = days.toLocaleString();
+        return;
+      }
+
+      // Otherwise tick the number up once the stat scrolls into view.
+      const run = () => {
+        const DURATION = 1400, t0 = performance.now();
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / DURATION);
+          const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+          el.textContent = Math.round(days * eased).toLocaleString();
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => { if (e.isIntersecting) { run(); obs.disconnect(); } });
+      }, { threshold: 0.4 });
+      io.observe(el);
+    })();
+
+    // ── GALLERY SHOWCASE — 4 random photos, reshuffled each load ──
+    (function galleryShowcase() {
+      const grid = document.getElementById('showcase-grid');
+      if (!grid) return;
+      const FOLDER = 'images/Gallery-images/';
+      const photos = [
+        { f: 'los-angeles-street-photo-skyline-black&white.webp',        title: 'LA Skyline',        meta: 'Los Angeles · B&W' },
+        { f: 'los-angeles-street-photo-6th street-bridge-black&white.webp', title: '6th Street Bridge', meta: 'Los Angeles · B&W' },
+        { f: 'los-angeles-street-photo-taco-clean-up.webp',              title: 'Taco Clean-Up',     meta: 'Los Angeles · Street' },
+        { f: 'los-angeles-street-photo-wisdom-tree-night.webp',          title: 'Wisdom Tree',       meta: 'Los Angeles · Night' },
+        { f: 'los-angeles-street-photo-LA-river.webp',                   title: 'LA River',          meta: 'Los Angeles · Street' },
+        { f: 'new-york-city-street-photo-time-sqaure.webp',              title: 'Times Square',      meta: 'New York · Street' },
+        { f: 'boston-street-photo-Photographer.webp',                    title: 'The Photographer',  meta: 'Boston · Street' },
+        { f: 'boston-street-photo-Car-light-streaks.webp',              title: 'Light Streaks',     meta: 'Boston · Night' },
+        { f: 'boston-street-photo-downtown-boston.webp',                title: 'Downtown',          meta: 'Boston · Street' },
+        { f: 'boston-street-photo-state-house-protest.webp',            title: 'State House',       meta: 'Boston · Street' },
+        { f: 'boston-street-photo-theater-district.webp',              title: 'Theater District',  meta: 'Boston · Street' },
+        { f: 'Boston-street-photo-construction-workers.webp',          title: 'Construction',      meta: 'Boston · Street' },
+        { f: 'Boston-street-photo-train-station.webp',                 title: 'Train Station',     meta: 'Boston · Street' },
+        { f: 'Boston-street-photo-bus-stop-lady.webp',                title: 'Bus Stop',          meta: 'Boston · People' },
+        { f: 'Boston-commons-street-photography-couple.webp',         title: 'Boston Commons',    meta: 'Boston · People' },
+        { f: 'philly-street-photo-Genos-steaks.webp',                title: "Geno's Steaks",     meta: 'Philadelphia · Street' },
+        { f: 'san-francisco-street-photo-downtown-car.webp',         title: 'Downtown SF',       meta: 'San Francisco · Street' },
+        { f: 'San-diego-street-photo-boat.webp',                     title: 'Harbor Boat',       meta: 'San Diego · Street' },
+        { f: 'joshua-tree-dessert-photo-silhouettes.webp',          title: 'Silhouettes',       meta: 'Joshua Tree · Desert' },
+        { f: 'Festival-photographry-EDCLV.webp',                    title: 'EDC Las Vegas',     meta: 'Festival · Photography' },
+        { f: 'eyes-dont-lie-festival-photo.webp',                   title: "Eyes Don't Lie",    meta: 'Festival · Photography' },
+        { f: 'event-photography-academy-LA.webp',                   title: 'Academy LA',        meta: 'Event · Photography' },
+        { f: 'watch-a-rose-die.webp',                               title: 'Watch a Rose Die',  meta: 'Macro · Nature' },
+        { f: 'Spiderweb-photo.webp',                                title: 'Spiderweb',         meta: 'Macro · Nature' }
+      ];
+      // Fisher–Yates shuffle, take 4
+      for (let i = photos.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [photos[i], photos[j]] = [photos[j], photos[i]];
+      }
+      const pick = photos.slice(0, 4);
+      const src = p => FOLDER + encodeURIComponent(p.f);
+      grid.innerHTML = pick.map(p => `
+        <button type="button" class="gallery-preview-item" data-full="${src(p)}" data-alt="${p.title} — street photography" data-caption="${p.title} · ${p.meta}">
+          <img src="${src(p)}" alt="${p.title} — street photography" loading="lazy">
+          <div class="gallery-preview-item__overlay">
+            <span class="gallery-preview-item__title">${p.title}</span>
+            <span class="gallery-preview-item__meta">${p.meta}</span>
+          </div>
+        </button>`).join('');
+    })();
+
+    // ── HOMEPAGE SHOWCASE LIGHTBOX (view image, don't navigate) ──
+    (function showcaseLightbox() {
+      const grid = document.getElementById('showcase-grid');
+      const lb   = document.getElementById('hpLightbox');
+      if (!grid || !lb) return;
+      const img = document.getElementById('hpLbImg');
+      const cap = document.getElementById('hpLbCap');
+      function open(full, alt, caption) {
+        img.src = full; img.alt = alt; cap.textContent = caption;
+        lb.classList.add('active'); lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function close() {
+        lb.classList.remove('active'); lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      grid.addEventListener('click', e => {
+        const item = e.target.closest('.gallery-preview-item');
+        if (!item) return;
+        open(item.dataset.full, item.dataset.alt || '', item.dataset.caption || '');
+      });
+      document.getElementById('hpLbClose').addEventListener('click', close);
+      lb.addEventListener('click', e => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && lb.classList.contains('active')) close();
+      });
+    })();
+
+    // ── FADE-IN OBSERVER ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script src="/js/whyasmek-ui.js" defer></script>
+</body>
+</html>

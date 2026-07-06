@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Mixing Toolkit — a complete, start-to-finish mixing workflow using only stock Ableton Live plugins. EQ, compression, saturation, width, reverb, buss processing, master chain and loudness.">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Whyasmek">
+  <meta property="og:title" content="Mixing Toolkit (Stock Ableton) — Whyasmek">
+  <meta property="og:description" content="The Mixing Toolkit — a complete, start-to-finish mixing workflow using only stock Ableton Live plugins. EQ, compression, saturation, width, reverb, buss processing, master chain and loudness.">
+  <meta property="og:url" content="https://whyasmek.digital/playlab/mixing-toolkit.html">
+  <meta property="og:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mixing Toolkit (Stock Ableton) — Whyasmek">
+  <meta name="twitter:description" content="The Mixing Toolkit — a complete, start-to-finish mixing workflow using only stock Ableton Live plugins. EQ, compression, saturation, width, reverb, buss processing, master chain and loudness.">
+  <meta name="twitter:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+  <meta name="theme-color" content="#e8c420">
+  <title>Mixing Toolkit (Stock Ableton) — Whyasmek</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-47FCM78ST4');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+/* Self-contained reskin: intentionally inlines its own theme (brand token values + bespoke widgets) and does NOT load /css/toolkit.css. This is deliberate, not drift -- see styleguide section 12, "Two build patterns". */
+
+    /* ── Toolkit header ── */
+    .tk-header { position: sticky; top: 0; z-index: 500; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: clamp(1rem,4vw,2.5rem); background: rgba(13,10,9,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .tk-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-size: 1.7rem; letter-spacing: 0.06em; color: var(--bone); line-height: 1; }
+    .tk-logo img { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; }
+    .tk-nav { display: flex; gap: 2px; flex-wrap: wrap; }
+    .tk-nav a { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-secondary); text-decoration: none; padding: 6px 13px; border-radius: 2px; position: relative; transition: color .2s var(--ease); }
+    .tk-nav a::after { content: ''; position: absolute; bottom: -1px; left: 13px; right: 13px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
+    .tk-nav a:hover { color: var(--gold); }
+    .tk-nav a:hover::after { transform: scaleX(1); }
+    .tk-nav a.tk-active { color: var(--gold); }
+    .tk-nav a.tk-active::after { transform: scaleX(1); }
+
+    /* ── Hero ── */
+    .mx-hero { padding: clamp(3.5rem,8vw,6rem) clamp(1.5rem,5vw,3rem) clamp(2rem,4vw,3rem); max-width: 1100px; margin-inline: auto; }
+    .mx-kicker { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); display: inline-flex; align-items: center; gap: 12px; margin-bottom: 1.2rem; }
+    .mx-kicker::before { content: ''; width: 34px; height: 1px; background: var(--gold); }
+    .mx-hero h1 { font-family: var(--font-display); font-size: clamp(3rem,9vw,6.5rem); line-height: 0.88; letter-spacing: 0.02em; color: var(--bone); }
+    .mx-hero h1 span { color: var(--gold); }
+    .mx-badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-dim); background: rgba(232,196,32,0.1); padding: 6px 13px; border-radius: 2px; margin-top: 1.6rem; }
+    .mx-lead { font-family: var(--font-ui); font-size: clamp(1rem,1.5vw,1.18rem); color: var(--text-secondary); line-height: 1.85; max-width: 700px; margin-top: 1.4rem; }
+    .mx-lead strong { color: var(--bone); }
+
+    /* ── Sticky jump nav ── */
+    .mx-jumpnav { position: sticky; top: 51px; z-index: 500; background: rgba(13,10,9,0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .mx-jumpnav__inner { display: flex; gap: 2px; overflow-x: auto; padding: 8px clamp(1rem,4vw,2rem); max-width: 1400px; margin-inline: auto; -webkit-overflow-scrolling: touch; }
+    .mx-jump { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); text-decoration: none; padding: 7px 12px; border: 1px solid transparent; border-radius: 2px; transition: color .2s, border-color .2s; white-space: nowrap; }
+    .mx-jump:hover { color: var(--bone); border-color: var(--border-bright); }
+    .mx-jump.active { color: var(--gold); border-color: var(--gold-dim); background: rgba(232,196,32,0.08); }
+    .mx-jump__n { font-weight: 700; color: var(--gold-dim); }
+    .mx-jump.active .mx-jump__n { color: var(--gold); }
+
+    /* ── Stage ── */
+    .mx-stage { padding-block: clamp(3rem,6vw,5rem); border-top: 1px solid var(--border); scroll-margin-top: 104px; }
+    .mx-stage:nth-child(even) { background: var(--surface-1); }
+    .mx-stage__inner { max-width: 1100px; margin-inline: auto; padding-inline: clamp(1.5rem,5vw,3rem); }
+    .mx-stage__head { display: flex; align-items: flex-start; gap: clamp(1rem,3vw,2rem); }
+    .mx-stage__num { font-family: var(--font-display); font-size: clamp(3rem,8vw,6rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px var(--gold-dim); user-select: none; flex-shrink: 0; }
+    .mx-stage__title { font-family: var(--font-display); font-size: clamp(1.9rem,4.5vw,3.2rem); color: var(--bone); letter-spacing: 0.03em; line-height: 1; }
+    .mx-stage__title span { color: var(--gold); }
+    .mx-stage__purpose { font-family: var(--font-ui); font-size: 1rem; color: var(--text-secondary); line-height: 1.8; max-width: 640px; margin-top: 0.9rem; }
+    .mx-stage__purpose strong { color: var(--bone); }
+    .mx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.4rem; }
+    .mx-chip { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 12px; border-radius: 2px; border: 1px solid var(--border-bright); color: var(--text-secondary); display: inline-flex; align-items: center; gap: 7px; }
+    .mx-chip b { color: var(--gold); font-weight: 400; }
+    .mx-chip--target { border-color: var(--gold-dim); color: var(--bone); }
+
+    /* ── Tables ── */
+    .mx-fam { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin: 1.8rem 0 0.7rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+    .mx-tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 4px; margin-bottom: 0.4rem; -webkit-overflow-scrolling: touch; }
+    .mx-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 640px; }
+    .mx-table thead th { background: var(--surface-2); text-align: left; font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); white-space: nowrap; font-weight: 400; }
+    .mx-table tbody td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-secondary); font-family: var(--font-ui); line-height: 1.5; }
+    .mx-table tbody tr:last-child td { border-bottom: none; }
+    .mx-table tbody tr:nth-child(even) td { background: rgba(255,255,255,0.012); }
+    .mx-el { color: var(--bone) !important; font-weight: 500; white-space: nowrap; }
+    .mx-mono { font-family: var(--font-mono) !important; font-size: 0.74rem; color: var(--bone) !important; white-space: nowrap; }
+    .mx-gold { color: var(--gold) !important; }
+    .mx-why { font-size: 0.8rem; }
+    .mx-act { font-family: var(--font-mono); font-size: 0.54rem; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 10px; font-weight: 700; white-space: nowrap; }
+    .mx-cut { background: rgba(196,32,56,0.14); color: #e8788a; border: 1px solid var(--crimson-dim); }
+    .mx-boost { background: rgba(142,184,106,0.14); color: #a9d189; border: 1px solid #3e5a2a; }
+    .mx-prio { font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.12em; padding: 3px 8px; border-radius: 2px; font-weight: 700; white-space: nowrap; }
+    .mx-p-red { color: var(--crimson-bright); border: 1px solid var(--crimson-dim); background: rgba(155,26,42,0.12); }
+    .mx-p-yellow { color: var(--gold); border: 1px solid var(--gold-dim); background: rgba(232,196,32,0.1); }
+    .mx-p-green { color: #a9d189; border: 1px solid #3e5a2a; background: rgba(142,184,106,0.1); }
+
+    /* ── Callouts ── */
+    .mx-callout { display: flex; gap: 12px; padding: 1.1rem 1.4rem; border-radius: 4px; margin: 1.6rem 0; font-family: var(--font-ui); font-size: 0.92rem; line-height: 1.7; }
+    .mx-callout ion-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+    .mx-callout strong { color: var(--bone); }
+    .mx-callout--warn { background: rgba(155,26,42,0.1); border: 1px solid var(--crimson-dim); color: #e0b0b6; }
+    .mx-callout--warn ion-icon { color: var(--crimson-bright); }
+    .mx-callout--info { background: rgba(232,196,32,0.07); border: 1px solid var(--gold-dim); color: var(--text-secondary); }
+    .mx-callout--info ion-icon { color: var(--gold); }
+
+    /* ── Gain steps ── */
+    .mx-gstep { display: flex; gap: 1.1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+    .mx-gstep:last-child { border-bottom: none; }
+    .mx-gstep__n { font-family: var(--font-display); font-size: 1.8rem; color: var(--gold); line-height: 1; flex-shrink: 0; width: 2rem; }
+    .mx-gstep__t { font-family: var(--font-display); font-size: 1.25rem; color: var(--bone); letter-spacing: 0.02em; }
+    .mx-gstep__d { font-family: var(--font-ui); font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-top: 0.3rem; }
+    .mx-gstep__d strong { color: var(--bone); }
+
+    /* ── Panning chart ── */
+    .mx-panwrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 2px; margin-top: 1.4rem; }
+    .mx-pan { background: var(--surface-2); border: 1px solid var(--border); padding: 0.8rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+    .mx-pan__el { font-family: var(--font-ui); font-size: 0.85rem; color: var(--text-secondary); }
+    .mx-pan__pos { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold); white-space: nowrap; }
+
+    /* ── Reverb returns ── */
+    .mx-returns { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 1.4rem; }
+    .mx-return { background: var(--surface-2); border: 1px solid var(--border); border-top: 3px solid var(--gold); padding: 1.2rem 1.3rem; }
+    .mx-return__name { font-family: var(--font-display); font-size: 1.2rem; color: var(--bone); letter-spacing: 0.03em; }
+    .mx-return__dev { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 0.3rem 0 0.7rem; }
+    .mx-return__set, .mx-return__eq { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.5rem; }
+    .mx-return__eq { color: var(--gold-dim); }
+    .mx-return__why { font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+
+    /* ── Master steps ── */
+    .mx-step { display: flex; gap: 1.1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+    .mx-step:last-child { border-bottom: none; }
+    .mx-step__n { font-family: var(--font-display); font-size: 1.6rem; color: transparent; -webkit-text-stroke: 1px var(--gold-dim); line-height: 1; flex-shrink: 0; width: 1.8rem; }
+    .mx-step__title { font-family: var(--font-display); font-size: 1.3rem; color: var(--bone); letter-spacing: 0.02em; display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+    .mx-step__loc { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson-bright); }
+    .mx-step__set { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.6; margin: 0.4rem 0; }
+    .mx-step__why { font-family: var(--font-ui); font-size: 0.86rem; color: var(--text-secondary); line-height: 1.65; }
+
+    /* ── QC checklist ── */
+    .mx-qc { list-style: none; display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; margin-top: 1.4rem; }
+    .mx-qc li { background: var(--surface-2); border: 1px solid var(--border); padding: 0.9rem 1.1rem 0.9rem 2.6rem; position: relative; font-family: var(--font-ui); font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; }
+    .mx-qc li::before { content: ''; position: absolute; left: 1rem; top: 1rem; width: 13px; height: 13px; border: 1.5px solid var(--gold-dim); border-radius: 2px; }
+
+    .mx-foot { text-align: center; padding: 3rem 1.5rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+    .mx-foot a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .mx-returns { grid-template-columns: 1fr; }
+      .mx-qc { grid-template-columns: 1fr; }
+      .mx-stage__head { flex-direction: column; gap: 0.6rem; }
+      .mx-stage__num { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <header class="tk-header">
+    <a href="/index.html" class="tk-logo" aria-label="Whyasmek Home">
+      <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+      <span>WHY<span style="color:#e8c420;">A</span>SME<span style="color:#c42038;">K</span></span>
+    </a>
+    <nav class="tk-nav" aria-label="Toolkit navigation">
+      <a href="/index.html">Home</a>
+      <a href="/playlab.html" class="tk-active">PlayLab</a>
+      <a href="/music.html">Music</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/resources.html">Resources</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ── HERO ── -->
+    <section class="mx-hero">
+      <p class="mx-kicker">Toolkit · Stock Ableton Only</p>
+      <h1>Mixing <span>Toolkit.</span></h1>
+      <span class="mx-badge"><ion-icon name="checkmark-circle-outline" aria-hidden="true"></ion-icon> 100% Ableton Live stock devices — no third-party plugins</span>
+      <p class="mx-lead">
+        A complete, start-to-finish mixing workflow for <strong>any genre</strong> — done entirely with stock Ableton devices.
+        Ten stages, in order, with per-instrument settings for EQ, compression, saturation, width, reverb, buss processing and the master chain.
+        Work top to bottom: <strong>every cut you make creates space for another element.</strong>
+      </p>
+    </section>
+
+    <!-- ── JUMP NAV ── -->
+    <nav class="mx-jumpnav" aria-label="Jump to stage">
+      <div class="mx-jumpnav__inner"><a href="#overview" class="mx-jump"><span class="mx-jump__n">00</span> Overview</a><a href="#gain" class="mx-jump"><span class="mx-jump__n">01</span> Gain Staging</a><a href="#eq" class="mx-jump"><span class="mx-jump__n">02</span> EQ</a><a href="#comp" class="mx-jump"><span class="mx-jump__n">03</span> Compression</a><a href="#sat" class="mx-jump"><span class="mx-jump__n">04</span> Saturation</a><a href="#width" class="mx-jump"><span class="mx-jump__n">05</span> Width &amp; Depth</a><a href="#reverb" class="mx-jump"><span class="mx-jump__n">06</span> Reverb &amp; Delay</a><a href="#auto" class="mx-jump"><span class="mx-jump__n">07</span> Automation</a><a href="#bus" class="mx-jump"><span class="mx-jump__n">08</span> Bus Processing</a><a href="#master" class="mx-jump"><span class="mx-jump__n">09</span> Master Chain</a><a href="#qc" class="mx-jump"><span class="mx-jump__n">10</span> Reference &amp; QC</a></div>
+    </nav>
+
+    <!-- 00 OVERVIEW -->
+    <section id="overview" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">00</span>
+          <div>
+            <p class="section-label">The Workflow</p>
+            <h2 class="mx-stage__title">The <span>Order.</span></h2>
+            <p class="mx-stage__purpose">Mixing is a sequence, not a pile of plugins. Each stage sets up the next — <strong>EQ before compression, the master chain last.</strong> Skip around to any stage with the bar above, but build a mix top to bottom.</p>
+          </div>
+        </div>
+        <div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>#</th><th>Stage</th><th>Purpose</th><th>Key stock devices</th><th>Target / result</th><th>Priority</th></tr></thead><tbody><tr><td class="mx-gold mx-mono">1</td><td class="mx-el">Gain Staging</td><td class="mx-why">Healthy levels before anything processes the signal.</td><td>Spectrum · Utility · meters</td><td class="mx-why">-18 to -12 dBFS tracks · master ≤ -6 dBFS</td><td><span class="mx-prio mx-p-red">DO FIRST</span></td></tr><tr><td class="mx-gold mx-mono">2</td><td class="mx-el">EQ</td><td class="mx-why">Carve a unique frequency space for every element.</td><td>EQ Eight</td><td class="mx-why">No two elements in the same band</td><td><span class="mx-prio mx-p-red">HIGH</span></td></tr><tr><td class="mx-gold mx-mono">3</td><td class="mx-el">Compression</td><td class="mx-why">Control dynamics; add punch and glue.</td><td>Compressor · Glue · Multiband</td><td class="mx-why">4–8 dB GR on drums</td><td><span class="mx-prio mx-p-red">HIGH</span></td></tr><tr><td class="mx-gold mx-mono">4</td><td class="mx-el">Saturation</td><td class="mx-why">Harmonic warmth to fight digital sterility.</td><td>Saturator · Dynamic Tube · Redux</td><td class="mx-why">Warm, analog, present on earbuds</td><td><span class="mx-prio mx-p-yellow">MEDIUM</span></td></tr><tr><td class="mx-gold mx-mono">5</td><td class="mx-el">Width &amp; Depth</td><td class="mx-why">Place every element in a 3D field. Lows stay mono.</td><td>Utility · Auto Pan · EQ Eight M/S</td><td class="mx-why">Kick/bass/vocal mono; pads wide</td><td><span class="mx-prio mx-p-red">HIGH</span></td></tr><tr><td class="mx-gold mx-mono">6</td><td class="mx-el">Reverb &amp; Delay</td><td class="mx-why">Perceived depth and distance. Use returns.</td><td>Reverb · Echo (returns)</td><td class="mx-why">Front-to-back depth</td><td><span class="mx-prio mx-p-yellow">MEDIUM</span></td></tr><tr><td class="mx-gold mx-mono">7</td><td class="mx-el">Automation</td><td class="mx-why">Make the mix breathe and tell a story.</td><td>Automation lanes</td><td class="mx-why">Chorus &gt; verse · outro washes</td><td><span class="mx-prio mx-p-green">ARRANGEMENT</span></td></tr><tr><td class="mx-gold mx-mono">8</td><td class="mx-el">Bus Processing</td><td class="mx-why">Glue each group into one instrument.</td><td>Glue · EQ Eight · Saturator</td><td class="mx-why">Group breathes as one</td><td><span class="mx-prio mx-p-yellow">MEDIUM</span></td></tr><tr><td class="mx-gold mx-mono">9</td><td class="mx-el">Master Chain</td><td class="mx-why">Final loudness and polish — last.</td><td>EQ → Multiband → Spectrum → Limiter</td><td class="mx-why">-14 to -9 LUFS · TP ≤ -1</td><td><span class="mx-prio mx-p-red">LOUDNESS</span></td></tr><tr><td class="mx-gold mx-mono">10</td><td class="mx-el">Reference &amp; QC</td><td class="mx-why">Match-loudness A/B; translate everywhere.</td><td>Spectrum · Loudness Meter</td><td class="mx-why">Passes reference · ready to export</td><td><span class="mx-prio mx-p-red">QUALITY GATE</span></td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 01 GAIN -->
+    <section id="gain" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">01</span>
+          <div>
+            <p class="section-label">Stage 01 · Do First</p>
+            <h2 class="mx-stage__title">Gain <span>Staging.</span></h2>
+            <p class="mx-stage__purpose">Set healthy signal levels <strong>before any plugin touches the signal.</strong> Every Ableton device was designed to receive signal at a specific level — wrong levels mean wrong behaviour from everything downstream.</p>
+          </div>
+        </div>
+        <div class="mx-chips">
+          <span class="mx-chip">Devices: <b>Spectrum · Utility · meters</b></span>
+          <span class="mx-chip mx-chip--target">Tracks -18 to -12 dBFS · Master ≤ -6 dBFS</span>
+        </div>
+        <div class="mx-gstep"><div class="mx-gstep__n">1</div><div><div class="mx-gstep__t">Insert Spectrum on the Master</div><div class="mx-gstep__d">Drop Ableton's <strong>Spectrum</strong> in slot 1 of the master and leave it on for the whole session — it's your permanent eyes on the mix.</div></div></div><div class="mx-gstep"><div class="mx-gstep__n">2</div><div><div class="mx-gstep__t">Set each track to -18 to -12 dBFS</div><div class="mx-gstep__d">Use the <strong>Utility</strong> device (Gain) to trim each track so its average sits around -18 to -12 dBFS. Every Ableton device expects signal at this level.</div></div></div><div class="mx-gstep"><div class="mx-gstep__n">3</div><div><div class="mx-gstep__t">Keep the master ≤ -6 dBFS</div><div class="mx-gstep__d">Before any limiting, the master output should peak no higher than about -6 dBFS — that headroom is where the master chain lives.</div></div></div><div class="mx-gstep"><div class="mx-gstep__n">4</div><div><div class="mx-gstep__t">No clipping, anywhere</div><div class="mx-gstep__d">Check every track meter at the loudest section. A red clip light means you're already fighting the mix before you've started.</div></div></div>
+      </div>
+    </section>
+
+    <!-- 02 EQ -->
+    <section id="eq" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">02</span>
+          <div>
+            <p class="section-label">Stage 02 · High Impact</p>
+            <h2 class="mx-stage__title">EQ — Carve <span>Space.</span></h2>
+            <p class="mx-stage__purpose">Give every element a unique frequency lane. <strong>Cut first, boost only if needed</strong> — every frequency you remove from one track creates room for another. EQ Eight on every track and bus.</p>
+          </div>
+        </div>
+        <div class="mx-chips">
+          <span class="mx-chip">Device: <b>EQ Eight</b></span>
+          <span class="mx-chip mx-chip--target">No two elements in the same band</span>
+        </div>
+        <div class="mx-callout mx-callout--info">
+          <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
+          <div><strong>How to read it:</strong> add a band in EQ Eight, right-click it to set High-Pass, Bell, or Shelf. To hunt a problem, boost a narrow Bell and sweep until the mud jumps out — then cut there. Use <strong>M/S mode</strong> on group buses for width.</div>
+        </div>
+        <h3 class="mx-fam">Kick Drum</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Kick Drum</td><td>High-Pass (type 1)</td><td class="mx-mono">30–40 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove sub-rumble below the kick's musical range. Sub belongs to the bass.</td></tr>
+<tr><td class="mx-el">Kick Drum</td><td>Bell Cut</td><td class="mx-mono">200–350 Hz</td><td class="mx-mono">-4 to -6 / Q2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove 'cardboard box' boom — the most common kick problem.</td></tr>
+<tr><td class="mx-el">Kick Drum</td><td>Bell Cut</td><td class="mx-mono">400–700 Hz</td><td class="mx-mono">-3 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove nasal mud that fights vocals and snare.</td></tr>
+<tr><td class="mx-el">Kick Drum</td><td>Low Shelf Boost</td><td class="mx-mono">50–80 Hz</td><td class="mx-mono">+2 to +3</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Add chest-felt weight — the thump you feel, not just hear.</td></tr>
+<tr><td class="mx-el">Kick Drum</td><td>Bell Boost</td><td class="mx-mono">2–5 kHz</td><td class="mx-mono">+2 to +3 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Add click/attack. Makes the kick audible on small speakers.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Snare / Rim</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Snare</td><td>High-Pass</td><td class="mx-mono">80–100 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">No useful energy below this; stop competing with kick & bass.</td></tr>
+<tr><td class="mx-el">Snare</td><td>Bell Cut</td><td class="mx-mono">150–300 Hz</td><td class="mx-mono">-3 to -5 / Q2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove boxiness and low-mid mud from the snare body.</td></tr>
+<tr><td class="mx-el">Snare</td><td>Bell Boost</td><td class="mx-mono">2–5 kHz</td><td class="mx-mono">+2 to +4 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">The 'crack' — cuts through any mix on any system.</td></tr>
+<tr><td class="mx-el">Snare</td><td>High Shelf Boost</td><td class="mx-mono">8–12 kHz</td><td class="mx-mono">+1 to +2</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Air and snap; makes the snare feel open and alive.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Clap / Hand</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Clap</td><td>High-Pass</td><td class="mx-mono">150–200 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Claps are mid/high energy. Everything below is mud.</td></tr>
+<tr><td class="mx-el">Clap</td><td>Bell Cut</td><td class="mx-mono">1–2 kHz</td><td class="mx-mono">-2 to -3 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove 'plasticky' harshness in digital clap samples.</td></tr>
+<tr><td class="mx-el">Clap</td><td>High Shelf Boost</td><td class="mx-mono">10–14 kHz</td><td class="mx-mono">+2</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Realism and air — makes claps feel like real hands.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Hi-Hats</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Hi-Hat (Closed)</td><td>High-Pass</td><td class="mx-mono">400–600 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Hats are high-frequency texture. Aggressive HP removes mud.</td></tr>
+<tr><td class="mx-el">Hi-Hat (Closed)</td><td>Bell Cut</td><td class="mx-mono">2–4 kHz</td><td class="mx-mono">-2 to -3 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove harshness. Hats should shimmer, not pierce.</td></tr>
+<tr><td class="mx-el">Hi-Hat (Closed)</td><td>High Shelf Boost</td><td class="mx-mono">10–16 kHz</td><td class="mx-mono">+1 to +2</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Shimmer, openness, and air.</td></tr>
+<tr><td class="mx-el">Hi-Hat (Open)</td><td>High-Pass</td><td class="mx-mono">300–400 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Open hats have more body — still cut below 300 Hz.</td></tr>
+<tr><td class="mx-el">Hi-Hat (Open)</td><td>Bell Cut</td><td class="mx-mono">3–5 kHz</td><td class="mx-mono">-2 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Open hats can be harshly resonant here.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Cymbals / Overheads</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Cymbal / Overhead</td><td>High-Pass</td><td class="mx-mono">200–300 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">HP aggressively to keep only air and shimmer.</td></tr>
+<tr><td class="mx-el">Cymbal / Overhead</td><td>Bell Cut</td><td class="mx-mono">400–800 Hz</td><td class="mx-mono">-3 to -4 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Removes 'washy' mid buildup.</td></tr>
+<tr><td class="mx-el">Cymbal / Overhead</td><td>High Shelf Boost</td><td class="mx-mono">10–14 kHz</td><td class="mx-mono">+1 to +2</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Cymbal brightness and sparkle.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Percussion</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Percussion (high)</td><td>High-Pass</td><td class="mx-mono">300–500 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Texture only — keep it in the upper register.</td></tr>
+<tr><td class="mx-el">Percussion (low)</td><td>High-Pass</td><td class="mx-mono">80–120 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Congas/bongos: cut so they don't compete with bass.</td></tr>
+<tr><td class="mx-el">Percussion (any)</td><td>Bell Cut</td><td class="mx-mono">2–4 kHz</td><td class="mx-mono">-2 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove harshness if samples feel brittle.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Bass (808 / electric / synth / sub)</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Bass (any)</td><td>High-Pass</td><td class="mx-mono">20–30 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Inaudible rumble wastes headroom and limiter energy.</td></tr>
+<tr><td class="mx-el">Bass (any)</td><td>Bell Cut</td><td class="mx-mono">100–200 Hz</td><td class="mx-mono">-3 to -5 / Q2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">WHERE BASS &amp; KICK FIGHT. Decide who owns 60–100Hz (bass) vs 80–150Hz (kick).</td></tr>
+<tr><td class="mx-el">Bass (any)</td><td>Bell Cut</td><td class="mx-mono">300–600 Hz</td><td class="mx-mono">-3 to -4 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Mid-bass mud — the most common cause of a boxy low end.</td></tr>
+<tr><td class="mx-el">Bass (any)</td><td>Low Shelf Boost</td><td class="mx-mono">50–80 Hz</td><td class="mx-mono">+1 to +2</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Sub weight and sustain. Only boost what's already there.</td></tr>
+<tr><td class="mx-el">Bass (any)</td><td>Bell Boost (opt.)</td><td class="mx-mono">800–2000 Hz</td><td class="mx-mono">+1 to +2 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Bass 'note' — audible on earbuds and phone speakers.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Lead Synth / Lead Instrument</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Lead Synth</td><td>High-Pass</td><td class="mx-mono">80–150 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Let the bass own the sub space.</td></tr>
+<tr><td class="mx-el">Lead Synth</td><td>Bell Cut</td><td class="mx-mono">200–500 Hz</td><td class="mx-mono">-3 to -4 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove low-mid mud — leads should feel forward, not thick.</td></tr>
+<tr><td class="mx-el">Lead Synth</td><td>Bell Boost</td><td class="mx-mono">1–4 kHz</td><td class="mx-mono">+1 to +2 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Presence and forwardness; sits above the mix.</td></tr>
+<tr><td class="mx-el">Lead Synth</td><td>High Shelf Boost</td><td class="mx-mono">8–12 kHz</td><td class="mx-mono">+1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Air and definition on top.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Pads / Chords / Atmosphere</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Pad / Chord</td><td>High-Pass</td><td class="mx-mono">150–250 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Texture and harmony — not bass. Keep out of the low end.</td></tr>
+<tr><td class="mx-el">Pad / Chord</td><td>Bell Cut</td><td class="mx-mono">200–500 Hz</td><td class="mx-mono">-4 to -6 / Q2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Pads create mud fast here. Heavy cut keeps the mix open.</td></tr>
+<tr><td class="mx-el">Pad / Chord</td><td>Bell Boost</td><td class="mx-mono">3–6 kHz</td><td class="mx-mono">+1 to +2 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Definition and shimmer so pads don't disappear.</td></tr>
+<tr><td class="mx-el">Pad / Chord</td><td>High Shelf Boost</td><td class="mx-mono">8–12 kHz</td><td class="mx-mono">+1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Air. Pads should feel like space, not weight.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Plucks / Arps / Stabs</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Pluck / Arp</td><td>High-Pass</td><td class="mx-mono">150–200 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Rhythmic, not bass — clear the low end.</td></tr>
+<tr><td class="mx-el">Pluck / Arp</td><td>Bell Cut</td><td class="mx-mono">200–400 Hz</td><td class="mx-mono">-4 to -5 / Q2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Pluck mud. Heavy cut keeps each hit tight.</td></tr>
+<tr><td class="mx-el">Pluck / Arp</td><td>Bell Boost</td><td class="mx-mono">3–6 kHz</td><td class="mx-mono">+2 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Attack 'ping' — the characteristic pluck sound.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Piano / Keys / Rhodes</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Piano / Keys</td><td>High-Pass</td><td class="mx-mono">80–120 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove low end unless playing a bass role.</td></tr>
+<tr><td class="mx-el">Piano / Keys</td><td>Bell Cut</td><td class="mx-mono">200–400 Hz</td><td class="mx-mono">-3 to -4 / Q2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Keys are notorious for low-mid mud. Cut generously.</td></tr>
+<tr><td class="mx-el">Piano / Keys</td><td>Bell Boost</td><td class="mx-mono">2–5 kHz</td><td class="mx-mono">+1 to +2 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Attack and note clarity.</td></tr>
+<tr><td class="mx-el">Piano / Keys</td><td>High Shelf Boost</td><td class="mx-mono">8–12 kHz</td><td class="mx-mono">+1 to +2</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Brightness and shimmer.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Strings / Orchestra</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Strings (high)</td><td>High-Pass</td><td class="mx-mono">120–200 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Violins/violas have no useful energy below 150 Hz.</td></tr>
+<tr><td class="mx-el">Strings (low)</td><td>High-Pass</td><td class="mx-mono">60–80 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Cellos still need HP to avoid competing with bass.</td></tr>
+<tr><td class="mx-el">Strings (any)</td><td>Bell Cut</td><td class="mx-mono">250–500 Hz</td><td class="mx-mono">-3 to -5 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">String mud zone — heavy cut opens the whole mix.</td></tr>
+<tr><td class="mx-el">Strings (any)</td><td>Bell Boost</td><td class="mx-mono">2–4 kHz</td><td class="mx-mono">+1 to +2 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Bow attack and string 'bite'.</td></tr>
+<tr><td class="mx-el">Strings (any)</td><td>High Shelf Boost</td><td class="mx-mono">8–12 kHz</td><td class="mx-mono">+1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Shimmer and air on the ensemble.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Brass / Horns</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Brass / Horn</td><td>High-Pass</td><td class="mx-mono">80–150 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Let bass own below 150 Hz.</td></tr>
+<tr><td class="mx-el">Brass / Horn</td><td>Bell Cut</td><td class="mx-mono">300–600 Hz</td><td class="mx-mono">-3 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Honky/nasal buildup common in brass.</td></tr>
+<tr><td class="mx-el">Brass / Horn</td><td>Bell Boost</td><td class="mx-mono">1–3 kHz</td><td class="mx-mono">+1 to +2 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Presence — the 'blare' of brass.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Guitar (electric / acoustic)</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Electric Guitar</td><td>High-Pass</td><td class="mx-mono">80–100 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Cut the low end to avoid mud (unless bass guitar).</td></tr>
+<tr><td class="mx-el">Electric Guitar</td><td>Bell Cut</td><td class="mx-mono">200–400 Hz</td><td class="mx-mono">-3 to -4 / Q2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">The classic 'boxy guitar' problem. Heavy cut.</td></tr>
+<tr><td class="mx-el">Electric Guitar</td><td>Bell Boost</td><td class="mx-mono">2–5 kHz</td><td class="mx-mono">+2 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Pick attack and presence.</td></tr>
+<tr><td class="mx-el">Acoustic Guitar</td><td>High-Pass</td><td class="mx-mono">100–120 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Body resonance can clash with bass below this.</td></tr>
+<tr><td class="mx-el">Acoustic Guitar</td><td>Bell Cut</td><td class="mx-mono">200–500 Hz</td><td class="mx-mono">-2 to -3 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Acoustic mid-mud, especially in strummed parts.</td></tr>
+<tr><td class="mx-el">Acoustic Guitar</td><td>Bell Boost</td><td class="mx-mono">5–8 kHz</td><td class="mx-mono">+1 to +2 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">String definition and pick sparkle.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Lead Vocal</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Lead Vocal</td><td>High-Pass</td><td class="mx-mono">80–100 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove mic handling, room rumble, breath.</td></tr>
+<tr><td class="mx-el">Lead Vocal</td><td>Bell Cut</td><td class="mx-mono">200–400 Hz</td><td class="mx-mono">-3 to -4 / Q2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Vocal low-mid mud (worse when doubled).</td></tr>
+<tr><td class="mx-el">Lead Vocal</td><td>Bell Cut</td><td class="mx-mono">1–3 kHz</td><td class="mx-mono">-1 to -2 / Q1</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Harshness/nasal zone — cut only if thin or harsh.</td></tr>
+<tr><td class="mx-el">Lead Vocal</td><td>Bell Boost</td><td class="mx-mono">3–5 kHz</td><td class="mx-mono">+1 to +3 / Q1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Presence and intelligibility; cuts through the mix.</td></tr>
+<tr><td class="mx-el">Lead Vocal</td><td>High Shelf Boost</td><td class="mx-mono">10–14 kHz</td><td class="mx-mono">+1 to +2</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Air and 'breath' — sounds expensive and open.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Backing Vocals / Ad-Libs</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Backing Vocal</td><td>High-Pass</td><td class="mx-mono">120–150 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">BVs sit behind the lead — heavier HP than lead.</td></tr>
+<tr><td class="mx-el">Backing Vocal</td><td>Bell Cut</td><td class="mx-mono">200–500 Hz</td><td class="mx-mono">-4 to -5 / Q2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Heavy mud cut — felt, not fighting the lead.</td></tr>
+<tr><td class="mx-el">Backing Vocal</td><td>Bell Cut</td><td class="mx-mono">3–5 kHz</td><td class="mx-mono">-2 to -3 / Q1</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Reduce presence vs the lead — they sit behind it.</td></tr>
+<tr><td class="mx-el">Backing Vocal</td><td>High Shelf Boost</td><td class="mx-mono">10–14 kHz</td><td class="mx-mono">+1 to +2</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Air keeps BVs airy and wide, not thick.</td></tr>
+<tr><td class="mx-el">Ad-Lib / Chop</td><td>High-Pass</td><td class="mx-mono">150–200 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Texture — lives in the upper register only.</td></tr>
+<tr><td class="mx-el">Ad-Lib / Chop</td><td>Low Shelf Cut</td><td class="mx-mono">Below 400 Hz</td><td class="mx-mono">-3 to -4</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Thin out ad-libs so they don't compete with the lead.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Group Buses (EQ Eight in M/S)</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Filter</th><th>Freq</th><th>Gain / Q</th><th>Move</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">DRUMS Bus</td><td>Low Shelf Cut</td><td class="mx-mono">80–100 Hz</td><td class="mx-mono">-2</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Tighten the drum group overall.</td></tr>
+<tr><td class="mx-el">DRUMS Bus</td><td>High Shelf Boost</td><td class="mx-mono">10–12 kHz</td><td class="mx-mono">+1 to +1.5</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Air across the whole drum group.</td></tr>
+<tr><td class="mx-el">BASS Bus</td><td>High-Pass</td><td class="mx-mono">20 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove any sub-rumble that survived track EQ.</td></tr>
+<tr><td class="mx-el">MELODY Bus</td><td>Bell Cut</td><td class="mx-mono">300–500 Hz</td><td class="mx-mono">-2 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Keep space open for vocals.</td></tr>
+<tr><td class="mx-el">VOCAL Bus</td><td>Bell Cut</td><td class="mx-mono">200–350 Hz</td><td class="mx-mono">-2 / Q1.5</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Mud cut — consistency across the vocal group.</td></tr>
+<tr><td class="mx-el">VOCAL Bus</td><td>High Shelf Boost</td><td class="mx-mono">12–14 kHz</td><td class="mx-mono">+1</td><td><span class="mx-act mx-boost">BOOST</span></td><td class="mx-why">Group air — all vocals open together.</td></tr>
+<tr><td class="mx-el">PERC Bus</td><td>High-Pass</td><td class="mx-mono">300 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Remove low end from the whole group at once.</td></tr>
+<tr><td class="mx-el">FX / TEXTURE Bus</td><td>High-Pass</td><td class="mx-mono">500 Hz</td><td class="mx-mono">—</td><td><span class="mx-act mx-cut">CUT</span></td><td class="mx-why">Keep FX thin and out of the way.</td></tr>
+</tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 03 COMP -->
+    <section id="comp" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">03</span>
+          <div>
+            <p class="section-label">Stage 03 · High Impact</p>
+            <h2 class="mx-stage__title">Compression.</h2>
+            <p class="mx-stage__purpose">Control dynamic range so nothing jumps out unexpectedly — and add punch and glue. <strong>Always after EQ</strong>, so the compressor doesn't react to frequencies you were going to cut. GR = gain reduction at the loudest point; add makeup gain to restore level.</p>
+          </div>
+        </div>
+        <div class="mx-chips">
+          <span class="mx-chip">Devices: <b>Compressor · Glue · Multiband Dynamics</b></span>
+          <span class="mx-chip mx-chip--target">4–8 dB GR on drums</span>
+        </div>
+        <h3 class="mx-fam">Drums</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Stock device + mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Kick Drum</td><td>Compressor — Vintage FET</td><td class="mx-mono">4:1</td><td class="mx-mono">20–30 ms</td><td class="mx-mono">Auto / 50 ms</td><td class="mx-mono mx-gold">4–6 dB</td><td class="mx-why">Slow attack preserves the transient, then grabs sustain. FET adds snap.</td></tr>
+<tr><td class="mx-el">Snare</td><td>Compressor — Vintage FET</td><td class="mx-mono">3:1–4:1</td><td class="mx-mono">8–15 ms</td><td class="mx-mono">60–100 ms</td><td class="mx-mono mx-gold">4–6 dB</td><td class="mx-why">Faster response; adds consistency to uneven hits.</td></tr>
+<tr><td class="mx-el">Clap</td><td>Compressor — Standard</td><td class="mx-mono">4:1</td><td class="mx-mono">5–10 ms</td><td class="mx-mono">60–80 ms</td><td class="mx-mono mx-gold">3–5 dB</td><td class="mx-why">Tames the loudest hits without killing the crack.</td></tr>
+<tr><td class="mx-el">Hi-Hat</td><td>Compressor — Standard</td><td class="mx-mono">2:1–3:1</td><td class="mx-mono">Fastest</td><td class="mx-mono">40–60 ms</td><td class="mx-mono mx-gold">2–3 dB</td><td class="mx-why">Gentle — too much kills the natural shimmer.</td></tr>
+<tr><td class="mx-el">Overhead / Room</td><td>Glue Compressor</td><td class="mx-mono">2:1</td><td class="mx-mono">30 ms</td><td class="mx-mono">Auto</td><td class="mx-mono mx-gold">2–3 dB</td><td class="mx-why">Ties cymbals and room together without killing dynamics.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Bass</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Stock device + mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">808 / Sub</td><td>Multiband Dynamics (low band &lt;200Hz)</td><td class="mx-mono">3:1 low band</td><td class="mx-mono">Auto</td><td class="mx-mono">Auto</td><td class="mx-mono mx-gold">Even sustain</td><td class="mx-why">Target only the low band. Optical-like and musical.</td></tr>
+<tr><td class="mx-el">Electric Bass</td><td>Compressor — Opto</td><td class="mx-mono">3:1–4:1</td><td class="mx-mono">40–60 ms</td><td class="mx-mono">120–180 ms</td><td class="mx-mono mx-gold">4–6 dB</td><td class="mx-why">Smoother, more musical; preserves pick/finger attack.</td></tr>
+<tr><td class="mx-el">Synth Bass</td><td>Compressor — Standard</td><td class="mx-mono">4:1</td><td class="mx-mono">10–20 ms</td><td class="mx-mono">100–150 ms</td><td class="mx-mono mx-gold">4–6 dB</td><td class="mx-why">Catch any uneven patches.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Melodic</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Stock device + mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Lead Synth</td><td>Compressor — Standard</td><td class="mx-mono">3:1</td><td class="mx-mono">15–25 ms</td><td class="mx-mono">80–120 ms</td><td class="mx-mono mx-gold">3–5 dB</td><td class="mx-why">Controls peaks without squashing character.</td></tr>
+<tr><td class="mx-el">Pad / Chord</td><td>Compressor — Standard</td><td class="mx-mono">2:1</td><td class="mx-mono">30–50 ms</td><td class="mx-mono">150–200 ms</td><td class="mx-mono mx-gold">2–3 dB</td><td class="mx-why">Very gentle — pads should breathe.</td></tr>
+<tr><td class="mx-el">Piano / Keys</td><td>Compressor — Standard</td><td class="mx-mono">3:1</td><td class="mx-mono">10–20 ms</td><td class="mx-mono">100–150 ms</td><td class="mx-mono mx-gold">3–5 dB</td><td class="mx-why">Controls the loudest notes for an even take.</td></tr>
+<tr><td class="mx-el">Pluck / Arp</td><td>Compressor — Standard</td><td class="mx-mono">3:1</td><td class="mx-mono">5–10 ms</td><td class="mx-mono">60–80 ms</td><td class="mx-mono mx-gold">3–4 dB</td><td class="mx-why">Tighten attack consistency across the pattern.</td></tr>
+<tr><td class="mx-el">Strings</td><td>Compressor — Standard</td><td class="mx-mono">2:1</td><td class="mx-mono">30–50 ms</td><td class="mx-mono">200–300 ms</td><td class="mx-mono mx-gold">2–3 dB</td><td class="mx-why">Long release or the swell feels pumpy.</td></tr>
+<tr><td class="mx-el">Electric Guitar</td><td>Compressor — Standard</td><td class="mx-mono">4:1</td><td class="mx-mono">5–15 ms</td><td class="mx-mono">80–120 ms</td><td class="mx-mono mx-gold">4–6 dB</td><td class="mx-why">Heavy comp adds sustain and evenness.</td></tr>
+<tr><td class="mx-el">Acoustic Guitar</td><td>Compressor — Standard</td><td class="mx-mono">3:1</td><td class="mx-mono">15–25 ms</td><td class="mx-mono">100–150 ms</td><td class="mx-mono mx-gold">3–4 dB</td><td class="mx-why">Moderate — keep it dynamic and alive.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Vocals</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Stock device + mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">Lead Vocal</td><td>Compressor — Standard (× 2 serial)</td><td class="mx-mono">4:1–6:1</td><td class="mx-mono">5–10 ms</td><td class="mx-mono">100–150 ms</td><td class="mx-mono mx-gold">6–10 dB</td><td class="mx-why">Vocals vary wildly. Two gentle passes = smoother than one hard one.</td></tr>
+<tr><td class="mx-el">Backing Vocals</td><td>Compressor — Standard</td><td class="mx-mono">4:1</td><td class="mx-mono">5–10 ms</td><td class="mx-mono">80–120 ms</td><td class="mx-mono mx-gold">5–8 dB</td><td class="mx-why">Consistent so they sit as a solid wall behind the lead.</td></tr>
+<tr><td class="mx-el">Ad-Lib</td><td>Compressor — Standard</td><td class="mx-mono">6:1–8:1</td><td class="mx-mono">3–8 ms</td><td class="mx-mono">80 ms</td><td class="mx-mono mx-gold">6–10 dB</td><td class="mx-why">Tames big jumps without losing energy.</td></tr>
+</tbody></table></div>
+<h3 class="mx-fam">Group Buses</h3>
+<div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Stock device + mode</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Target GR</th><th>Why</th></tr></thead><tbody>
+<tr><td class="mx-el">DRUMS Bus</td><td>Glue Compressor</td><td class="mx-mono">2:1</td><td class="mx-mono">Auto (fast)</td><td class="mx-mono">Auto</td><td class="mx-mono mx-gold">2–4 dB</td><td class="mx-why">When the kick hits, the whole bus breathes as one kit.</td></tr>
+<tr><td class="mx-el">BASS Bus</td><td>Limiter (safety)</td><td class="mx-mono">—</td><td class="mx-mono">—</td><td class="mx-mono">—</td><td class="mx-mono mx-gold">ceiling -3 dB</td><td class="mx-why">Safety net; catches rogue peaks. Not for loudness.</td></tr>
+<tr><td class="mx-el">MELODY Bus</td><td>Glue Compressor</td><td class="mx-mono">1.5:1–2:1</td><td class="mx-mono">30 ms</td><td class="mx-mono">150 ms</td><td class="mx-mono mx-gold">1–2 dB</td><td class="mx-why">Very gentle glue — cohesive, not squashed.</td></tr>
+<tr><td class="mx-el">VOCAL Bus</td><td>Glue Compressor</td><td class="mx-mono">2:1</td><td class="mx-mono">10 ms</td><td class="mx-mono">100 ms</td><td class="mx-mono mx-gold">2–3 dB</td><td class="mx-why">Glues lead + BVs + ad-libs into one group.</td></tr>
+<tr><td class="mx-el">PERC Bus</td><td>Glue Compressor</td><td class="mx-mono">2:1</td><td class="mx-mono">Auto</td><td class="mx-mono">Auto</td><td class="mx-mono mx-gold">2–3 dB</td><td class="mx-why">Light glue so all perc sits at the same energy.</td></tr>
+</tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 04 SATURATION -->
+    <section id="sat" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">04</span>
+          <div>
+            <p class="section-label">Stage 04 · Colour</p>
+            <h2 class="mx-stage__title">Saturation &amp; <span>Colour.</span></h2>
+            <p class="mx-stage__purpose">Add harmonic warmth to fight digital sterility. Saturation generates overtones that make elements feel alive — <strong>critical for bass</strong> (makes the sub audible on small speakers) and drums (organic weight).</p>
+          </div>
+        </div>
+        <div class="mx-chips">
+          <span class="mx-chip">Devices: <b>Saturator · Dynamic Tube · Redux</b></span>
+          <span class="mx-chip mx-chip--target">Warm &amp; analog · bass present on earbuds</span>
+        </div>
+        <div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Stock device</th><th>Setting</th><th>Why</th></tr></thead><tbody><tr><td class="mx-el">Kick Drum</td><td>Saturator — Analog Clip</td><td class="mx-mono">Drive 10–20% · Dry/Wet 40–60%</td><td class="mx-why">Adds transient punch and analog weight.</td></tr><tr><td class="mx-el">Snare</td><td>Saturator — Soft Sine</td><td class="mx-mono">Drive 15–25% · Dry/Wet 50%</td><td class="mx-why">Warm even harmonics; rounder, more organic.</td></tr><tr><td class="mx-el">808 / Sub</td><td>Saturator — Soft Sine</td><td class="mx-mono">Drive 20–35% · Dry/Wet 60%</td><td class="mx-why">Midrange harmonics so the 808 is audible on earbuds.</td></tr><tr><td class="mx-el">Electric Bass</td><td>Saturator — Tube</td><td class="mx-mono">Drive 15–25% · Dry/Wet 50%</td><td class="mx-why">Mimics a driven bass amp; growl and presence.</td></tr><tr><td class="mx-el">Lead Synth</td><td>Saturator — Waveshaper</td><td class="mx-mono">Drive 10–20% · custom curve</td><td class="mx-why">Complex harmonics; more alive, less 'perfect'.</td></tr><tr><td class="mx-el">Pad / Strings</td><td>Dynamic Tube — Tube A</td><td class="mx-mono">Drive 10–20% · Bias low</td><td class="mx-why">Smooth warm harmonics; stops sounding like MIDI.</td></tr><tr><td class="mx-el">Piano / Keys</td><td>Saturator — Soft Sine</td><td class="mx-mono">Drive 10–15% · Dry/Wet 30%</td><td class="mx-why">Subtle tape-like warmth.</td></tr><tr><td class="mx-el">Lead Vocal</td><td>Saturator — Soft Sine</td><td class="mx-mono">Drive 10–20% · Dry/Wet 30–50%</td><td class="mx-why">'Tape' character; warmer, sits better.</td></tr><tr><td class="mx-el">Plucks / Arps</td><td>Redux — subtle</td><td class="mx-mono">Bit 22–24 · Dry/Wet 20–30%</td><td class="mx-why">Harmonic density and grit without changing character.</td></tr><tr><td class="mx-el">DRUMS Bus</td><td>Saturator — Analog Clip</td><td class="mx-mono">Drive 5–10% · Dry/Wet 30–40%</td><td class="mx-why">Glues the kit into one cohesive sound.</td></tr><tr><td class="mx-el">MELODY Bus</td><td>Dynamic Tube — Tube A</td><td class="mx-mono">Drive 10–15% · Bias low</td><td class="mx-why">Warm glue across the melody group.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 05 WIDTH -->
+    <section id="width" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">05</span>
+          <div>
+            <p class="section-label">Stage 05 · High Impact</p>
+            <h2 class="mx-stage__title">Width &amp; <span>Depth.</span></h2>
+            <p class="mx-stage__purpose">Place every element in a 3D soundfield. Two elements sharing a frequency stop competing when one is centre and one is wide.</p>
+          </div>
+        </div>
+        <div class="mx-chips">
+          <span class="mx-chip">Devices: <b>Utility · Auto Pan · EQ Eight M/S</b></span>
+          <span class="mx-chip mx-chip--target">Kick / bass / lead vocal = mono</span>
+        </div>
+        <div class="mx-callout mx-callout--warn">
+          <ion-icon name="warning-outline" aria-hidden="true"></ion-icon>
+          <div><strong>Absolute rule:</strong> anything below <strong>150 Hz</strong> (kick, bass, 808) must be <strong>MONO</strong> via Utility. Low frequencies are omnidirectional — widening them causes phase cancellation on mono systems (clubs, phones, cars).</div>
+        </div>
+        <div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Stock device</th><th>Setting</th><th>Field</th><th>Why</th></tr></thead><tbody><tr><td class="mx-el">Kick Drum</td><td>Utility</td><td><span class="mx-mono">Width 0% (MONO)</span></td><td><span class="mx-act mx-cut">MONO</span></td><td class="mx-why">Phase cancellation on any mono system (club, phone, car).</td></tr><tr><td class="mx-el">Snare</td><td>Utility</td><td><span class="mx-mono">Width 0% (MONO)</span></td><td><span class="mx-act mx-cut">MONO</span></td><td class="mx-why">Rhythmic anchor — centre = solid; wide = unstable groove.</td></tr><tr><td class="mx-el">Bass (all)</td><td>Utility</td><td><span class="mx-mono">Width 0% (MONO)</span></td><td><span class="mx-act mx-cut">MONO</span></td><td class="mx-why">Low frequencies are omnidirectional — widening causes phase issues.</td></tr><tr><td class="mx-el">Lead Vocal</td><td>Utility</td><td><span class="mx-mono">Width 0% (MONO)</span></td><td><span class="mx-act mx-cut">MONO</span></td><td class="mx-why">Most important element — centre = maximum focus.</td></tr><tr><td class="mx-el">Hi-Hat / Cymbal</td><td>Auto Pan — LFO Width</td><td><span class="mx-mono">Rate 0.1–0.3 Hz · Amount 20–40%</span></td><td><span class="mx-act mx-boost">WIDE</span></td><td class="mx-why">Slow LFO = subtle stereo movement; feels like a real room.</td></tr><tr><td class="mx-el">Percussion (support)</td><td>Pan knob</td><td><span class="mx-mono">20–40% L or R</span></td><td><span class="mx-act mx-boost">WIDE</span></td><td class="mx-why">Spread perc to free the centre for leads.</td></tr><tr><td class="mx-el">Clap</td><td>Utility</td><td><span class="mx-mono">Width 110–120%</span></td><td><span class="mx-act mx-boost">WIDE</span></td><td class="mx-why">Can be slightly wide (less rhythmically critical than snare).</td></tr><tr><td class="mx-el">Pad / Atmosphere</td><td>EQ Eight (M/S)</td><td><span class="mx-mono">Boost Side &gt;2kHz +2–3dB · HP Side @200Hz</span></td><td><span class="mx-act mx-boost">WIDE</span></td><td class="mx-why">Phase-safe widening; HP the side to keep bass centred.</td></tr><tr><td class="mx-el">Strings / Ensemble</td><td>Utility + EQ Eight M/S</td><td><span class="mx-mono">Width 120–140% · HP Side @150Hz</span></td><td><span class="mx-act mx-boost">WIDE</span></td><td class="mx-why">Orchestral, immersive — always HP the side channel.</td></tr><tr><td class="mx-el">Lead Synth</td><td>Utility</td><td><span class="mx-mono">Width 0–20% (near-centre)</span></td><td><span class="mx-act mx-boost">NEAR</span></td><td class="mx-why">Slight width while keeping impact and presence.</td></tr><tr><td class="mx-el">Backing Vocals</td><td>Utility</td><td><span class="mx-mono">Width 110–130% (or pan L/R)</span></td><td><span class="mx-act mx-boost">WIDE</span></td><td class="mx-why">Wide BVs make the lead feel more centred.</td></tr><tr><td class="mx-el">Plucks / Arps</td><td>Utility</td><td><span class="mx-mono">Width 100–120%</span></td><td><span class="mx-act mx-boost">WIDE</span></td><td class="mx-why">More energetic and spacious when slightly widened.</td></tr><tr><td class="mx-el">MELODY Bus</td><td>EQ Eight (M/S)</td><td><span class="mx-mono">Boost Side +2dB &gt;1kHz · HP Side @200Hz</span></td><td><span class="mx-act mx-boost">WIDE</span></td><td class="mx-why">Bus-level width — more efficient than per-track.</td></tr><tr><td class="mx-el">FX / TEXTURE Bus</td><td>Utility</td><td><span class="mx-mono">Width 130–150%</span></td><td><span class="mx-act mx-boost">WIDE</span></td><td class="mx-why">Background — wide so it sits around the mix, not in it.</td></tr></tbody></table></div>
+        <h3 class="mx-fam">Quick Panning Map</h3>
+        <div class="mx-panwrap"><div class="mx-pan"><span class="mx-pan__el">808 · Bass · Sub</span><span class="mx-pan__pos">Center (0)</span></div><div class="mx-pan"><span class="mx-pan__el">Kick</span><span class="mx-pan__pos">Center (0)</span></div><div class="mx-pan"><span class="mx-pan__el">Snare</span><span class="mx-pan__pos">Center (0)</span></div><div class="mx-pan"><span class="mx-pan__el">Lead vocal · Hook</span><span class="mx-pan__pos">Center (0)</span></div><div class="mx-pan"><span class="mx-pan__el">Hi-Hat 1</span><span class="mx-pan__pos">L30</span></div><div class="mx-pan"><span class="mx-pan__el">Hi-Hat 2</span><span class="mx-pan__pos">R30</span></div><div class="mx-pan"><span class="mx-pan__el">Shaker</span><span class="mx-pan__pos">L15</span></div><div class="mx-pan"><span class="mx-pan__el">Rim</span><span class="mx-pan__pos">R15</span></div><div class="mx-pan"><span class="mx-pan__el">Bass piano</span><span class="mx-pan__pos">Center</span></div><div class="mx-pan"><span class="mx-pan__el">Synth</span><span class="mx-pan__pos">L40</span></div><div class="mx-pan"><span class="mx-pan__el">Chords</span><span class="mx-pan__pos">R40</span></div><div class="mx-pan"><span class="mx-pan__el">Bell / sine accent</span><span class="mx-pan__pos">R25</span></div></div>
+      </div>
+    </section>
+
+    <!-- 06 REVERB -->
+    <section id="reverb" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">06</span>
+          <div>
+            <p class="section-label">Stage 06 · Depth</p>
+            <h2 class="mx-stage__title">Reverb &amp; <span>Delay.</span></h2>
+            <p class="mx-stage__purpose">Add perceived depth and distance. Elements at different reverb levels sit at different distances — foreground, midground, background. <strong>Always send to Return tracks, never inserts</strong> — one shared room keeps the mix coherent.</p>
+          </div>
+        </div>
+        <div class="mx-chips">
+          <span class="mx-chip">Devices: <b>Reverb (Return A) · Echo (Return B)</b></span>
+          <span class="mx-chip mx-chip--target">Front-to-back depth</span>
+        </div>
+        <div class="mx-callout mx-callout--info">
+          <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
+          <div><strong>EQ the return itself:</strong> high-pass at 200 Hz to keep sub out of the tail, low-pass at 8 kHz to keep tails dark and warm. Standard professional practice.</div>
+        </div>
+        <h3 class="mx-fam">Return Track Setup — build these first</h3>
+        <div class="mx-returns"><div class="mx-return"><div class="mx-return__name">Return A — Main Reverb</div><div class="mx-return__dev">Ableton Reverb</div><div class="mx-return__set">Decay 1.2–2.5s · Pre-delay 15–30ms · Diffusion 80% · Damp &gt;6kHz</div><div class="mx-return__eq">Add EQ Eight: HP 200Hz + LP 8kHz</div><div class="mx-return__why">Pre-delay preserves the transient; return EQ keeps tails dark and warm.</div></div><div class="mx-return"><div class="mx-return__name">Return B — Short Room</div><div class="mx-return__dev">Ableton Reverb</div><div class="mx-return__set">Decay 0.3–0.8s · Pre-delay 5–10ms · Diffusion 60%</div><div class="mx-return__eq">Add EQ Eight: HP 300Hz</div><div class="mx-return__why">Short room for drums — cohesion without washing them out.</div></div><div class="mx-return"><div class="mx-return__name">Return C — Delay</div><div class="mx-return__dev">Echo (stock)</div><div class="mx-return__set">Sync 1/8 dotted or 1/4 · Feedback 20–35%</div><div class="mx-return__eq">Add EQ Eight: HP 400Hz + LP 6kHz</div><div class="mx-return__why">BPM-synced repeats stay musical; EQ keeps them thin and behind.</div></div></div>
+        <h3 class="mx-fam">Send Amounts — how much of each element goes to each return</h3>
+        <div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Element</th><th>Return</th><th>Send</th><th>Why</th></tr></thead><tbody><tr><td class="mx-el">Kick Drum</td><td>Return A</td><td><span class="mx-mono">3–8%</span></td><td class="mx-why">Just a taste for room glue — more = muddy kick.</td></tr><tr><td class="mx-el">Kick Drum</td><td>Return B</td><td><span class="mx-mono">5–15%</span></td><td class="mx-why">Natural room without washing out the punch.</td></tr><tr><td class="mx-el">Snare</td><td>Return A</td><td><span class="mx-mono">15–25%</span></td><td class="mx-why">Snare lives in reverb — the backbeat benefits from the tail.</td></tr><tr><td class="mx-el">Snare</td><td>Return B</td><td><span class="mx-mono">20–30%</span></td><td class="mx-why">'Studio' character and cohesion with the kick.</td></tr><tr><td class="mx-el">Clap</td><td>Return A</td><td><span class="mx-mono">20–35%</span></td><td class="mx-why">Often used as texture — can take more than a snare.</td></tr><tr><td class="mx-el">Hi-Hat</td><td>Return A</td><td><span class="mx-mono">5–15%</span></td><td class="mx-why">A hint of room — too much smears the rhythm.</td></tr><tr><td class="mx-el">Percussion</td><td>Return A</td><td><span class="mx-mono">10–20%</span></td><td class="mx-why">Shared reverb puts all perc in the same room.</td></tr><tr><td class="mx-el">808 / Bass</td><td>Return A</td><td><span class="mx-mono">0% — NEVER</span></td><td class="mx-why">Reverb on lows = phase issues and muddy sub.</td></tr><tr><td class="mx-el">808 / Bass</td><td>Return C</td><td><span class="mx-mono">0% — NEVER</span></td><td class="mx-why">Delay echoes fight the groove and destabilise the low end.</td></tr><tr><td class="mx-el">Lead Synth</td><td>Return A</td><td><span class="mx-mono">10–20%</span></td><td class="mx-why">Pushes the lead in without losing forwardness.</td></tr><tr><td class="mx-el">Pad / Atmosphere</td><td>Return A</td><td><span class="mx-mono">30–50%</span></td><td class="mx-why">Pads live in reverb — huge and immersive.</td></tr><tr><td class="mx-el">Strings / Ensemble</td><td>Return A</td><td><span class="mx-mono">25–45%</span></td><td class="mx-why">Needs significant reverb to sound natural and large.</td></tr><tr><td class="mx-el">Piano / Keys</td><td>Return A</td><td><span class="mx-mono">15–25%</span></td><td class="mx-why">Enough to sit in a room, not suspended in digital air.</td></tr><tr><td class="mx-el">Plucks / Arps</td><td>Return C</td><td><span class="mx-mono">15–25%</span></td><td class="mx-why">Rhythmic delay adds musical movement on the BPM.</td></tr><tr><td class="mx-el">Lead Vocal</td><td>Return A</td><td><span class="mx-mono">10–20%</span></td><td class="mx-why">Less than instruments — keeps it forward and present.</td></tr><tr><td class="mx-el">Lead Vocal</td><td>Return C</td><td><span class="mx-mono">15–25%</span></td><td class="mx-why">Delay adds depth and size without pushing it back.</td></tr><tr><td class="mx-el">Backing Vocals</td><td>Return A</td><td><span class="mx-mono">25–40%</span></td><td class="mx-why">More than the lead — pushes BVs back in depth.</td></tr><tr><td class="mx-el">Ad-Lib / FX</td><td>Return A</td><td><span class="mx-mono">30–50%</span></td><td class="mx-why">Texture, not focal point — can be heavily reverbed.</td></tr></tbody></table></div>
+        <h3 class="mx-fam">Depth Layering — reverb = front-to-back distance</h3>
+        <div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Layer</th><th>Setting</th><th>Why</th></tr></thead><tbody><tr><td class="mx-el">FOREGROUND (dry / close)</td><td><span class="mx-mono">Reverb send 0–5%</span></td><td class="mx-why">Kick, bass, lead vocal. No reverb = closest, most impact.</td></tr><tr><td class="mx-el">MIDGROUND (slightly wet)</td><td><span class="mx-mono">Reverb send 10–25%</span></td><td class="mx-why">Snare, lead synth, piano. Present but not dry.</td></tr><tr><td class="mx-el">BACKGROUND (wet)</td><td><span class="mx-mono">Reverb send 30–60%</span></td><td class="mx-why">Pads, strings, BVs. Pushed back — 'behind the music'.</td></tr><tr><td class="mx-el">FAR BACKGROUND (ambient)</td><td><span class="mx-mono">Send 60–100% · Decay 3–5s</span></td><td class="mx-why">FX, textures, atmosphere. Washed in reverb — creates scale.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 07 AUTOMATION -->
+    <section id="auto" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">07</span>
+          <div>
+            <p class="section-label">Stage 07 · Arrangement</p>
+            <h2 class="mx-stage__title">Automation.</h2>
+            <p class="mx-stage__purpose">Make the mix breathe and tell a story. A static mix sounds flat — energy should build into choruses, pull back in verses, swell in outros. <strong>Automation is the difference between a mix and a performance.</strong></p>
+          </div>
+        </div>
+        <div class="mx-chips"><span class="mx-chip">Device: <b>Ableton automation lanes</b></span><span class="mx-chip mx-chip--target">Chorus &gt; verse · outro washes</span></div>
+        <div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Automate</th><th>Where</th><th>How</th><th>Why</th></tr></thead><tbody><tr><td class="mx-el">Volume</td><td>Individual tracks</td><td class="mx-why">Press A, draw breakpoints, use curved segments (right-click → curve).</td><td class="mx-why">Louder into the chorus, quieter in the verse — an energy arc across the song.</td></tr><tr><td class="mx-el">EQ Eight filter cutoff</td><td>Melody / Synth bus</td><td class="mx-why">Automate HP or LP cutoff — closed in the intro, open by the chorus.</td><td class="mx-why">The classic frequency-sweep transition. Builds tension into the chorus.</td></tr><tr><td class="mx-el">Send levels</td><td>Individual tracks</td><td class="mx-why">Automate Send A/B; increase reverb toward the outro.</td><td class="mx-why">More reverb = more distance — perfect for outros and breakdowns.</td></tr><tr><td class="mx-el">Utility width</td><td>Wide instruments</td><td class="mx-why">Automate Width 100% → 150% into the chorus.</td><td class="mx-why">The stereo image widens as the chorus hits — energy with no level change.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 08 BUS -->
+    <section id="bus" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">08</span>
+          <div>
+            <p class="section-label">Stage 08 · Glue</p>
+            <h2 class="mx-stage__title">Bus &amp; Group <span>Processing.</span></h2>
+            <p class="mx-stage__purpose">Glue each group so its elements sound like <strong>one cohesive instrument</strong>, not separate tracks. Bus compression catches inter-element dynamics that individual compression can't. Insert in this order on each group bus.</p>
+          </div>
+        </div>
+        <div class="mx-chips"><span class="mx-chip">Devices: <b>Glue · EQ Eight · Saturator · Limiter</b></span><span class="mx-chip mx-chip--target">Each group breathes as one</span></div>
+        <div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Device</th><th>Where</th><th>Settings</th><th>Why</th></tr></thead><tbody><tr><td class="mx-el">EQ Eight</td><td>Every group bus</td><td><span class="mx-mono">Group-level cuts &amp; boosts (see the EQ section).</span></td><td class="mx-why">Final frequency shaping for the group; catches what track EQ missed.</td></tr><tr><td class="mx-el">Glue Compressor</td><td>Drums · Vocal · Melody bus</td><td><span class="mx-mono">Ratio 2:1 · Attack Auto · Release Auto · GR 2–4 dB</span></td><td class="mx-why">SSL-style glue — the group breathes as one.</td></tr><tr><td class="mx-el">Saturator</td><td>Drums · Melody bus</td><td><span class="mx-mono">Drive 5–15% · Dry/Wet 30–40%</span></td><td class="mx-why">Analog glue and cohesion without losing character.</td></tr><tr><td class="mx-el">Limiter (safety)</td><td>Bass bus only</td><td><span class="mx-mono">Ceiling -3 dB</span></td><td class="mx-why">Catches peaks that survived track compression. Not for loudness.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 09 MASTER -->
+    <section id="master" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">09</span>
+          <div>
+            <p class="section-label">Stage 09 · Loudness</p>
+            <h2 class="mx-stage__title">Master <span>Chain.</span></h2>
+            <p class="mx-stage__purpose">Final loudness and polish — <strong>only after the mix is fully balanced.</strong> The master chain affects everything at once. The Limiter is a safety net, not a loudness tool. Insert in this exact order on the Master track.</p>
+          </div>
+        </div>
+        <div class="mx-chips"><span class="mx-chip">Order: <b>EQ Eight → Multiband → Spectrum → Limiter</b></span><span class="mx-chip mx-chip--target">-14 to -9 LUFS · True Peak ≤ -1</span></div>
+        <div class="mx-step"><div class="mx-step__n">1</div><div class="mx-step__body"><div class="mx-step__title">Spectrum <span class="mx-step__loc">Slot 1 (top, always on)</span></div><div class="mx-step__set mx-mono">Default. Never bypass — keep visible the whole mix.</div><div class="mx-step__why">Permanent visual frequency monitor.</div></div></div><div class="mx-step"><div class="mx-step__n">2</div><div class="mx-step__body"><div class="mx-step__title">EQ Eight <span class="mx-step__loc">Slot 2</span></div><div class="mx-step__set mx-mono">HP @20Hz · Bell cut 250–300Hz (-1.5dB) · Low shelf +1.5dB @40Hz · High shelf +1dB @12kHz</div><div class="mx-step__why">Final balance of the full mix — all moves ≤ 2 dB. You're steering, not carving.</div></div></div><div class="mx-step"><div class="mx-step__n">3</div><div class="mx-step__body"><div class="mx-step__title">Multiband Dynamics <span class="mx-step__loc">Slot 3</span></div><div class="mx-step__set mx-mono">All bands: Ratio 1.5:1 · Attack 30ms · Release 150ms · GR 2–3 dB max per band</div><div class="mx-step__why">Gentle multiband glue; lifts buried frequencies. Transparent at low settings.</div></div></div><div class="mx-step"><div class="mx-step__n">4</div><div class="mx-step__body"><div class="mx-step__title">Loudness Meter <span class="mx-step__loc">Slot 4</span></div><div class="mx-step__set mx-mono">Display Integrated LUFS · Target per genre</div><div class="mx-step__why">Your loudness reference — match the reference track's LUFS before A/B.</div></div></div><div class="mx-step"><div class="mx-step__n">5</div><div class="mx-step__body"><div class="mx-step__title">Limiter <span class="mx-step__loc">LAST slot (always last)</span></div><div class="mx-step__set mx-mono">Ceiling -1.0 dB · True Peak ON · Raise input until LUFS target is met</div><div class="mx-step__why">FINAL GATE. Nothing above -1 dBTP leaves. Show 2–4 dB GR max — more = fix the mix.</div></div></div>
+        <h3 class="mx-fam">LUFS Targets by Genre</h3>
+        <div class="mx-tablewrap"><table class="mx-table"><thead><tr><th>Genre</th><th>Target LUFS</th><th>True Peak</th><th>Notes</th></tr></thead><tbody><tr><td class="mx-el">Streaming (pop / hip-hop)</td><td><span class="mx-mono mx-gold">-14 to -9 LUFS</span></td><td><span class="mx-mono">-1 dBTP</span></td><td class="mx-why">Spotify normalises to -14. Aim -9 to -12 for competitive loudness.</td></tr><tr><td class="mx-el">Trap / Rap / Bass</td><td><span class="mx-mono mx-gold">-9 to -7 LUFS</span></td><td><span class="mx-mono">-1 dBTP</span></td><td class="mx-why">Louder masters; still respect the True Peak limit.</td></tr><tr><td class="mx-el">Electronic / Dance / Club</td><td><span class="mx-mono mx-gold">-8 to -6 LUFS</span></td><td><span class="mx-mono">-1 dBTP</span></td><td class="mx-why">Club systems are loud — loud masters translate best.</td></tr><tr><td class="mx-el">Lo-fi / Chillhop / Ambient</td><td><span class="mx-mono mx-gold">-16 to -14 LUFS</span></td><td><span class="mx-mono">-1 dBTP</span></td><td class="mx-why">Quieter and more dynamic — headroom is the aesthetic.</td></tr><tr><td class="mx-el">Film / Sync / Broadcast</td><td><span class="mx-mono mx-gold">-24 LUFS</span></td><td><span class="mx-mono">-2 dBTP</span></td><td class="mx-why">Strict broadcast standard — very different from streaming.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 10 QC -->
+    <section id="qc" class="mx-stage">
+      <div class="mx-stage__inner">
+        <div class="mx-stage__head">
+          <span class="mx-stage__num">10</span>
+          <div>
+            <p class="section-label">Stage 10 · Quality Gate</p>
+            <h2 class="mx-stage__title">Reference &amp; <span>QC.</span></h2>
+            <p class="mx-stage__purpose">Your ears adapt after hours — you stop hearing what's wrong. A professional reference track at <strong>matched loudness</strong> reveals imbalances instantly. The final step before export.</p>
+          </div>
+        </div>
+        <div class="mx-chips"><span class="mx-chip">Devices: <b>Spectrum · Loudness Meter · Utility</b></span><span class="mx-chip mx-chip--target">Translates everywhere · ready to export</span></div>
+        <ul class="mx-qc"><li>Master peaks at -1 dBTP or below (Limiter True Peak ceiling enabled).</li><li>LUFS Integrated hits your genre target (Loudness Meter on master).</li><li>No clipping on any individual track at the loudest section.</li><li>Limiter GR is 2–4 dB max — if more, fix the mix level, not the limiter.</li><li>Translates on phone speaker — if bass vanishes, it's too sub-heavy (check mono via Utility).</li><li>Translates on earbuds — if the highs are painful, pull back the high shelf or hats.</li><li>Reference track compared at MATCHED LUFS (Utility gain on the reference).</li><li>Spectrum check: no severe frequency imbalance vs the reference.</li><li>Automation checked: chorus louder than verse, outro washes, no glitches.</li><li>All buses verified: no clipping on drum, bass, vocal, or master.</li><li>Export: WAV · 24-bit · 44.1 kHz · NEVER export the master as MP3.</li></ul>
+        <div class="mx-callout mx-callout--info" style="margin-top:1.6rem;">
+          <ion-icon name="musical-notes-outline" aria-hidden="true"></ion-icon>
+          <div>Theory side of the craft? Pair this with the <a href="music-theory.html" style="color:var(--gold);">Music Theory Toolkit</a>. More toolkits on the <a href="/playlab.html" style="color:var(--gold);">PlayLab hub</a>.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mx-foot">
+    <p>Whyasmek PlayLab · Mixing (Stock Ableton) · <a href="/index.html">whyasmek.digital</a></p>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script>
+    // cursor
+    const cursor = document.getElementById('cursor'), ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+    (function loop(){ cursor.style.left=mx+'px'; cursor.style.top=my+'px'; rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a, .mx-qc li, .mx-pan, .mx-return').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+    // smooth scroll for jump links
+    document.querySelectorAll('.mx-jump').forEach(a => a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
+    }));
+    // scrollspy
+    const links = Array.from(document.querySelectorAll('.mx-jump'));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+        }
+      });
+    }, { rootMargin: '-110px 0px -70% 0px', threshold: 0 });
+    document.querySelectorAll('.mx-stage').forEach(s => spy.observe(s));
+  </script>
+
+</body>
+</html>

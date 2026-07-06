@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="description" content="Whyasmek Toolkit framework starter template — copy this to build a new tabbed guide.">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Whyasmek">
+  <meta property="og:title" content="Toolkit Template — Whyasmek">
+  <meta property="og:description" content="Whyasmek Toolkit framework starter template — copy this to build a new tabbed guide.">
+  <meta property="og:url" content="https://whyasmek.digital/playlab/_playlab-template.html">
+  <meta property="og:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Toolkit Template — Whyasmek">
+  <meta name="twitter:description" content="Whyasmek Toolkit framework starter template — copy this to build a new tabbed guide.">
+  <meta name="twitter:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+<meta name="theme-color" content="#e8c420">
+<title>Toolkit Template — Whyasmek</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-47FCM78ST4');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/toolkit.css">
+</head>
+<body>
+<a href="#intro" class="tk-skip">Skip to content</a>
+
+<!-- GLOBAL HEADER -->
+<header class="tk-header">
+  <a href="/index.html" class="tk-logo" aria-label="Whyasmek Home">
+    <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+    <span>WHY<span style="color:#e8c420;">A</span>SME<span style="color:#c42038;">K</span></span>
+  </a>
+  <nav class="tk-globalnav" aria-label="Site navigation">
+    <a href="/index.html">Home</a>
+    <a href="/playlab.html">PlayLab</a>
+    <a href="/music.html" class="is-current">Music</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/resources.html">Resources</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<header class="tk-hero">
+  <div class="tk-hero__mesh"></div><div class="tk-hero__scan"></div>
+  <div class="tk-hero__inner">
+    <span class="tk-kicker">Toolkit · Template</span>
+    <h1 class="tk-hero__title">Toolkit <span class="hl">Template.</span></h1>
+    <p class="tk-hero__lead">A working skeleton of the Whyasmek toolkit framework — <strong>tabbed sections, a sound engine,
+      a live keyboard, and standard components.</strong> Copy this file to start a new guide.</p>
+    <div class="tk-hero__meta">
+      <span class="tk-chip-meta"><ion-icon name="albums-outline"></ion-icon> Tabbed sections</span>
+      <span class="tk-chip-meta"><ion-icon name="musical-notes-outline"></ion-icon> Sound engine</span>
+      <span class="tk-chip-meta"><ion-icon name="hand-left-outline"></ion-icon> Click to play</span>
+    </div>
+  </div>
+</header>
+
+<!-- TAB NAV (framework fills this) -->
+<main id="main">
+<div id="tk-tabs"></div>
+
+<!-- ════ PANEL: Intro ════ -->
+<section class="tk-panel" id="intro" data-cat="basics" data-label="Start Here">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">01</span>
+      <div><h2 class="tk-sec-title">Start Here</h2>
+      <p class="tk-sec-intro">Every section is its own tab. Use the bar above (or the <strong>Prev/Next</strong> buttons below)
+        to move around. Click any <strong>play</strong> chip and the docked keyboard lights up.</p></div>
+    </div>
+    <div class="tk-grid tk-reveal">
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="grid-outline"></ion-icon>
+        <h3 class="tk-card__title">Tabbed</h3><p class="tk-card__body">One section visible at a time. The URL updates, Back/Forward work, and your last tab is remembered.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="color-palette-outline"></ion-icon>
+        <h3 class="tk-card__title">On-brand</h3><p class="tk-card__body">Gold/crimson/bone, Bebas + Syne + Space Mono. Functional colours only with a legend.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="musical-note-outline"></ion-icon>
+        <h3 class="tk-card__title">Interactive</h3><p class="tk-card__body">A shared sound engine + docked keyboard any lab can drive via <code>data-play</code>.</p></div>
+    </div>
+    <div class="tk-lab tk-reveal" style="margin-top:2px;">
+      <div class="tk-lab__bar"><span class="tk-lab__label"><span class="dot"></span> Interactive · Try it</span></div>
+      <div class="tk-opts">
+        <button class="tk-play" data-play="note" data-notes="C" data-oct="4"><ion-icon name="play"></ion-icon> One note</button>
+        <button class="tk-play" data-play="chord" data-notes="C E G" data-oct="4"><ion-icon name="play"></ion-icon> C major</button>
+        <button class="tk-play" data-play="chord" data-notes="A C E" data-oct="4"><ion-icon name="play"></ion-icon> A minor</button>
+        <button class="tk-play" data-play="seq" data-notes="C D E F G A B C" data-oct="4"><ion-icon name="play"></ion-icon> C major scale</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PANEL: Notes (table demo) ════ -->
+<section class="tk-panel" id="notes" data-cat="basics" data-label="Reference Table">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">02</span>
+      <div><h2 class="tk-sec-title">Reference Table</h2>
+      <p class="tk-sec-intro">Tables use <code>table.tk-table</code> with the notes column marked <code>td.tk-note</code> —
+        the framework moves it to a full-width row beneath each data row, and stacks to cards on phones.</p></div>
+    </div>
+    <table class="tk-table tk-reveal">
+      <thead><tr><th>Chord</th><th>Notes</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C major</strong></td><td class="num">C E G</td><td class="tk-note">Bright, resolved — the "home" chord in C.</td></tr>
+        <tr><td><strong>A minor</strong></td><td class="num">A C E</td><td class="tk-note">Relative minor of C — same notes, darker centre.</td></tr>
+        <tr><td><strong>G7</strong></td><td class="num">G B D F</td><td class="tk-note">Dominant — pulls strongly back to C.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════ PANEL: Lab (in second category) ════ -->
+<section class="tk-panel" id="lab" data-cat="tools" data-label="Chord Lab">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">03</span>
+      <div><h2 class="tk-sec-title">Chord Lab</h2>
+      <p class="tk-sec-intro">Chord chips share one look everywhere (large hit area). Colour = quality, with a legend.</p></div>
+    </div>
+    <div class="tk-legend tk-reveal">
+      <span><i style="background:var(--fn-1)"></i> Major</span>
+      <span><i style="background:var(--fn-2)"></i> Minor</span>
+      <span><i style="background:var(--fn-5)"></i> Dominant</span>
+    </div>
+    <div class="tk-lab tk-reveal">
+      <div class="tk-lab__bar"><span class="tk-lab__label"><span class="dot"></span> Interactive · Chords</span></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div class="tk-chord q1" data-play="chord" data-notes="C E G" data-oct="4"><span class="deg">I</span><span class="name">C</span><span class="notes">C E G</span></div>
+        <div class="tk-chord q2" data-play="chord" data-notes="D F A" data-oct="4"><span class="deg">ii</span><span class="name">Dm</span><span class="notes">D F A</span></div>
+        <div class="tk-chord q2" data-play="chord" data-notes="A C E" data-oct="4"><span class="deg">vi</span><span class="name">Am</span><span class="notes">A C E</span></div>
+        <div class="tk-chord q5" data-play="chord" data-notes="G B D F" data-oct="4"><span class="deg">V7</span><span class="name">G7</span><span class="notes">G B D F</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+</main>
+<footer class="tk-footer">
+  <p>Whyasmek · Play. Laugh. Repeat. · <a href="/index.html">whyasmek.digital</a></p>
+</footer>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script>
+window.TOOLKIT_CONFIG = {
+  categories: [ { id:'basics', label:'Basics' }, { id:'tools', label:'Tools' } ],
+  start: 'intro',
+  dock: { type:'keyboard', range:[48,84] }   /* C3 – C6 */
+};
+</script>
+<script src="/js/toolkit.js" defer></script>
+</body>
+</html>

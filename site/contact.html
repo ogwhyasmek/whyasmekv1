@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with Whyasmek — commission design work, drop a message, or find me on every platform.">
+  <meta property="og:title" content="Contact — Whyasmek">
+  <meta property="og:url" content="https://whyasmek.digital/contact.html">
+  <meta name="theme-color" content="#e8c420">
+  <title>Contact — Whyasmek</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-47FCM78ST4');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+
+
+    /* ── SPLIT HERO — full viewport, two panels ── */
+    .contact-hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--header-h);
+    }
+
+    /* Left panel — dark, text-heavy */
+    .hero-left {
+      background: var(--void);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(3rem,6vw,6rem) clamp(1.5rem,5vw,4rem);
+      position: relative; z-index: 2;
+    }
+
+    /* Animated diagonal grid lines on left */
+    .hero-left::before {
+      content: ''; position: absolute; inset: -50%;
+      background-image: repeating-linear-gradient(
+        -45deg, transparent, transparent 60px,
+        rgba(232,196,32,0.02) 60px, rgba(232,196,32,0.02) 61px
+      );
+      animation: gridDrift 22s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes gridDrift { from{ transform:translate(0,0); } to{ transform:translate(61px,61px); } }
+
+    /* Gold top rule */
+    .hero-left::after {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--crimson), transparent);
+    }
+
+    .hero-left__content { position: relative; z-index: 1; }
+
+    /* Giant eyebrow number */
+    .hero-left__num {
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 18vw, 16rem);
+      line-height: 0.85; letter-spacing: 0.02em;
+      color: transparent; -webkit-text-stroke: 1px var(--border-bright);
+      user-select: none; pointer-events: none;
+      position: absolute; top: -0.1em; right: -0.1em;
+      z-index: 0;
+      transition: -webkit-text-stroke-color 0.5s;
+    }
+
+    .hero-left__inner { position: relative; z-index: 1; }
+
+    .hero-left__title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: 0.88; letter-spacing: 0.02em; color: var(--bone);
+      margin-bottom: 1.8rem;
+    }
+    .hero-left__title span { color: var(--gold); display: block; }
+
+    .hero-left__intro {
+      font-family: var(--font-ui);
+      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+      color: var(--text-secondary); line-height: 1.85; max-width: 420px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-left__intro strong { color: var(--bone); }
+
+    /* Quick platform pills */
+    .quick-platforms {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem;
+    }
+    .quick-platform {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-muted); background: var(--surface-1);
+      border: 1px solid var(--border); padding: 6px 12px;
+      text-decoration: none; transition: all 0.2s var(--ease); border-radius: 2px;
+    }
+    .quick-platform ion-icon { font-size: 0.9rem; transition: color 0.2s; }
+    .quick-platform:hover { color: var(--gold); border-color: var(--gold-dim); background: var(--surface-2); }
+    .quick-platform:hover ion-icon { color: var(--gold); }
+
+    /* Right panel — form */
+    .hero-right {
+      background: var(--surface-1);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(3rem,6vw,6rem) clamp(1.5rem,5vw,4rem);
+      position: relative; border-left: 1px solid var(--border);
+    }
+    .hero-right::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, var(--gold), var(--crimson), transparent);
+    }
+
+    /* ── FORM ── */
+    .contact-form { display: flex; flex-direction: column; gap: 0; }
+
+    .form-header { margin-bottom: 2.5rem; }
+    .form-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      letter-spacing: 0.03em; color: var(--bone); line-height: 1;
+    }
+    .form-header h2 span { color: var(--gold); }
+    .form-header p { font-family: var(--font-ui); font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.6; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2px; }
+
+    .field {
+      display: flex; flex-direction: column;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.2rem 1.4rem; gap: 0.5rem;
+      transition: border-color 0.2s var(--ease), background 0.2s;
+      position: relative;
+    }
+    .field:focus-within { border-color: var(--gold-dim); background: var(--surface-3); }
+    /* Gold bottom line on focus */
+    .field::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px;
+      background: var(--gold); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+    .field:focus-within::after { transform: scaleX(1); }
+
+    .field label {
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .field:focus-within label { color: var(--gold); }
+
+    .field input,
+    .field textarea,
+    .field select {
+      background: transparent; border: none; outline: none;
+      font-family: var(--font-ui); font-size: 0.96rem;
+      color: var(--text-primary); width: 100%;
+      padding: 0; resize: none; caret-color: var(--gold);
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--text-muted); font-size: 0.9rem; }
+    .field select option { background: var(--surface-2); color: var(--bone); }
+
+    .field--full { grid-column: 1 / -1; }
+    .field--message textarea { min-height: 120px; }
+
+    .form-submit { margin-top: 2px; }
+    .form-submit .btn-gold {
+      width: 100%; justify-content: center;
+      font-size: 0.72rem; padding: 16px 24px;
+    }
+
+    .form-note {
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted); text-align: center; margin-top: 1rem;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none; flex-direction: column; align-items: center;
+      gap: 1.2rem; text-align: center; padding: 3rem 2rem;
+    }
+    .form-success__icon {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(232,196,32,0.1); border: 1px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; color: var(--gold);
+    }
+    .form-success h3 { font-family: var(--font-display); font-size: 2rem; color: var(--bone); letter-spacing: 0.03em; }
+    .form-success p { font-family: var(--font-ui); font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; max-width: 300px; }
+
+    /* ── PLATFORMS SECTION ── */
+    .platforms-section {
+      background: var(--void);
+      padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+
+    .platforms-heading { margin-bottom: clamp(2.5rem,5vw,4rem); }
+
+    /* Featured Discord card — spans full width */
+    .discord-featured {
+      display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 2rem;
+      background: var(--surface-1); border: 1px solid var(--border);
+      padding: clamp(2rem,4vw,3rem);
+      margin-bottom: 2px;
+      position: relative; overflow: hidden;
+      text-decoration: none; color: inherit;
+      transition: border-color 0.3s var(--ease);
+    }
+    .discord-featured::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; bottom: 0; width: 4px;
+      background: linear-gradient(to bottom, #5865F2, var(--gold));
+    }
+    .discord-featured::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, #5865F2, var(--gold), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .discord-featured:hover { border-color: var(--border-bright); }
+    .discord-featured:hover::after { transform: scaleX(1); }
+
+    /* Huge decorative Discord icon behind the card */
+    .discord-featured__bg-icon {
+      position: absolute; right: -1rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 12rem; color: rgba(88,101,242,0.04);
+      pointer-events: none; line-height: 1;
+    }
+
+    .discord-icon-wrap {
+      width: 72px; height: 72px;
+      background: rgba(88,101,242,0.12);
+      border: 1px solid rgba(88,101,242,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: #5865F2; flex-shrink: 0;
+      border-radius: 2px; transition: box-shadow 0.3s;
+    }
+    .discord-featured:hover .discord-icon-wrap { box-shadow: 0 0 24px rgba(88,101,242,0.2); }
+
+    .discord-featured__body { position: relative; z-index: 1; }
+    .discord-featured__label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(88,101,242,0.9); margin-bottom: 0.4rem; }
+    .discord-featured__title { font-family: var(--font-display); font-size: clamp(1.8rem,3.5vw,2.8rem); color: var(--bone); letter-spacing: 0.03em; line-height: 1; margin-bottom: 0.6rem; }
+    .discord-featured__desc { font-family: var(--font-ui); font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; max-width: 480px; }
+    .discord-featured__desc strong { color: var(--bone); }
+
+    .discord-featured__cta { flex-shrink: 0; position: relative; z-index: 1; }
+
+    /* Platform grid — 2 per row */
+    .platforms-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+    }
+
+    .platform-card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      padding: 1.8rem 2rem;
+      display: flex; align-items: center; gap: 1.4rem;
+      text-decoration: none; color: inherit;
+      position: relative; overflow: hidden;
+      transition: background 0.25s var(--ease), border-color 0.25s;
+    }
+    .platform-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .platform-card:hover { background: var(--surface-2); border-color: var(--border-bright); }
+    .platform-card:hover::before { transform: scaleX(1); }
+
+    .platform-card__icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 2px;
+      transition: all 0.25s var(--ease);
+    }
+    .platform-card:hover .platform-card__icon { border-color: var(--border-bright); }
+
+    /* Platform-specific accent colors */
+    .platform-card--twitch   .platform-card__icon { color: #9146FF; }
+    .platform-card--youtube  .platform-card__icon { color: #FF0000; }
+    .platform-card--instagram .platform-card__icon { color: #E1306C; }
+    .platform-card--soundcloud .platform-card__icon { color: #FF5500; }
+    .platform-card--tiktok   .platform-card__icon { color: var(--bone); }
+    .platform-card--twitter  .platform-card__icon { color: #1DA1F2; }
+    .platform-card--steam    .platform-card__icon { color: #a0c4e8; }
+    .platform-card--cashapp  .platform-card__icon { color: #00D54B; }
+
+    .platform-card__info { flex: 1; }
+    .platform-card__name { font-family: var(--font-display); font-size: 1.4rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1; transition: color 0.2s; }
+    .platform-card:hover .platform-card__name { color: var(--gold); }
+    .platform-card__sub { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.3rem; }
+
+    .platform-card__arrow { color: var(--border-bright); font-size: 1rem; transition: color 0.2s, transform 0.2s; flex-shrink: 0; }
+    .platform-card:hover .platform-card__arrow { color: var(--gold); transform: translate(3px,-3px); }
+
+    /* ── CASH APP SECTION ── */
+    .cashapp-section {
+      background: var(--surface-1); position: relative; z-index: 2;
+      border-top: 1px solid var(--border);
+    }
+    .cashapp-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+
+    .cashapp-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 380px;
+    }
+
+    .cashapp-left {
+      padding: clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem);
+      display: flex; flex-direction: column; justify-content: center; gap: 1.4rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .cashapp-left h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem,5vw,4.5rem);
+      line-height: 0.9; letter-spacing: 0.02em; color: var(--bone);
+    }
+    .cashapp-left h2 span { color: var(--gold); }
+    .cashapp-left p { font-family: var(--font-ui); font-size: 0.96rem; color: var(--text-secondary); line-height: 1.85; max-width: 420px; }
+    .cashapp-left strong { color: var(--bone); }
+
+    .cashapp-right {
+      background: var(--void);
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem);
+      position: relative; overflow: hidden;
+    }
+    /* Atmospheric glow */
+    .cashapp-right::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(0,213,75,0.06) 0%, transparent 70%);
+    }
+
+    .cashapp-card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      border-top: 4px solid #00D54B;
+      padding: 3rem 2.5rem;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1.2rem; text-decoration: none;
+      width: 100%; max-width: 320px; text-align: center;
+      position: relative; z-index: 1;
+      transition: transform 0.3s var(--ease-bounce), box-shadow 0.3s, border-color 0.3s;
+    }
+    .cashapp-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,213,75,0.08); border-color: rgba(0,213,75,0.3); }
+
+    .cashapp-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: #00D54B;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.8rem; color: #fff; line-height: 1;
+    }
+    .cashapp-handle { font-family: var(--font-display); font-size: 2.4rem; letter-spacing: 0.04em; color: var(--gold); line-height: 1; }
+    .cashapp-sub { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+    .cashapp-btn {
+      display: block; width: 100%;
+      font-family: var(--font-mono); font-size: 0.66rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      background: #00D54B; color: #fff; text-align: center;
+      padding: 13px 0; margin-top: 0.4rem;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      transition: background 0.2s;
+    }
+    .cashapp-card:hover .cashapp-btn { background: #00b840; }
+
+    /* ── ALL PLATFORMS GRID ── */
+    .all-platforms {
+      background: var(--void);
+      padding-block: clamp(3rem,6vw,5rem);
+      position: relative; z-index: 2;
+    }
+    .all-platforms-grid {
+      display: flex; flex-wrap: wrap; gap: 2px;
+      margin-top: 1.5rem;
+    }
+    .platform-pill {
+      flex: 1; min-width: 130px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.4rem 1rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      text-decoration: none; transition: all 0.22s var(--ease);
+    }
+    .platform-pill:hover { background: var(--surface-3); border-color: var(--border-bright); transform: translateY(-3px); }
+    .platform-pill ion-icon { font-size: 1.4rem; color: var(--text-muted); transition: color 0.2s; }
+    .platform-pill:hover ion-icon { color: var(--gold); }
+    .platform-pill span { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s; }
+    .platform-pill:hover span { color: var(--text-secondary); }
+
+    /* ── SECTION RULE ── */
+    .section-rule { height: 1px; background: var(--border); position: relative; overflow: hidden; z-index: 2; }
+    .section-rule::before {
+      content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 60px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      animation: ruleSlide 4s ease-in-out infinite;
+    }
+    @keyframes ruleSlide { 0%,100%{ transform:translateX(0); opacity:1; } 50%{ transform:translateX(140px); opacity:0.6; } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .contact-hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { border-left: none; border-top: 1px solid var(--border); }
+      .hero-right::before { display: none; }
+      .discord-featured { grid-template-columns: auto 1fr; }
+      .discord-featured__cta { display: none; }
+      .cashapp-inner { grid-template-columns: 1fr; }
+      .cashapp-left { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .platforms-grid { grid-template-columns: 1fr; }
+      .discord-featured { grid-template-columns: 1fr; }
+      .discord-icon-wrap { display: none; }
+    }
+
+  </style>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="site-header" data-site-header>
+    <a href="/index.html" class="logo-link" aria-label="Whyasmek Home">
+      <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+      <span class="logo-wordmark">WHY<span class="accent-gold">A</span>SME<span class="accent-red">K</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/index.html"     class="nav-link">Home</a></li>
+        <li><a href="/about.html"     class="nav-link">About</a></li>
+        <li><a href="/gaming.html"    class="nav-link">Gaming</a></li>
+        <li><a href="/music.html"     class="nav-link">Music</a></li>
+        <li><a href="/gallery.html"   class="nav-link">Gallery</a></li>
+        <li><a href="/blog.html"      class="nav-link">Blog</a></li>
+        <li><a href="/resources.html" class="nav-link">Resources</a></li>
+        <li><a href="/contact.html"   class="nav-link" aria-current="page" style="color:var(--gold);">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ════════════════════════════════════════
+         HERO — LEFT: copy + platforms · RIGHT: form
+    ════════════════════════════════════════ -->
+    <section class="contact-hero" aria-labelledby="contact-heading">
+
+      <!-- Left panel -->
+      <div class="hero-left">
+        <div class="hero-left__num" aria-hidden="true">SAY<br>HI.</div>
+        <div class="hero-left__inner">
+
+          <p class="hero-eyebrow fade-in">Contact · Commission · Connect</p>
+
+          <h1 class="hero-left__title fade-in fade-in-delay-1" id="contact-heading">
+            SAY<br>
+            <span>Something.</span>
+          </h1>
+
+          <p class="hero-left__intro fade-in fade-in-delay-2">
+            Not looking for collabs, not selling anything.
+            <strong>Just open to a real conversation.</strong>
+            Commission design work, share a tip, or reach out on whatever platform makes sense for you.
+          </p>
+
+          <!-- Quick jump links to platforms -->
+          <div class="quick-platforms fade-in fade-in-delay-3">
+            <a href="https://discord.gg/8yQym9S" target="_blank" rel="noopener" class="quick-platform" aria-label="Discord">
+              <ion-icon name="logo-discord" aria-hidden="true"></ion-icon> Discord
+            </a>
+            <a href="https://steamcommunity.com/id/whyasmek" target="_blank" rel="noopener" class="quick-platform" aria-label="Steam">
+              <ion-icon name="game-controller-outline" aria-hidden="true"></ion-icon> Steam
+            </a>
+            <a href="https://www.twitch.tv/whyasmek" target="_blank" rel="noopener" class="quick-platform" aria-label="Twitch">
+              <ion-icon name="logo-twitch" aria-hidden="true"></ion-icon> Twitch
+            </a>
+            <a href="https://soundcloud.com/why-asmek" target="_blank" rel="noopener" class="quick-platform" aria-label="SoundCloud">
+              <ion-icon name="musical-notes-outline" aria-hidden="true"></ion-icon> SoundCloud
+            </a>
+            <a href="https://instagram.com/whyasmek/" target="_blank" rel="noopener" class="quick-platform" aria-label="Instagram">
+              <ion-icon name="logo-instagram" aria-hidden="true"></ion-icon> Instagram
+            </a>
+          </div>
+
+          <div class="fade-in fade-in-delay-3" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="#platforms" class="btn btn-ghost" style="font-size:0.65rem;">All Platforms ↓</a>
+            <a href="https://cash.app/$whyasmek" target="_blank" rel="noopener" class="btn btn-gold" style="font-size:0.65rem;">Support — $whyasmek →</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right panel — Contact Form -->
+      <div class="hero-right">
+        <form class="contact-form" id="contactForm" novalidate>
+
+          <div class="form-header">
+            <h2>Send a <span>Message.</span></h2>
+            <p>Fill in what you need. I'll get back when I can — no auto-replies, no bots.</p>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="Your name" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Your last name" autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="field field--full" style="margin-bottom:2px;">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="field field--full" style="margin-bottom:2px;">
+            <label for="subject">What's This About?</label>
+            <select id="subject" name="subject">
+              <option value="" disabled selected>Choose a topic</option>
+              <option value="commission">Commission — Logo / Brand Design</option>
+              <option value="music">Music — Feedback / Collab</option>
+              <option value="gaming">Gaming — Let's Play / Tips</option>
+              <option value="photography">Photography</option>
+              <option value="general">Just Saying Hi</option>
+              <option value="other">Something Else</option>
+            </select>
+          </div>
+
+          <div class="field field--full field--message" style="margin-bottom:2px;">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="What's on your mind? Be specific — generic messages get generic replies." required></textarea>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-gold">
+              Send Message →
+            </button>
+          </div>
+          <p class="form-note">No spam. No auto-replies. Just a person reading it.</p>
+
+        </form>
+
+        <!-- Success state (shown after submit) -->
+        <div class="form-success" id="formSuccess" aria-live="polite">
+          <div class="form-success__icon" aria-hidden="true">
+            <ion-icon name="checkmark-outline"></ion-icon>
+          </div>
+          <h3>Message Sent</h3>
+          <p>Got it. I'll read it and get back to you — no timelines promised, but I do reply.</p>
+          <a href="/index.html" class="btn btn-ghost" style="font-size:0.65rem;">← Back to Home</a>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         PLATFORMS — Discord featured + grid
+    ════════════════════════════════════════ -->
+    <section class="platforms-section" id="platforms" aria-labelledby="platforms-heading">
+      <div class="container">
+
+        <div class="platforms-heading fade-in">
+          <p class="section-label">Find Me</p>
+          <h2 class="t-display-lg" id="platforms-heading">
+            Out There <span class="text-gold">Somewhere.</span>
+          </h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:500px; margin-top:0.8rem;">
+            Not always active everywhere at once — but there's something real on each one.
+          </p>
+        </div>
+
+        <!-- Discord — featured -->
+        <a href="https://discord.gg/8yQym9S" target="_blank" rel="noopener"
+           class="discord-featured fade-in"
+           aria-label="Join the Discord server">
+          <div class="discord-icon-wrap" aria-hidden="true">
+            <ion-icon name="logo-discord"></ion-icon>
+          </div>
+          <div class="discord-featured__body">
+            <p class="discord-featured__label">Best Way to Reach Me</p>
+            <h3 class="discord-featured__title">Discord</h3>
+            <p class="discord-featured__desc">
+              The most direct line. <strong>Join the server</strong> — gaming chat, music feedback, random convos.
+              If you want to actually talk, this is where it happens.
+            </p>
+          </div>
+          <div class="discord-featured__cta">
+            <span class="btn btn-ghost" style="border-color:rgba(88,101,242,0.4); color:#9baaf5; white-space:nowrap;">Join Server →</span>
+          </div>
+          <span class="discord-featured__bg-icon" aria-hidden="true">
+            <ion-icon name="logo-discord"></ion-icon>
+          </span>
+        </a>
+
+        <!-- Platform grid -->
+        <div class="platforms-grid">
+
+          <a href="https://www.twitch.tv/whyasmek" target="_blank" rel="noopener"
+             class="platform-card platform-card--twitch fade-in">
+            <div class="platform-card__icon" aria-hidden="true"><ion-icon name="logo-twitch"></ion-icon></div>
+            <div class="platform-card__info">
+              <p class="platform-card__name">Twitch</p>
+              <p class="platform-card__sub">Live gaming sessions · Follow to get notified</p>
+            </div>
+            <span class="platform-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://www.youtube.com/@whyasmek" target="_blank" rel="noopener"
+             class="platform-card platform-card--youtube fade-in fade-in-delay-1">
+            <div class="platform-card__icon" aria-hidden="true"><ion-icon name="logo-youtube"></ion-icon></div>
+            <div class="platform-card__info">
+              <p class="platform-card__name">YouTube</p>
+              <p class="platform-card__sub">VODs, vlogs &amp; uploads · Subscribe</p>
+            </div>
+            <span class="platform-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://instagram.com/whyasmek/" target="_blank" rel="noopener"
+             class="platform-card platform-card--instagram fade-in">
+            <div class="platform-card__icon" aria-hidden="true"><ion-icon name="logo-instagram"></ion-icon></div>
+            <div class="platform-card__info">
+              <p class="platform-card__name">Instagram</p>
+              <p class="platform-card__sub">Photography &amp; updates · Follow</p>
+            </div>
+            <span class="platform-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://soundcloud.com/why-asmek" target="_blank" rel="noopener"
+             class="platform-card platform-card--soundcloud fade-in fade-in-delay-1">
+            <div class="platform-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="1.6rem" height="1.6rem" aria-hidden="true">
+                <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+              </svg>
+            </div>
+            <div class="platform-card__info">
+              <p class="platform-card__name">SoundCloud</p>
+              <p class="platform-card__sub">Beats &amp; tracks · Follow to stay updated</p>
+            </div>
+            <span class="platform-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://steamcommunity.com/id/whyasmek" target="_blank" rel="noopener"
+             class="platform-card platform-card--steam fade-in">
+            <div class="platform-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="1.6rem" height="1.6rem" aria-hidden="true">
+                <path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0z"/>
+              </svg>
+            </div>
+            <div class="platform-card__info">
+              <p class="platform-card__name">Steam</p>
+              <p class="platform-card__sub">Add me · See what I'm playing</p>
+            </div>
+            <span class="platform-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://x.com/whyasmek" target="_blank" rel="noopener"
+             class="platform-card platform-card--twitter fade-in fade-in-delay-1">
+            <div class="platform-card__icon" aria-hidden="true"><ion-icon name="logo-twitter"></ion-icon></div>
+            <div class="platform-card__info">
+              <p class="platform-card__name">X / Twitter</p>
+              <p class="platform-card__sub">Thoughts &amp; updates · Follow</p>
+            </div>
+            <span class="platform-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@whyasmek" target="_blank" rel="noopener"
+             class="platform-card platform-card--tiktok fade-in">
+            <div class="platform-card__icon" aria-hidden="true"><ion-icon name="logo-tiktok"></ion-icon></div>
+            <div class="platform-card__info">
+              <p class="platform-card__name">TikTok</p>
+              <p class="platform-card__sub">Short form content · Follow</p>
+            </div>
+            <span class="platform-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://cash.app/$whyasmek" target="_blank" rel="noopener"
+             class="platform-card platform-card--cashapp fade-in fade-in-delay-1">
+            <div class="platform-card__icon" aria-hidden="true" style="background:rgba(0,213,75,0.08); border-color:rgba(0,213,75,0.2);">
+              <span style="font-family:var(--font-display); font-size:1.4rem; color:#00D54B;">$</span>
+            </div>
+            <div class="platform-card__info">
+              <p class="platform-card__name">Cash App</p>
+              <p class="platform-card__sub">Support the work · $whyasmek</p>
+            </div>
+            <span class="platform-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         CASH APP SUPPORT
+    ════════════════════════════════════════ -->
+    <section class="cashapp-section" aria-labelledby="cashapp-heading">
+      <div class="cashapp-inner">
+
+        <div class="cashapp-left fade-in">
+          <p class="section-label">Support</p>
+          <h2 id="cashapp-heading">
+            If it hits —<br><span>show love.</span>
+          </h2>
+          <p>
+            Everything on this site — the photography, the logos, the music, all of it —
+            <strong>made independently.</strong> No sponsors, no brand deals.
+            If something here resonated and you want to support what gets made next,
+            Cash App is the most direct way. It goes straight back into the work.
+          </p>
+          <p>No pressure. No subscription. Just a direct line if you want to say thanks.</p>
+          <a href="https://cash.app/$whyasmek" target="_blank" rel="noopener" class="btn btn-gold">
+            Send via Cash App →
+          </a>
+        </div>
+
+        <div class="cashapp-right">
+          <a href="https://cash.app/$whyasmek" target="_blank" rel="noopener"
+             class="cashapp-card fade-in fade-in-delay-1"
+             aria-label="Support Whyasmek on Cash App">
+            <div class="cashapp-icon" aria-hidden="true">$</div>
+            <span class="cashapp-handle">$whyasmek</span>
+            <span class="cashapp-sub">Cash App · Support the Work</span>
+            <span class="cashapp-btn">Send Support</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-wordmark">WHY<span style="color:var(--gold)">A</span>SME<span style="color:var(--crimson-bright)">K</span></span>
+        <p class="footer-tagline">Play. Laugh. Repeat.<br>A digital space fueled by pure passion and creativity.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Find Me Online</h4>
+        <ul class="social-links">
+          <li><a href="https://discord.gg/8yQym9S"        class="social-link" target="_blank" rel="noopener" aria-label="Discord"><ion-icon name="logo-discord"></ion-icon></a></li>
+          <li><a href="https://www.twitch.tv/whyasmek"    class="social-link" target="_blank" rel="noopener" aria-label="Twitch"><ion-icon name="logo-twitch"></ion-icon></a></li>
+          <li><a href="https://www.youtube.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a></li>
+          <li><a href="https://instagram.com/whyasmek/"   class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="https://soundcloud.com/why-asmek"  class="social-link" target="_blank" rel="noopener" aria-label="SoundCloud">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
+              <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+            </svg>
+          </a></li>
+          <li><a href="https://www.tiktok.com/@whyasmek"  class="social-link" target="_blank" rel="noopener" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a></li>
+          <li><a href="https://x.com/whyasmek"            class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 WHYASMEK. ALL RIGHTS RESERVED.</p>
+      <p class="footer-copy" style="color:var(--gold);">PLAY. LAUGH. REPEAT.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // ── CURSOR ──
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+    document.querySelectorAll('a, button, .platform-card, .platform-pill, .discord-featured').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+
+    // ── FORM SUBMIT ──
+    const form    = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      // Simple validation
+      const email   = form.querySelector('#email');
+      const message = form.querySelector('#message');
+      const fname   = form.querySelector('#fname');
+
+      if (!fname.value.trim()) { fname.focus(); return; }
+      if (!email.value.includes('@')) { email.focus(); return; }
+      if (!message.value.trim()) { message.focus(); return; }
+
+      // Actually deliver the message. Opens the visitor's mail client, pre-filled, addressed to you.
+      // (For silent background delivery, swap this for a Web3Forms/Formspree POST — add an access key.)
+      const lname   = form.querySelector('#lname');
+      const subject = form.querySelector('#subject');
+      const topic   = (subject && subject.value) ? subject.value : 'general';
+      const name    = (fname.value + ' ' + (lname ? lname.value : '')).trim();
+      const mailSubject = 'whyasmek contact — ' + topic;
+      const mailBody = 'Name: ' + name + '\nEmail: ' + email.value + '\nTopic: ' + topic +
+                       '\n\n' + message.value;
+      window.location.href = 'mailto:reachwhyasmek@gmail.com?subject=' +
+        encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(mailBody);
+
+      // Animate transition to success state
+      form.style.transition = 'opacity 0.4s, transform 0.4s';
+      form.style.opacity = '0';
+      form.style.transform = 'translateY(-10px)';
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        success.style.display = 'flex';
+        success.style.animation = 'successIn 0.5s ease forwards';
+      }, 400);
+    });
+
+    // ── SMOOTH SCROLL ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = header.offsetHeight + 20;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ── FADE-IN OBSERVER ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script src="/js/whyasmek-ui.js" defer></script>
+</body>
+</html>

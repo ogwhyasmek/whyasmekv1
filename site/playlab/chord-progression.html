@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pick the emotion you want — and get the scale, chords, and progressions that convey it, all playable, plus exactly how to draw them into Ableton's piano roll. A Whyasmek toolkit.">
+<meta property="og:title" content="Advanced Chord Progression — Whyasmek">
+<meta name="theme-color" content="#e8c420">
+<title>Advanced Chord Progression — Toolkit — Whyasmek</title>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-47FCM78ST4');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/toolkit.css">
+
+<style>
+  /* ── Emotion picker ── */
+  .em-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px}
+  .em-btn{cursor:pointer;text-align:left;background:var(--bg2);border:1px solid var(--edge);border-radius:var(--r-sm);padding:14px 15px;display:flex;flex-direction:column;gap:5px;transition:all .18s var(--ease);-webkit-tap-highlight-color:transparent}
+  .em-btn:hover{border-color:var(--gold-dim);transform:translateY(-2px);background:var(--bg3)}
+  .em-btn.is-on{border-color:var(--gold);background:var(--bg3);box-shadow:inset 0 0 0 1px var(--gold)}
+  .em-btn__ico{font-size:1.4rem;color:var(--gold-dim)} .em-btn.is-on .em-btn__ico{color:var(--gold)}
+  .em-btn__name{font-family:var(--disp);font-size:1.2rem;color:var(--bone);letter-spacing:.03em;line-height:1}
+  .em-btn.is-on .em-btn__name{color:var(--gold)}
+  .em-btn__mode{font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text2)}
+
+  .em-out{margin-top:1.6rem}
+  .em-key{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-bottom:.3rem}
+  .em-key__name{font-family:var(--disp);font-size:clamp(2rem,5vw,3rem);color:var(--gold);letter-spacing:.02em;line-height:.9}
+  .em-key__vibe{font-family:var(--ui);font-size:.96rem;color:var(--text2);line-height:1.6;max-width:64ch;margin-bottom:1.2rem}
+  .em-scale{font-family:var(--mono);font-size:.82rem;color:var(--text2);letter-spacing:.06em;margin-bottom:1.2rem}
+  .em-scale b{color:var(--gold)}
+
+  .em-lbl{font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin:1.6rem 0 .7rem}
+  .em-roots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.4rem}
+
+  .prog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2px}
+  .prog{background:var(--bg2);border:1px solid var(--edge);padding:1.1rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;transition:border-color .2s}
+  .prog.is-playing{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+  .prog__top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .prog__rn{font-family:var(--disp);font-size:1.35rem;color:var(--bone);letter-spacing:.04em;line-height:1}
+  .prog__feel{font-family:var(--ui);font-size:.82rem;color:var(--text2);line-height:1.5}
+  .prog__chords{display:flex;flex-wrap:wrap;gap:5px}
+  .prog__play{flex-shrink:0}
+
+  .tip-list{display:flex;flex-direction:column;gap:8px}
+  .tip{display:flex;gap:.8rem;background:var(--bg2);border:1px solid var(--edge);border-left:3px solid var(--gold);padding:.9rem 1.2rem;font-family:var(--ui);font-size:.92rem;color:var(--text2);line-height:1.7}
+  .tip ion-icon{color:var(--gold);font-size:1.1rem;flex-shrink:0;margin-top:3px}
+  .tip strong{color:var(--bone)}
+
+  .vx-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:var(--r-sm);transition:all .2s var(--ease);min-height:44px}
+  .vx-btn--gold{background:var(--gold);color:var(--void)} .vx-btn--gold:hover{background:var(--gold-bright);transform:translateY(-2px)}
+  .vx-btn--ghost{border:1px solid var(--edge2);color:var(--bone)} .vx-btn--ghost:hover{border-color:var(--gold);color:var(--gold)}
+</style>
+</head>
+<body>
+<a href="#mood" class="tk-skip">Skip to content</a>
+
+<header class="tk-header">
+  <a href="/index.html" class="tk-logo" aria-label="Whyasmek Home">
+    <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+    <span>WHY<span style="color:#e8c420;">A</span>SME<span style="color:#c42038;">K</span></span>
+  </a>
+  <nav class="tk-globalnav" aria-label="Site navigation">
+    <a href="/index.html">Home</a>
+    <a href="/playlab.html" class="is-current">PlayLab</a>
+    <a href="/music.html">Music</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/resources.html">Resources</a>
+  </nav>
+</header>
+
+<header class="tk-hero">
+  <div class="tk-hero__mesh"></div><div class="tk-hero__scan"></div>
+  <div class="tk-hero__inner">
+    <span class="tk-kicker">Toolkit · Interactive</span>
+    <h1 class="tk-hero__title">Chord <span class="hl">Progressions.</span></h1>
+    <p class="tk-hero__lead">Don't start from theory — start from a <strong>feeling</strong>. Pick the mood you want to convey and
+      this engine pulls up the scale, the chords, and the progressions that get you there — all <strong>playable</strong> — then
+      shows you exactly how to draw them into Ableton.</p>
+    <div class="tk-hero__meta">
+      <span class="tk-chip-meta"><ion-icon name="heart-outline"></ion-icon> Emotion-driven</span>
+      <span class="tk-chip-meta"><ion-icon name="musical-notes-outline"></ion-icon> Everything plays</span>
+      <span class="tk-chip-meta"><ion-icon name="albums-outline"></ion-icon> Ableton how-to</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div id="tk-tabs"></div>
+
+<!-- ════ MOOD ENGINE ════ -->
+<section class="tk-panel" id="mood" data-cat="create" data-label="Choose a Mood">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">01</span>
+      <div><h2 class="tk-sec-title">Choose a mood</h2>
+      <p class="tk-sec-intro">Tap a feeling. You'll get its scale, every chord that belongs to it (tap to hear), and ready-made
+        progressions you can play through. Change the <strong>root</strong> to move it higher or lower. The docked keyboard lights up with every chord.</p></div>
+    </div>
+
+    <div class="tk-lab tk-reveal">
+      <div class="tk-lab__bar"><span class="tk-lab__label"><span class="dot"></span> Interactive · Mood Engine</span></div>
+      <div class="em-grid" id="emGrid"></div>
+
+      <div class="em-out" id="emOut">
+        <div class="em-key"><span class="em-key__name" id="emKey">—</span></div>
+        <p class="em-key__vibe" id="emVibe"></p>
+        <div class="em-scale" id="emScale"></div>
+
+        <span class="em-lbl">Root — move it up or down</span>
+        <div class="em-roots tk-opts" id="emRoots"></div>
+
+        <span class="em-lbl">The chords in this mood — tap to play</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" id="emChords"></div>
+
+        <span class="em-lbl">Progressions that convey it — tap ▶ to play through</span>
+        <div class="prog-list" id="emProgs"></div>
+
+        <span class="em-lbl">Tips for this feeling</span>
+        <div class="tip-list" id="emTips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ABLETON ════ -->
+<section class="tk-panel" id="ableton" data-cat="create" data-label="Place it in Ableton">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">02</span>
+      <div><h2 class="tk-sec-title">Place it in Ableton</h2>
+      <p class="tk-sec-intro">Never touched a piano roll? This is the whole thing. A chord is just <strong>notes stacked on top of
+        each other at the same spot</strong> in time — that's it.</p></div>
+    </div>
+
+    <div class="tk-steps tk-reveal">
+      <div class="tk-step"><span class="tk-step__n">1</span><div class="tk-step__body">
+        <h3 class="tk-step__title">Make a sound <small>MIDI track</small></h3>
+        <p>Drag an instrument onto a new track — <strong>Wavetable</strong> (a pad preset) or stock <strong>Analog</strong>/<strong>Electric</strong> work great. That creates a MIDI track you can write notes into.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">2</span><div class="tk-step__body">
+        <h3 class="tk-step__title">Open a clip <small>piano roll</small></h3>
+        <p><strong>Double-click</strong> an empty slot in the track to make a MIDI clip — the piano roll opens at the bottom. Set the clip to <strong>4 bars</strong> and the grid (bottom-right) to <strong>1 bar</strong> so each chord is held.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">3</span><div class="tk-step__body">
+        <h3 class="tk-step__title">Draw a chord <small>stack notes</small></h3>
+        <p>Press <strong>B</strong> (or click the pencil) for Draw mode. Click to place the root note, then click <strong>directly above it</strong> for each other note in the chord — they all share the same horizontal spot so they sound together. The keys on the left light up so you can check.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">4</span><div class="tk-step__body">
+        <h3 class="tk-step__title">Copy &amp; move it <small>build the progression</small></h3>
+        <p>Select a chord's notes, <strong>Cmd/Ctrl + D</strong> to duplicate, drag it one bar right, then nudge the notes to the next chord. <strong>Shift + ↑/↓</strong> transposes by a semitone, <strong>Shift + Cmd/Ctrl + ↑/↓</strong> by an octave.</p></div></div>
+      <div class="tk-step"><span class="tk-step__n">5</span><div class="tk-step__body">
+        <h3 class="tk-step__title">Make it feel right <small>tone</small></h3>
+        <p>Pad preset + <strong>more reverb</strong> + a <strong>slower tempo</strong> = instant mood. Velocities around <strong>80–100</strong>, a touch lower on the top note. Stagger note starts by <strong>1–5 ms</strong> to fake a strum.</p></div></div>
+    </div>
+
+    <div class="tk-callout tk-reveal" style="margin-top:2rem;">
+      <ion-icon name="bulb-outline"></ion-icon>
+      <div><p class="tk-callout__title">The shortcut: let Ableton spell the chords</p>
+        <p>Drop a <strong>Scale</strong> MIDI device on the track and set it to your key — now every note you draw is forced in-key, so you can't play a wrong note. Add a <strong>Chord</strong> MIDI device and one finger plays a full triad. Use the Mood tab to get the exact notes, then these devices to play them effortlessly.</p></div>
+    </div>
+
+    <span class="em-lbl" style="margin-top:2rem;">Quick voicing reference — stack these notes</span>
+    <table class="tk-table tk-reveal">
+      <thead><tr><th>Chord</th><th>Stack these notes</th><th>Why these</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Any minor</strong> (e.g. Am)</td><td class="num">A · C · E</td><td class="tk-note">Root, then up 3 semitones (minor 3rd), then up 7 (5th). Sad/dark home base.</td></tr>
+        <tr><td><strong>Any major</strong> (e.g. C)</td><td class="num">C · E · G</td><td class="tk-note">Root, up 4 (major 3rd), up 7 (5th). Bright and resolved.</td></tr>
+        <tr><td><strong>Power chord</strong> (e.g. F#5)</td><td class="num">F# · C#</td><td class="tk-note">Just root + 5th, no 3rd. Heavy and ambiguous — huge in metal/trap.</td></tr>
+        <tr><td><strong>Minor 7</strong> (e.g. Am7)</td><td class="num">A · C · E · G</td><td class="tk-note">Add one more 3rd on top — softer, deeper, lo-fi/neo-soul.</td></tr>
+        <tr><td><strong>Sus2 / Sus4</strong></td><td class="num">A·B·E&nbsp; / &nbsp;A·D·E</td><td class="tk-note">Swap the 3rd for the 2nd or 4th — open, unresolved, ominous.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="tk-callout tk-callout--warn tk-reveal" style="margin-top:2px;">
+      <ion-icon name="git-merge-outline"></ion-icon>
+      <div><p class="tk-callout__title">Two things that instantly sound pro</p>
+        <p><strong>Voice leading:</strong> keep shared notes in place and move the others the shortest distance — chords glide instead of jumping.
+        <strong>A bass note:</strong> drop the root an octave or two below the chord on a separate track. A low <strong>drone</strong> on the key's root under everything deepens the mood enormously.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ HOW IT WORKS ════ -->
+<section class="tk-panel" id="learn" data-cat="learn" data-label="How It Works">
+  <div class="tk-panel__inner">
+    <div class="tk-sec-head tk-reveal">
+      <span class="tk-sec-num">03</span>
+      <div><h2 class="tk-sec-title">Why this works</h2>
+      <p class="tk-sec-intro">A 60-second version of the theory. For the full interactive piano, circle of fifths, and the rest,
+        the <a href="music-theory.html" style="color:var(--gold);">Music Theory toolkit</a> is the deep dive this one is built on.</p></div>
+    </div>
+    <div class="tk-grid tk-reveal">
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="color-palette-outline"></ion-icon>
+        <h3 class="tk-card__title">Mode = mood</h3>
+        <p class="tk-card__body">A <strong>mode</strong> is a scale with a built-in emotional colour. Same 12 notes, different starting point and pattern of steps — Major is bright, Aeolian is sad, Phrygian is dark. Pick the mode and the feeling is half-done.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="layers-outline"></ion-icon>
+        <h3 class="tk-card__title">Chords come from the scale</h3>
+        <p class="tk-card__body">Stack every other note of the scale and you get its <strong>diatonic chords</strong> — they all belong together, so any of them sound right in that key. That's the list this engine shows you.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="navigate-outline"></ion-icon>
+        <h3 class="tk-card__title">The signature chord</h3>
+        <p class="tk-card__body">Each mood has a chord that defines it — Phrygian's <strong>♭II</strong>, harmonic minor's major <strong>V</strong>, major's <strong>IV→V</strong>. Lean into it and the emotion lands.</p></div>
+      <div class="tk-card"><ion-icon class="tk-card__icon" name="repeat-outline"></ion-icon>
+        <h3 class="tk-card__title">Progressions = movement</h3>
+        <p class="tk-card__body">Roman numerals (i, ♭II, IV…) describe a progression in <em>any</em> key, so the same shape works no matter the root. Steal one, change the root to fit your vocal, and you've got a loop.</p></div>
+    </div>
+    <div class="vx-btn-row tk-reveal" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:2.4rem;">
+      <a href="music-theory.html" class="vx-btn vx-btn--gold"><ion-icon name="school"></ion-icon> Full Music Theory toolkit</a>
+      <a href="/playlab.html" class="vx-btn vx-btn--ghost">More toolkits <ion-icon name="arrow-forward"></ion-icon></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="tk-footer">
+  <p>Whyasmek · Play. Laugh. Repeat. · <a href="/index.html">whyasmek.digital</a></p>
+</footer>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script>
+window.TOOLKIT_CONFIG = {
+  categories: [ {id:'create',label:'Create'}, {id:'learn',label:'Learn'} ],
+  start: 'mood',
+  dock: { type:'keyboard', range:[48,84] }   /* C3–C6 */
+};
+</script>
+<script src="/js/toolkit.js" defer></script>
+
+<!-- ── MOOD ENGINE ── -->
+<script>
+(function () {
+  'use strict';
+  var SHARP = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  var FLAT  = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+  var PC = {C:0,'C#':1,DB:1,D:2,'D#':3,EB:3,E:4,F:5,'F#':6,GB:6,G:7,'G#':8,AB:8,A:9,'A#':10,BB:10,B:11};
+  function pcOf(n){ var v = PC[n.toUpperCase()]; return v==null?0:v; }
+  var FLAT_KEYS=[3,8,10,1,5,6]; // Eb,Ab,Bb,Db,F,Gb prefer flat spelling
+  function spell(pc){ pc=((pc%12)+12)%12; return (FLAT_KEYS.indexOf(pc)>-1?FLAT:SHARP)[pc]; }
+
+  var MODES = {
+    ionian:       { name:'Major (Ionian)', f:[0,2,4,5,7,9,11], r:['I','ii','iii','IV','V','vi','vii°'] },
+    aeolian:      { name:'Natural Minor',   f:[0,2,3,5,7,8,10], r:['i','ii°','♭III','iv','v','♭VI','♭VII'] },
+    dorian:       { name:'Dorian',          f:[0,2,3,5,7,9,10], r:['i','ii','♭III','IV','v','vi°','♭VII'] },
+    phrygian:     { name:'Phrygian',        f:[0,1,3,5,7,8,10], r:['i','♭II','♭III','iv','v°','♭VI','♭vii'] },
+    lydian:       { name:'Lydian',          f:[0,2,4,6,7,9,11], r:['I','II','iii','♯iv°','V','vi','vii'] },
+    mixolydian:   { name:'Mixolydian',      f:[0,2,4,5,7,9,10], r:['I','ii','iii°','IV','v','vi','♭VII'] },
+    harmonicMinor:{ name:'Harmonic Minor',  f:[0,2,3,5,7,8,11], r:['i','ii°','♭III+','iv','V','♭VI','vii°'] }
+  };
+
+  var EM = [
+    { id:'dark', name:'Dark / Brooding', ico:'thunderstorm-outline', mode:'phrygian', root:'Eb',
+      vibe:'Heavy, Spanish, metal. The ♭II is the whole trick — that flat-two against the minor tonic is what makes Phrygian sound so distinctively dark.',
+      progs:[ {d:[1,2],feel:'The most iconic Phrygian move — instantly dark.'},
+              {d:[1,7,6,2],feel:'Cinematic, descending darkness.'},
+              {d:[1,6,7,1],feel:'A brooding loop.'},
+              {d:[1,4,2,1],feel:'More movement, still dark.'} ],
+      tips:['Lean into the <strong>♭II</strong> — it is the heart of the sound.','Use <strong>power chords</strong> (root + 5th) for metal weight.','A <strong>drone</strong> on the root under everything deepens the mood.','<strong>sus2/sus4</strong> voicings add an ominous, unresolved feel.'] },
+    { id:'sad', name:'Sad / Melancholic', ico:'rainy-outline', mode:'aeolian', root:'A',
+      vibe:'Classic minor-key sadness. Bittersweet relative-major chords (♭III, ♭VI) and a descending bassline do most of the work.',
+      progs:[ {d:[1,6,3,7],feel:'Am–F–C–G — one of the most universally melancholic.'},
+              {d:[1,7,6,5],feel:'Am–G–F–Em — descending, sinking.'},
+              {d:[4,1,6,3],feel:'Dm–Am–F–C — darker, heavier.'},
+              {d:[1,3,7,4],feel:'Am–C–G–Dm — cinematic sadness.'} ],
+      tips:['Add a <strong>minor 7th</strong> (Am7, Dm7) to soften and deepen.','<strong>Descending bassline</strong> under the chords is very effective.','Play <strong>slowly</strong>, leave space between notes.','<strong>sus2</strong> chords sound lonely and unresolved.'] },
+    { id:'epic', name:'Epic / Cinematic', ico:'flame-outline', mode:'aeolian', root:'F#',
+      vibe:'Film-score power. Minor home, but the bright ♭III and big ♭VII give it that anthemic lift. Used everywhere from scores to metal.',
+      progs:[ {d:[1,6,3,7],feel:'F#m–D–A–E — the most powerful "epic" shape.'},
+              {d:[1,3,7,6],feel:'F#m–A–E–D — anthemic and driving.'},
+              {d:[1,4,5,3],feel:'F#m–Bm–C#m–A — dark &amp; emotional.'},
+              {d:[6,3,1,5],feel:'D–A–F#m–C#m — suspended, unresolved start.'} ],
+      tips:['The <strong>♭III</strong> (relative major) is your bright contrast — lean on it.','Add <strong>maj7</strong> on the ♭III/♭VI for a lush, orchestral feel.','A <strong>sus4 → major</strong> resolution sounds cinematic.','Strong rhythm + power chords = trailer energy.'] },
+    { id:'happy', name:'Happy / Bright', ico:'sunny-outline', mode:'ionian', root:'C',
+      vibe:'Resolved and uplifting. The IV and V chords pull home to a satisfying major I.',
+      progs:[ {d:[1,5,6,4],feel:'I–V–vi–IV — the pop loop in a thousand hits.'},
+              {d:[1,4,5,1],feel:'I–IV–V–I — three-chord backbone.'},
+              {d:[6,4,1,5],feel:'vi–IV–I–V — same chords, warmer start.'},
+              {d:[1,6,4,5],feel:'I–vi–IV–V — 50s/doo-wop turnaround.'} ],
+      tips:['Keep voicings <strong>close</strong> — small moves between chords.','Add <strong>add9</strong> for colour without losing the bright feel.','Faster tempo + bouncy rhythm sells the joy.','Resolve <strong>V → I</strong> to feel "home."'] },
+    { id:'dreamy', name:'Dreamy / Ethereal', ico:'cloud-outline', mode:'lydian', root:'D',
+      vibe:'Floating and wondrous. Lydian\'s raised 4th (the II major chord) gives that magical, weightless lift.',
+      progs:[ {d:[1,2],feel:'I–II — the signature lydian float.'},
+              {d:[1,2,6,1],feel:'I–II–vi–I — gentle, suspended.'},
+              {d:[1,5,2,1],feel:'I–V–II–I — shimmering and open.'},
+              {d:[6,2,1,1],feel:'vi–II–I — wistful drift.'} ],
+      tips:['The <strong>II major</strong> is the magic chord — let it ring.','Use <strong>maj7</strong> and <strong>add9</strong> for sparkle.','Lots of <strong>reverb</strong> and slow movement.','Avoid resolving too hard — stay floating.'] },
+    { id:'chill', name:'Chill / Lo-fi', ico:'cafe-outline', mode:'dorian', root:'D',
+      vibe:'Smooth and jazzy. Dorian is minor but with a bright major IV — the "hopeful minor" behind most lo-fi and neo-soul.',
+      progs:[ {d:[1,4],feel:'i–IV — the dorian colour in two chords.'},
+              {d:[1,4,7,1],feel:'i–IV–♭VII–i — easy, looping groove.'},
+              {d:[1,7,4,1],feel:'i–♭VII–IV–i — laid back.'},
+              {d:[2,5,1,1],feel:'ii–v–i — soft jazz cadence.'} ],
+      tips:['Use <strong>min7 / maj7</strong> everywhere — never plain triads.','Swing the timing slightly; keep velocities low.','The bright <strong>IV</strong> is what makes it dorian — feature it.','Vinyl crackle + tape wobble seals the vibe.'] },
+    { id:'hopeful', name:'Hopeful / Warm', ico:'partly-sunny-outline', mode:'mixolydian', root:'G',
+      vibe:'Major, but with a soulful ♭VII instead of a leading tone — warm, folky, gospel. Bright without being saccharine.',
+      progs:[ {d:[1,7,4,1],feel:'I–♭VII–IV–I — warm and rootsy.'},
+              {d:[1,7],feel:'I–♭VII — the signature mixolydian vamp.'},
+              {d:[1,5,7,4],feel:'I–v–♭VII–IV — soulful movement.'},
+              {d:[4,1,7,1],feel:'IV–I–♭VII–I — uplifting loop.'} ],
+      tips:['The <strong>♭VII</strong> (a major chord) is the whole flavour.','Add <strong>7ths</strong> for a gospel/soul feel.','Mid tempo, steady groove — feel-good, not frantic.','Great over a static bass on the root.'] },
+    { id:'dramatic', name:'Dramatic / Exotic', ico:'sparkles-outline', mode:'harmonicMinor', root:'E',
+      vibe:'Tense and exotic. Harmonic minor raises the 7th, giving a powerful major V that pulls hard back to the minor — plus that neoclassical augmented colour.',
+      progs:[ {d:[1,5],feel:'i–V — the dramatic pull (the raised 7th is the spice).'},
+              {d:[1,4,5,1],feel:'i–iv–V–i — full tension &amp; release.'},
+              {d:[1,6,5,1],feel:'i–♭VI–V–i — cinematic and intense.'},
+              {d:[1,7,1,5],feel:'i–vii°–i–V — restless and exotic.'} ],
+      tips:['The major <strong>V</strong> (with the raised 7th) is the engine — resolve it to i.','Try the <strong>♭III+</strong> (augmented) for an eerie lift.','Neoclassical / flamenco runs love this scale.','Slow and deliberate, or fast and virtuosic — both fit.'] }
+  ];
+
+  function play(midis){ if(window.Toolkit){ Toolkit.audio.chord(midis); Toolkit.dock.light(midis, midis[0]); } }
+
+  /* ── Progression playback: loop + tempo (lab upgrade) ── */
+  var cpState = { bpm:96, loop:true, timer:null, card:null };
+  function ensureCpControls(){
+    if(document.getElementById('cp-controls') || !elProgs || !elProgs.parentNode) return;
+    if(!document.getElementById('cp-style')){
+      var st=document.createElement('style'); st.id='cp-style';
+      st.textContent='.cp-controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:2px 0 16px;font-family:var(--mono,monospace);font-size:12px;color:var(--text-dim,#9a8a78);}'
+        +'.cp-controls label{display:flex;align-items:center;gap:8px;}'
+        +'.cp-controls b{color:var(--gold,#e8c420);}'
+        +'.cp-controls input[type=range]{width:120px;accent-color:var(--gold,#e8c420);}'
+        +'.prog__chords .tk-chord.is-step{outline:2px solid var(--gold,#e8c420);outline-offset:1px;box-shadow:0 0 12px rgba(232,196,32,.55);}';
+      document.head.appendChild(st);
+    }
+    var bar=document.createElement('div'); bar.className='cp-controls'; bar.id='cp-controls';
+    bar.innerHTML='<label><input type="checkbox" id="cp-loop" checked> Loop</label>'
+      +'<label>Tempo <input type="range" id="cp-bpm" min="50" max="180" value="96"><b id="cp-bpm-val">96</b> BPM</label>';
+    elProgs.parentNode.insertBefore(bar, elProgs);
+    bar.querySelector('#cp-bpm').addEventListener('input', function(){ cpState.bpm=+this.value; document.getElementById('cp-bpm-val').textContent=this.value; });
+    bar.querySelector('#cp-loop').addEventListener('change', function(){ cpState.loop=this.checked; });
+  }
+  function cpStop(){
+    if(cpState.timer){ clearTimeout(cpState.timer); cpState.timer=null; }
+    if(cpState.card){ cpState.card.classList.remove('is-playing');
+      var ic=cpState.card.querySelector('.prog__play ion-icon'); if(ic) ic.setAttribute('name','play');
+      Array.prototype.forEach.call(cpState.card.querySelectorAll('.prog__chords .tk-chord'), function(x){ x.classList.remove('is-step'); }); }
+    cpState.card=null;
+  }
+  function cpPlay(card, prog, scalePcs){
+    cpStop(); cpState.card=card; card.classList.add('is-playing');
+    var ic=card.querySelector('.prog__play ion-icon'); if(ic) ic.setAttribute('name','stop');
+    var boxes=card.querySelectorAll('.prog__chords .tk-chord'), i=0;
+    function step(){
+      if(cpState.card!==card) return;
+      var c=diatonic(scalePcs, prog.d[i]), dur=(60/cpState.bpm)*2;
+      if(window.Toolkit){ Toolkit.audio.chord(c.midis, 0, dur*1.05); Toolkit.dock.light(c.midis, c.midis[0]); }
+      Array.prototype.forEach.call(boxes, function(b,j){ b.classList.toggle('is-step', j===i); });
+      i++;
+      if(i>=prog.d.length){ if(cpState.loop) i=0; else { cpState.timer=setTimeout(cpStop, dur*1000); return; } }
+      cpState.timer=setTimeout(step, dur*1000);
+    }
+    step();
+  }
+
+  var cur=null, curRoot=0;
+  var elKey=document.getElementById('emKey'), elVibe=document.getElementById('emVibe'), elScale=document.getElementById('emScale'),
+      elRoots=document.getElementById('emRoots'), elChords=document.getElementById('emChords'), elProgs=document.getElementById('emProgs'),
+      elTips=document.getElementById('emTips');
+
+  function diatonic(scalePcs, d){
+    var i=(d-1)%7;
+    var pcs=[scalePcs[i], scalePcs[(i+2)%7], scalePcs[(i+4)%7]];
+    var midis=[48+pcs[0]];
+    for(var k=1;k<3;k++){ var m=48+pcs[k]; while(m<=midis[midis.length-1]) m+=12; midis.push(m); }
+    return {pcs:pcs, midis:midis};
+  }
+  function quality(pcs){
+    var t=((pcs[1]-pcs[0])%12+12)%12, f=((pcs[2]-pcs[0])%12+12)%12;
+    if(t===4&&f===7) return ''; if(t===3&&f===7) return 'm'; if(t===3&&f===6) return '°'; if(t===4&&f===8) return '+'; return '';
+  }
+  function qcls(q){ return q==='m'?'q2':q==='°'?'q4':q==='+'?'q5':'q1'; }
+
+  function render(){
+    cpStop(); ensureCpControls();
+    var e=cur, mode=MODES[e.mode];
+    var scalePcs=mode.f.map(function(s){ return (curRoot+s)%12; });
+    elKey.textContent = spell(curRoot)+' '+mode.name;
+    elVibe.textContent = e.vibe;
+    elScale.innerHTML = 'Scale: '+scalePcs.map(function(pc,i){ return i===0?'<b>'+spell(pc)+'</b>':spell(pc); }).join(' · ');
+
+    elChords.innerHTML='';
+    for(var d=1; d<=7; d++){ (function(deg){
+      var c=diatonic(scalePcs,deg), q=quality(c.pcs), nm=spell(c.pcs[0])+q;
+      var chip=document.createElement('button'); chip.className='tk-chord '+qcls(q); chip.type='button';
+      chip.innerHTML='<span class="deg">'+mode.r[deg-1]+'</span><span class="name">'+nm+'</span>'+
+        '<span class="notes">'+c.pcs.map(spell).join(' ')+'</span>';
+      chip.addEventListener('click', function(){ play(c.midis); });
+      elChords.appendChild(chip);
+    })(d); }
+
+    elProgs.innerHTML='';
+    e.progs.forEach(function(p){
+      var boxes=p.d.map(function(deg){ var c=diatonic(scalePcs,deg), q=quality(c.pcs);
+        return '<span class="tk-chord '+qcls(q)+'" style="min-width:46px;min-height:40px;padding:6px 8px;"><span class="name" style="font-size:13px;">'+spell(c.pcs[0])+q+'</span></span>'; }).join('');
+      var romans=p.d.map(function(deg){ return mode.r[deg-1]; }).join(' – ');
+      var card=document.createElement('div'); card.className='prog';
+      card.innerHTML='<div class="prog__top"><span class="prog__rn">'+romans+'</span>'+
+        '<button class="tk-play prog__play" type="button"><ion-icon name="play"></ion-icon></button></div>'+
+        '<div class="prog__chords">'+boxes+'</div><p class="prog__feel">'+p.feel+'</p>';
+      card.querySelector('.prog__play').addEventListener('click', function(){
+        if(cpState.card===card){ cpStop(); return; }   // toggle off
+        cpPlay(card, p, scalePcs);
+      });
+      Array.prototype.forEach.call(card.querySelectorAll('.prog__chords .tk-chord'), function(box, idx){
+        box.style.cursor='pointer';
+        box.addEventListener('click', function(){ var c=diatonic(scalePcs, p.d[idx]); play(c.midis); });
+      });
+      elProgs.appendChild(card);
+    });
+
+    elTips.innerHTML = e.tips.map(function(t){ return '<div class="tip"><ion-icon name="ellipse"></ion-icon><div>'+t+'</div></div>'; }).join('');
+  }
+
+  var ROOTS=[0,1,2,3,4,5,6,7,8,9,10,11];
+  function buildRoots(){
+    elRoots.innerHTML='';
+    ROOTS.forEach(function(pc){
+      var b=document.createElement('button'); b.className='tk-opt'+(pc===curRoot?' is-on':''); b.type='button'; b.textContent=spell(pc);
+      b.addEventListener('click', function(){ curRoot=pc; elRoots.querySelectorAll('.tk-opt').forEach(function(x){x.classList.remove('is-on');}); b.classList.add('is-on'); render(); });
+      elRoots.appendChild(b);
+    });
+  }
+
+  var grid=document.getElementById('emGrid');
+  EM.forEach(function(e,i){
+    var b=document.createElement('button'); b.className='em-btn'+(i===0?' is-on':''); b.type='button';
+    b.innerHTML='<ion-icon class="em-btn__ico" name="'+e.ico+'"></ion-icon><span class="em-btn__name">'+e.name+'</span><span class="em-btn__mode">'+MODES[e.mode].name+'</span>';
+    b.addEventListener('click', function(){ grid.querySelectorAll('.em-btn').forEach(function(x){x.classList.remove('is-on');}); b.classList.add('is-on'); cur=e; curRoot=pcOf(e.root); buildRoots(); render(); });
+    grid.appendChild(b);
+  });
+  cur=EM[0]; curRoot=pcOf(EM[0].root); buildRoots(); render();
+})();
+</script>
+
+</body>
+</html>

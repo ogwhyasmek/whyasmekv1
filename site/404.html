@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="404 — Page not found. Whyasmek.digital">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Whyasmek">
+  <meta property="og:title" content="404 — Whyasmek">
+  <meta property="og:description" content="404 — Page not found. Whyasmek.digital">
+  <meta property="og:url" content="https://whyasmek.digital/404.html">
+  <meta property="og:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="404 — Whyasmek">
+  <meta name="twitter:description" content="404 — Page not found. Whyasmek.digital">
+  <meta name="twitter:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+  <meta name="theme-color" content="#e8c420">
+  <title>404 — Whyasmek</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-47FCM78ST4');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+
+    /* ── HEADER ── */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-inline: clamp(1rem, 4vw, 2.5rem);
+      background: rgba(13,10,9,0.88); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 500;
+    }
+    .logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-link img { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; }
+    .logo-wordmark { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: 0.06em; color: var(--bone); line-height: 1; }
+    .logo-wordmark .accent-gold { color: var(--gold); }
+    .logo-wordmark .accent-red  { color: var(--crimson-bright); }
+
+    /* ── PAGE LAYOUT ── */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .error-page {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--header-h) + 3rem) clamp(1.5rem, 6vw, 4rem) 4rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    /* Subtle background atmosphere */
+    .error-page::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 60%, rgba(155,26,42,0.1) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 20% 20%, rgba(232,196,32,0.04) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    /* Scanlines */
+    .error-page::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 4px,
+        rgba(0,0,0,0.12) 4px, rgba(0,0,0,0.12) 5px
+      );
+    }
+
+    /* ── WAVEFORM STAGE ── */
+    .wave-stage {
+      position: relative;
+      width: min(600px, 90vw);
+      margin-bottom: 2.5rem;
+      z-index: 2;
+    }
+
+    .wave-canvas {
+      width: 100%;
+      height: 180px;
+      display: block;
+    }
+
+    /* The cut line — hidden until cut animation fires */
+    .cut-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: center;
+      box-shadow: 0 0 12px rgba(232,196,32,0.6), 0 0 30px rgba(232,196,32,0.2);
+      z-index: 4;
+      transition: none;
+    }
+
+    /* Halves split left/right */
+    .wave-half {
+      position: absolute; top: 0;
+      width: 50%; height: 100%;
+      overflow: hidden;
+    }
+    .wave-half--left  { left: 0; }
+    .wave-half--right { right: 0; }
+
+    /* 808 label that fades out */
+    .label-808 {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 14vw, 8rem);
+      letter-spacing: 0.06em;
+      color: var(--bone);
+      line-height: 1;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* 404 that emerges from the cut */
+    .label-404 {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 14vw, 8rem);
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      line-height: 1;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      display: flex;
+    }
+    /* Left half of 404 (clips to left side) */
+    .label-404-left {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 50%;
+      text-align: right;
+      clip-path: inset(0 0 0 0);
+    }
+    /* Right half of 404 (clips to right side) */
+    .label-404-right {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 50%;
+      text-align: left;
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* ── COPY ── */
+    .error-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      letter-spacing: 0.04em;
+      color: var(--bone);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      z-index: 2;
+      position: relative;
+      opacity: 0;
+    }
+    .error-headline .hl { color: var(--gold); }
+
+    .error-joke {
+      font-family: var(--font-mono);
+      font-size: clamp(0.7rem, 1.4vw, 0.9rem);
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 480px;
+      z-index: 2;
+      position: relative;
+      opacity: 0;
+      margin-bottom: 0.6rem;
+    }
+    .error-sorry {
+      font-family: var(--font-ui);
+      font-size: clamp(0.88rem, 1.4vw, 1rem);
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 420px;
+      z-index: 2;
+      position: relative;
+      opacity: 0;
+      margin-bottom: 2rem;
+    }
+    .error-sorry strong { color: var(--bone); }
+
+    .error-ctas {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      justify-content: center;
+      z-index: 2; position: relative;
+      opacity: 0;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .gold-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      margin: 1.5rem auto;
+      z-index: 2; position: relative;
+      opacity: 0;
+    }
+
+    /* ── CURSOR ── */
+    .cursor {
+      position: fixed; width: 8px; height: 8px;
+      background: var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      mix-blend-mode: screen;
+    }
+    .cursor-ring {
+      position: fixed; width: 30px; height: 30px;
+      border: 1px solid var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      mix-blend-mode: screen;
+      transition: width 0.2s, height 0.2s, border-color 0.2s;
+    }
+    body.cursor-hover .cursor { background: var(--crimson-bright); transform: translate(-50%,-50%) scale(1.6); }
+    body.cursor-hover .cursor-ring { width: 46px; height: 46px; border-color: var(--crimson-bright); }
+
+    @media (max-width: 600px) {
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+      .error-ctas { flex-direction: column; align-items: center; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" data-site-header>
+    <a href="/index.html" class="logo-link" aria-label="Whyasmek Home">
+      <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+      <span class="logo-wordmark">WHY<span class="accent-gold">A</span>SME<span class="accent-red">K</span></span>
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="error-page" aria-labelledby="error-heading">
+
+      <!-- ── WAVEFORM STAGE ── -->
+      <div class="wave-stage" aria-hidden="true">
+
+        <!-- 808 label -->
+        <div class="label-808" id="label808">808</div>
+
+        <!-- 404 label (split in two halves) -->
+        <div class="label-404" id="label404" aria-hidden="true">
+          <div class="label-404-left" id="label404L">404</div>
+          <div class="label-404-right" id="label404R">404</div>
+        </div>
+
+        <!-- Waveform canvas -->
+        <canvas class="wave-canvas" id="waveCanvas" width="600" height="180"></canvas>
+
+        <!-- Cut line flash -->
+        <div class="cut-line" id="cutLine"></div>
+
+      </div>
+
+      <!-- ── COPY ── -->
+      <p class="error-joke" id="errJoke">
+        // if you cut an 808 in half, you get a 404
+      </p>
+
+      <div class="gold-divider" id="errDivider"></div>
+
+      <h1 class="error-headline" id="error-heading" id="errHead">
+        jk — i'm sorry.<br>
+        <span class="hl">Something went wrong.</span>
+      </h1>
+
+      <p class="error-sorry" id="errSorry">
+        The page you're looking for doesn't exist, got moved, or was never here to begin with.
+        <strong>Head back to somewhere that does exist.</strong>
+      </p>
+
+      <div class="error-ctas" id="errCtas">
+        <a href="/index.html" class="btn btn-gold">← Back to Home</a>
+        <a href="/gaming.html" class="btn btn-ghost">Gaming</a>
+        <a href="/music.html" class="btn btn-ghost">Music</a>
+        <a href="/gallery.html" class="btn btn-ghost">Gallery</a>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /* ── CURSOR ── */
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    /* ── WAVEFORM ── */
+    const canvas  = document.getElementById('waveCanvas');
+    const ctx     = canvas.getContext('2d');
+    const W = 600, H = 180;
+    canvas.width  = W;
+    canvas.height = H;
+
+    /* Gold: #e8c420, Crimson: #9b1a2a, Bone: #e8e0d0 */
+    const GOLD    = '#e8c420';
+    const CRIMSON = '#9b1a2a';
+    const BONE    = '#e8e0d0';
+    const DIM     = '#4a3a2e';
+
+    let phase = 0;
+    let cutProgress  = 0;   /* 0→1: cut line drops */
+    let splitAmount  = 0;   /* 0→1: halves slide apart */
+    let fadeOut808   = 1;   /* 1→0: 808 label fades */
+    let fade404      = 0;   /* 0→1: 404 label appears */
+    let stage = 'pulse';    /* pulse → cut → split → reveal → done */
+    let stageTimer   = 0;
+    let animRAF;
+
+    /* Draw an 808-style sine waveform */
+    function drawWave(offsetX, alpha, color, topHalf) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = topHalf ? 8 : 4;
+      ctx.beginPath();
+
+      const midY = H / 2;
+      const amp  = topHalf ? 62 : 62;
+      const freq = 4; /* number of full cycles across width */
+
+      for (let x = 0; x <= W; x++) {
+        const t   = (x / W) * Math.PI * 2 * freq + phase + offsetX;
+        /* 808 shape: mix sine with a bit of square rounding */
+        const raw = Math.sin(t);
+        const shaped = Math.sign(raw) * Math.pow(Math.abs(raw), 0.55);
+        const y = midY + (topHalf ? -1 : 1) * amp * shaped;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* Draw the center axis line */
+    function drawAxis(alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.3;
+      ctx.strokeStyle = DIM;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.moveTo(0, H / 2);
+      ctx.lineTo(W, H / 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    function animate(ts) {
+      ctx.clearRect(0, 0, W, H);
+      stageTimer++;
+
+      if (stage === 'pulse') {
+        /* Normal animated 808 waveform for ~2s */
+        phase += 0.03;
+        drawAxis(1);
+        drawWave(0, 1, GOLD, true);
+        drawWave(0, 0.35, CRIMSON, false);
+        if (stageTimer > 120) { stage = 'cut'; stageTimer = 0; }
+
+      } else if (stage === 'cut') {
+        /* Pause motion, animate the cut line dropping */
+        drawAxis(1);
+        drawWave(0, 1, GOLD, true);
+        drawWave(0, 0.35, CRIMSON, false);
+        cutProgress = Math.min(1, stageTimer / 18);
+
+        /* Drive cut line via JS for the canvas version */
+        const cl = document.getElementById('cutLine');
+        cl.style.transition = 'none';
+        cl.style.transform = `scaleY(${cutProgress})`;
+        cl.style.opacity = cutProgress > 0 ? '1' : '0';
+
+        if (stageTimer > 24) { stage = 'split'; stageTimer = 0; }
+
+      } else if (stage === 'split') {
+        /* Halves slide apart, 808→404 swap */
+        splitAmount = Math.min(1, stageTimer / 30);
+        const ease  = 1 - Math.pow(1 - splitAmount, 3); /* ease-out-cubic */
+
+        /* Top half shifts left, bottom right */
+        const dx = ease * 30;
+        drawAxis(1 - splitAmount);
+
+        /* Top (gold) — shifts left */
+        ctx.save();
+        ctx.translate(-dx, 0);
+        drawWave(0, 1, GOLD, true);
+        ctx.restore();
+
+        /* Bottom (crimson) — shifts right */
+        ctx.save();
+        ctx.translate(dx, 0);
+        drawWave(0, 0.5, CRIMSON, false);
+        ctx.restore();
+
+        /* Fade 808 label out, 404 in */
+        fadeOut808 = Math.max(0, 1 - splitAmount * 2.5);
+        fade404    = Math.min(1, (splitAmount - 0.3) * 3);
+
+        document.getElementById('label808').style.opacity = fadeOut808;
+        const l4 = document.getElementById('label404');
+        l4.style.opacity = Math.max(0, fade404);
+        /* Slide the two halves of 404 apart */
+        const s = ease * 12;
+        document.getElementById('label404L').style.transform = `translateX(-${s}px)`;
+        document.getElementById('label404R').style.transform = `translateX(${s}px)`;
+
+        if (stageTimer > 40) { stage = 'reveal'; stageTimer = 0; }
+
+      } else if (stage === 'reveal') {
+        /* Waveform keeps pulsing but split, copy fades in */
+        const dx = 30;
+        phase += 0.018;
+
+        ctx.save(); ctx.translate(-dx, 0);
+        drawWave(0, 0.7, GOLD, true);
+        ctx.restore();
+
+        ctx.save(); ctx.translate(dx, 0);
+        drawWave(0, 0.3, CRIMSON, false);
+        ctx.restore();
+
+        document.getElementById('label808').style.opacity = 0;
+        document.getElementById('label404').style.opacity = 1;
+        document.getElementById('label404L').style.transform = 'translateX(-12px)';
+        document.getElementById('label404R').style.transform = 'translateX(12px)';
+
+        /* Fade in copy elements */
+        const t = stageTimer / 60;
+        fadeInEl('errJoke',    t, 0);
+        fadeInEl('errDivider', t, 0.25);
+        fadeInEl('error-heading',    t, 0.45);
+        fadeInEl('errSorry',   t, 0.6);
+        fadeInEl('errCtas',    t, 0.75);
+
+        if (stageTimer > 100) { stage = 'done'; }
+
+      } else if (stage === 'done') {
+        /* Keep waveform gently pulsing */
+        const dx = 30;
+        phase += 0.018;
+
+        ctx.save(); ctx.translate(-dx, 0);
+        drawWave(0, 0.7, GOLD, true);
+        ctx.restore();
+
+        ctx.save(); ctx.translate(dx, 0);
+        drawWave(0, 0.3, CRIMSON, false);
+        ctx.restore();
+      }
+
+      animRAF = requestAnimationFrame(animate);
+    }
+
+    function fadeInEl(id, t, delay) {
+      const progress = Math.min(1, Math.max(0, (t - delay) / 0.3));
+      const el = document.getElementById(id);
+      if (el) el.style.opacity = progress;
+    }
+
+    /* Kick off after brief pause so page settles */
+    setTimeout(() => { requestAnimationFrame(animate); }, 400);
+  </script>
+
+  <script src="/js/whyasmek-ui.js" defer></script>
+  <footer data-site-footer></footer>
+</body>
+</html>

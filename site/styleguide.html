@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-47FCM78ST4');</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whyasmek — Style Guide</title>
+  <meta name="description" content="The whyasmek living style guide — design tokens, type, components, tabs, the toolkit framework, and the custom cursor.">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Whyasmek">
+  <meta property="og:title" content="Whyasmek — Style Guide">
+  <meta property="og:description" content="The whyasmek living style guide — design tokens, type, components, tabs, the toolkit framework, and the custom cursor.">
+  <meta property="og:url" content="https://whyasmek.digital/styleguide.html">
+  <meta property="og:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Whyasmek — Style Guide">
+  <meta name="twitter:description" content="The whyasmek living style guide — design tokens, type, components, tabs, the toolkit framework, and the custom cursor.">
+  <meta name="twitter:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+
+    /* ── STYLE GUIDE SPECIFIC LAYOUT ── */
+    body { padding-top: var(--header-h) !important; }
+
+    .sg-page {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: 4rem clamp(1.5rem, 5vw, 3rem) 8rem;
+    }
+
+    /* Page header */
+    .sg-masthead {
+      background: var(--void);
+      border-bottom: 3px solid var(--gold);
+      padding: 3rem clamp(1.5rem,5vw,3rem) 2.5rem;
+      margin-bottom: 4rem;
+    }
+    .sg-masthead-inner { max-width: 1200px; margin-inline: auto; }
+    .sg-masthead h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem,8vw,6rem);
+      color: var(--bone); letter-spacing: 0.04em; line-height: 0.9;
+    }
+    .sg-masthead h1 span { color: var(--gold); }
+    .sg-masthead p {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-muted); margin-top: 0.8rem;
+    }
+
+    /* Section wrappers */
+    .sg-section { margin-bottom: 5rem; }
+    .sg-section-title {
+      font-family: var(--font-display);
+      font-size: 2rem; letter-spacing: 0.06em;
+      color: var(--bone); border-bottom: 1px solid var(--border);
+      padding-bottom: 0.8rem; margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .sg-section-num {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.2em; color: var(--gold);
+      background: rgba(232,196,32,0.1); border: 1px solid var(--gold-dim);
+      padding: 3px 9px; border-radius: 2px;
+    }
+
+    /* Component showcase boxes */
+    .sg-demo {
+      background: var(--surface-1); border: 1px solid var(--border);
+      padding: 2.5rem; margin-bottom: 2px;
+    }
+    .sg-demo--dark { background: var(--void); }
+    .sg-demo--grid { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+    .sg-demo--col { display: flex; flex-direction: column; gap: 1rem; }
+
+    /* Code label under each demo */
+    .sg-code {
+      background: var(--void); border: 1px solid var(--border);
+      border-top: none; padding: 0.8rem 1.2rem;
+      font-family: var(--font-mono); font-size: 0.65rem;
+      color: var(--text-muted); letter-spacing: 0.06em;
+      overflow-x: auto; white-space: pre;
+      margin-bottom: 2.5rem;
+    }
+    .sg-code .tag  { color: #88c0d0; }
+    .sg-code .attr { color: #a3be8c; }
+    .sg-code .val  { color: #ebcb8b; }
+    .sg-code .cls  { color: #81a1c1; }
+
+    /* Color swatches */
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 2px; }
+    .color-swatch { aspect-ratio: 1/0.7; position: relative; }
+    .color-swatch__info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.6); padding: 0.6rem 0.8rem;
+      backdrop-filter: blur(4px);
+    }
+    .color-swatch__name { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bone); }
+    .color-swatch__hex  { font-family: var(--font-mono); font-size: 0.56rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+    /* Type specimens */
+    .type-row { border-bottom: 1px solid var(--border); padding: 1.5rem 0; display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
+    .type-row:last-child { border-bottom: none; }
+    .type-meta { flex-shrink: 0; width: 180px; }
+    .type-meta .cls { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; color: var(--gold); display: block; margin-bottom: 0.2rem; }
+    .type-meta .desc { font-family: var(--font-mono); font-size: 0.56rem; color: var(--text-muted); }
+
+    /* Image spec cards */
+    .img-spec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; }
+    .img-spec-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.6rem;
+      position: relative; overflow: hidden;
+    }
+    .img-spec-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+    }
+    /* Visual ratio preview box */
+    .ratio-preview {
+      background: var(--surface-3); border: 1px solid var(--border-bright);
+      margin-bottom: 1rem; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .ratio-preview span {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+    }
+    /* Corner marks on ratio preview */
+    .ratio-preview::before {
+      content: ''; position: absolute; top: 5px; left: 5px;
+      width: 10px; height: 10px;
+      border-top: 1px solid var(--gold-dim); border-left: 1px solid var(--gold-dim);
+    }
+    .ratio-preview::after {
+      content: ''; position: absolute; bottom: 5px; right: 5px;
+      width: 10px; height: 10px;
+      border-bottom: 1px solid var(--gold-dim); border-right: 1px solid var(--gold-dim);
+    }
+    .img-spec-card h4 { font-family: var(--font-display); font-size: 1.2rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1; margin-bottom: 0.8rem; }
+    .img-spec-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+    .img-spec-row:last-child { border-bottom: none; }
+    .img-spec-row .lbl { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+    .img-spec-row .val { font-family: var(--font-mono); font-size: 0.66rem; color: var(--gold); }
+
+    /* Nav preview */
+    .nav-preview {
+      background: rgba(13,10,9,0.95); backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      padding: 0 clamp(1rem,4vw,2.5rem);
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .np-logo { display: flex; align-items: center; gap: 10px; }
+    .np-logo img { width: 38px; height: 38px; border-radius: 6px; background: var(--surface-2); }
+    .np-logo-fallback { width: 38px; height: 38px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 0.8rem; color: var(--gold); }
+    .np-wm { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: 0.06em; color: var(--bone); }
+    .np-wm .g { color: var(--gold); }
+    .np-wm .r { color: var(--crimson-bright); }
+    .np-links { display: flex; gap: 2px; }
+    .np-link { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.13em; color: var(--text-secondary); padding: 6px 13px; border-radius: 2px; }
+    .np-link.active { color: var(--gold); }
+
+    /* Blog post template preview */
+    .blog-template-preview {
+      background: var(--void); border: 1px solid var(--border);
+      padding: 2rem; display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .btp-img { width: 100%; aspect-ratio: 2/1; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem; }
+    .btp-img span { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+    .btp-cat { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.2em; text-transform: uppercase; }
+    .btp-title { font-family: var(--font-display); font-size: 1.8rem; color: var(--bone); letter-spacing: 0.02em; line-height: 1.05; }
+    .btp-meta { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+    .btp-body { font-family: var(--font-ui); font-size: 0.9rem; color: var(--text-secondary); line-height: 1.75; }
+    .btp-img-inline { width: 100%; aspect-ratio: 16/9; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+    .btp-img-half { width: 48%; aspect-ratio: 4/3; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+    .btp-pullquote { border-left: 3px solid var(--gold); background: var(--surface-1); padding: 1.2rem 1.5rem; font-family: var(--font-display); font-size: 1.3rem; color: var(--bone); line-height: 1.1; }
+
+    @media (max-width: 640px) {
+      .np-links { display: none; }
+      .type-meta { width: 100%; }
+    }
+
+  </style>
+</head>
+<body style="background:var(--void); color:var(--bone);">
+<header data-site-header></header>
+
+  <!-- ── MASTHEAD ── -->
+  <div class="sg-masthead">
+    <div class="sg-masthead-inner">
+      <h1>WHY<span>A</span>SMEK<br>Style Guide</h1>
+      <p>whyasmek.digital · Design System Reference · v1.0</p>
+    </div>
+  </div>
+
+  <main class="sg-page" id="main">
+
+    <!-- ════════════════════════════════════
+         01 — NAVIGATION
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">01</span> Navigation Bar
+      </h2>
+
+      <div class="sg-demo">
+        <div class="nav-preview">
+          <div class="np-logo">
+            <div class="np-logo-fallback" aria-hidden="true">W</div>
+            <span class="np-wm">WHY<span class="g">A</span>SME<span class="r">K</span></span>
+          </div>
+          <div class="np-links">
+            <span class="np-link active">Home</span>
+            <span class="np-link">About</span>
+            <span class="np-link">Gaming</span>
+            <span class="np-link">Music</span>
+            <span class="np-link">Gallery</span>
+            <span class="np-link">Blog</span>
+            <span class="np-link">Resources</span>
+            <span class="np-link">Contact</span>
+          </div>
+        </div>
+        <p style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-top:1rem;">
+          Active page link shown in gold. Logo: image + WHY<span style="color:var(--gold);">A</span>SME<span style="color:var(--crimson-bright);">K</span> wordmark.
+          Nav CSS and JS are identical on every single page — copy from WHYASMEK-MASTER-PROMPT.md.
+        </p>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         02 — COLOR PALETTE
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">02</span> Color Palette
+      </h2>
+
+      <div class="color-grid">
+        <div class="color-swatch" style="background:#e8c420;">
+          <div class="color-swatch__info"><p class="color-swatch__name">Gold</p><p class="color-swatch__hex">--gold · #e8c420</p></div>
+        </div>
+        <div class="color-swatch" style="background:#f5d832;">
+          <div class="color-swatch__info"><p class="color-swatch__name">Gold Bright</p><p class="color-swatch__hex">--gold-bright · #f5d832</p></div>
+        </div>
+        <div class="color-swatch" style="background:#b89a10;">
+          <div class="color-swatch__info"><p class="color-swatch__name">Gold Dim</p><p class="color-swatch__hex">--gold-dim · #b89a10</p></div>
+        </div>
+        <div class="color-swatch" style="background:#9b1a2a;">
+          <div class="color-swatch__info"><p class="color-swatch__name">Crimson</p><p class="color-swatch__hex">--crimson · #9b1a2a</p></div>
+        </div>
+        <div class="color-swatch" style="background:#c42038;">
+          <div class="color-swatch__info"><p class="color-swatch__name">Crimson Bright</p><p class="color-swatch__hex">--crimson-bright · #c42038</p></div>
+        </div>
+        <div class="color-swatch" style="background:#6b1020;">
+          <div class="color-swatch__info"><p class="color-swatch__name">Crimson Dim</p><p class="color-swatch__hex">--crimson-dim · #6b1020</p></div>
+        </div>
+        <div class="color-swatch" style="background:#e8e0d0;">
+          <div class="color-swatch__info"><p class="color-swatch__name">Bone</p><p class="color-swatch__hex">--bone · #e8e0d0</p></div>
+        </div>
+        <div class="color-swatch" style="background:#0d0a09; border:1px solid var(--border);">
+          <div class="color-swatch__info"><p class="color-swatch__name">Void</p><p class="color-swatch__hex">--void · #0d0a09</p></div>
+        </div>
+        <div class="color-swatch" style="background:#130e0c; border:1px solid var(--border);">
+          <div class="color-swatch__info"><p class="color-swatch__name">Surface 1</p><p class="color-swatch__hex">--surface-1 · #130e0c</p></div>
+        </div>
+        <div class="color-swatch" style="background:#1c1410; border:1px solid var(--border);">
+          <div class="color-swatch__info"><p class="color-swatch__name">Surface 2</p><p class="color-swatch__hex">--surface-2 · #1c1410</p></div>
+        </div>
+        <div class="color-swatch" style="background:#261c16; border:1px solid var(--border);">
+          <div class="color-swatch__info"><p class="color-swatch__name">Surface 3</p><p class="color-swatch__hex">--surface-3 · #261c16</p></div>
+        </div>
+        <div class="color-swatch" style="background:#8a7a6a;">
+          <div class="color-swatch__info"><p class="color-swatch__name">Text Secondary</p><p class="color-swatch__hex">--text-secondary · #8a7a6a</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         03 — TYPOGRAPHY
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">03</span> Typography
+      </h2>
+
+      <div class="sg-demo sg-demo--dark">
+
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="cls">.t-display-xl</span>
+            <span class="desc">Bebas Neue · clamp(4.5–11rem)</span>
+          </div>
+          <span class="t-display-xl" style="color:var(--bone);">GAMING</span>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="cls">.t-display-lg</span>
+            <span class="desc">Bebas Neue · clamp(2.8–5rem)</span>
+          </div>
+          <span class="t-display-lg" style="color:var(--bone);">Play. <span style="color:var(--gold);">Laugh.</span> Repeat.</span>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="cls">.t-display-md</span>
+            <span class="desc">Bebas Neue · clamp(1.8–2.5rem)</span>
+          </div>
+          <span class="t-display-md" style="color:var(--bone);">Single Player. No Compromise.</span>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="cls">.t-display-sm</span>
+            <span class="desc">Bebas Neue · 1.65rem</span>
+          </div>
+          <span class="t-display-sm" style="color:var(--bone);">Resident Evil (The Whole Series)</span>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="cls">.t-body-lg</span>
+            <span class="desc">Syne · clamp(0.88–1.05rem)</span>
+          </div>
+          <span class="t-body-lg" style="color:var(--text-secondary); max-width:600px;">A digital space fueled by pure passion and creativity — covering street photography, gaming, and everything in between.</span>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="cls">.t-body</span>
+            <span class="desc">Syne · 0.96rem</span>
+          </div>
+          <span class="t-body" style="color:var(--text-secondary);">I make something in Ableton every single day. Not always great, but it fuels my spirit.</span>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="cls">.t-label</span>
+            <span class="desc">Space Mono · 0.66rem · uppercase</span>
+          </div>
+          <span class="t-label" style="color:var(--gold);">Section Label</span>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="cls">.t-mono</span>
+            <span class="desc">Space Mono · 0.68rem</span>
+          </div>
+          <span class="t-mono" style="color:var(--text-muted);">May 2025 · 8 min read</span>
+        </div>
+
+      </div>
+
+      <!-- Color utilities -->
+      <div class="sg-demo sg-demo--dark sg-demo--grid" style="margin-top:2px;">
+        <span class="text-gold t-body-lg">.text-gold</span>
+        <span class="text-crimson t-body-lg">.text-crimson</span>
+        <span class="text-bone t-body-lg">.text-bone</span>
+        <span class="text-secondary t-body-lg">.text-secondary</span>
+        <span class="text-muted t-body-lg">.text-muted</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         04 — BUTTONS
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">04</span> Buttons
+      </h2>
+
+      <div class="sg-demo sg-demo--dark sg-demo--grid">
+        <a href="#" class="btn btn-gold" onclick="return false;">btn-gold — Primary CTA</a>
+        <a href="#" class="btn btn-ghost" onclick="return false;">btn-ghost — Secondary</a>
+        <a href="#" class="btn btn-crimson" onclick="return false;">btn-crimson — Alert / Live</a>
+      </div>
+      <div class="sg-code"><span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"#"</span> <span class="attr">class</span>=<span class="val">"btn btn-gold"</span><span class="tag">&gt;</span>Label<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"#"</span> <span class="attr">class</span>=<span class="val">"btn btn-ghost"</span><span class="tag">&gt;</span>Label<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"#"</span> <span class="attr">class</span>=<span class="val">"btn btn-crimson"</span><span class="tag">&gt;</span>Label<span class="tag">&lt;/a&gt;</span></div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         05 — TAGS & BADGES
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">05</span> Tags &amp; Badges
+      </h2>
+
+      <div class="sg-demo sg-demo--dark sg-demo--grid">
+        <span class="tag">Music Production</span>
+        <span class="tag">Gaming</span>
+        <div class="live-badge"><span class="live-dot"></span>Live</div>
+        <div class="live-badge"><span class="live-dot"></span>Anticipated</div>
+        <div class="live-badge"><span class="live-dot"></span>Cult Status</div>
+        <!-- Blog category tags -->
+        <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; padding:4px 10px; background:rgba(232,196,32,0.12); color:var(--gold); border:1px solid var(--gold-dim); border-radius:2px;">Music</span>
+        <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; padding:4px 10px; background:rgba(155,26,42,0.15); color:var(--crimson-bright); border:1px solid var(--crimson-dim); border-radius:2px;">Gaming</span>
+        <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; padding:4px 10px; background:rgba(184,176,160,0.08); color:var(--bone-dim); border:1px solid var(--border-bright); border-radius:2px;">On My Mind</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         06 — CARDS
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">06</span> Cards
+      </h2>
+
+      <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:2px; margin-bottom:2.5rem;">
+        <!-- Standard card -->
+        <div class="card">
+          <p class="t-label text-gold" style="margin-bottom:0.5rem;">Section Label</p>
+          <p class="t-display-sm" style="margin-bottom:0.6rem;">Card Title</p>
+          <p class="t-body" style="color:var(--text-secondary);">Standard card used across the site. Dark surface, gold accent on interaction.</p>
+        </div>
+
+        <!-- Blog post card -->
+        <div style="background:var(--surface-2); border:1px solid var(--border); padding:2rem; display:flex; flex-direction:column; gap:0.8rem; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--crimson), var(--gold)); transform:scaleX(0.4); transform-origin:left;"></div>
+          <span style="font-family:var(--font-mono); font-size:0.56rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold);">Music Production</span>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em; line-height:1;">Blog Post Card Title</p>
+          <p style="font-family:var(--font-ui); font-size:0.88rem; color:var(--text-secondary); line-height:1.7;">2–3 sentence excerpt. Specific and direct.</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
+            <span style="font-family:var(--font-mono); font-size:0.56rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted);">May 2025</span>
+            <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim);">Read →</span>
+          </div>
+        </div>
+
+        <!-- Pull quote card -->
+        <div style="background:var(--void); border:1px solid var(--border); border-left:4px solid var(--gold); padding:2rem; position:relative; overflow:hidden;">
+          <span style="position:absolute; top:-0.2em; right:0.1em; font-family:var(--font-display); font-size:8rem; color:var(--border); line-height:1; pointer-events:none;">"</span>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); line-height:1.15; letter-spacing:0.02em; position:relative; z-index:1;">"I'm at the point where I just want to <span style="color:var(--gold);">evolve</span> and perfect my craft."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         07 — SECTION LABEL
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">07</span> Section Label + Gold Rule
+      </h2>
+
+      <div class="sg-demo sg-demo--dark sg-demo--col">
+        <p class="section-label">Section Label</p>
+        <p class="t-display-lg">Heading That Follows <span class="text-gold">A Label.</span></p>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="sg-code"><span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="val">"section-label"</span><span class="tag">&gt;</span>Section Label<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;h2</span> <span class="attr">class</span>=<span class="val">"t-display-lg"</span><span class="tag">&gt;</span>Heading<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"gold-rule"</span><span class="tag">&gt;&lt;/div&gt;</span></div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         08 — IMAGE SPECIFICATIONS
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">08</span> Image Specifications
+      </h2>
+
+      <p class="t-body" style="color:var(--text-secondary); margin-bottom:2rem; max-width:680px;">
+        All images should be exported as <strong style="color:var(--bone);">.webp</strong> at the dimensions below.
+        Use Squoosh.app, Lightroom Export, or Photoshop Save for Web.
+        Quality 80–85% is sufficient for all categories.
+      </p>
+
+      <div class="img-spec-grid">
+
+        <!-- Hero background -->
+        <div class="img-spec-card">
+          <div class="ratio-preview" style="aspect-ratio:16/9; padding:2rem;"><span>16 : 9</span></div>
+          <h4>Hero Background</h4>
+          <div class="img-spec-row"><span class="lbl">Dimensions</span><span class="val">1920 × 1080px</span></div>
+          <div class="img-spec-row"><span class="lbl">Ratio</span><span class="val">16:9</span></div>
+          <div class="img-spec-row"><span class="lbl">Max Size</span><span class="val">300KB</span></div>
+          <div class="img-spec-row"><span class="lbl">Format</span><span class="val">.webp</span></div>
+          <div class="img-spec-row"><span class="lbl">Used On</span><span class="val">index, gaming, blog</span></div>
+        </div>
+
+        <!-- Photography landscape -->
+        <div class="img-spec-card">
+          <div class="ratio-preview" style="aspect-ratio:3/2; padding:2rem;"><span>3 : 2</span></div>
+          <h4>Photography — Landscape</h4>
+          <div class="img-spec-row"><span class="lbl">Dimensions</span><span class="val">1400 × 933px</span></div>
+          <div class="img-spec-row"><span class="lbl">Ratio</span><span class="val">3:2</span></div>
+          <div class="img-spec-row"><span class="lbl">Max Size</span><span class="val">180KB</span></div>
+          <div class="img-spec-row"><span class="lbl">Format</span><span class="val">.webp</span></div>
+          <div class="img-spec-row"><span class="lbl">Used On</span><span class="val">gallery.html</span></div>
+        </div>
+
+        <!-- Photography portrait -->
+        <div class="img-spec-card">
+          <div class="ratio-preview" style="aspect-ratio:2/3; padding:1rem;"><span>2 : 3</span></div>
+          <h4>Photography — Portrait</h4>
+          <div class="img-spec-row"><span class="lbl">Dimensions</span><span class="val">933 × 1400px</span></div>
+          <div class="img-spec-row"><span class="lbl">Ratio</span><span class="val">2:3</span></div>
+          <div class="img-spec-row"><span class="lbl">Max Size</span><span class="val">180KB</span></div>
+          <div class="img-spec-row"><span class="lbl">Format</span><span class="val">.webp</span></div>
+          <div class="img-spec-row"><span class="lbl">Notes</span><span class="val">CSS spans tall</span></div>
+        </div>
+
+        <!-- Logo files -->
+        <div class="img-spec-card">
+          <div class="ratio-preview" style="aspect-ratio:1/1; padding:2rem;"><span>1 : 1</span></div>
+          <h4>Logo Files</h4>
+          <div class="img-spec-row"><span class="lbl">Dimensions</span><span class="val">800 × 800px</span></div>
+          <div class="img-spec-row"><span class="lbl">Ratio</span><span class="val">1:1 square</span></div>
+          <div class="img-spec-row"><span class="lbl">Max Size</span><span class="val">150KB</span></div>
+          <div class="img-spec-row"><span class="lbl">Format</span><span class="val">.webp or .png</span></div>
+          <div class="img-spec-row"><span class="lbl">Background</span><span class="val">Transparent preferred</span></div>
+        </div>
+
+        <!-- Game cover art -->
+        <div class="img-spec-card">
+          <div class="ratio-preview" style="aspect-ratio:16/10; padding:2rem;"><span>16 : 10</span></div>
+          <h4>Game Cover Art</h4>
+          <div class="img-spec-row"><span class="lbl">Dimensions</span><span class="val">1280 × 800px</span></div>
+          <div class="img-spec-row"><span class="lbl">Ratio</span><span class="val">16:10</span></div>
+          <div class="img-spec-row"><span class="lbl">Max Size</span><span class="val">150KB</span></div>
+          <div class="img-spec-row"><span class="lbl">Format</span><span class="val">.webp</span></div>
+          <div class="img-spec-row"><span class="lbl">Tall covers</span><span class="val">object-position: top</span></div>
+        </div>
+
+        <!-- Blog hero -->
+        <div class="img-spec-card">
+          <div class="ratio-preview" style="aspect-ratio:2/1; padding:2rem;"><span>2 : 1</span></div>
+          <h4>Blog Post Hero</h4>
+          <div class="img-spec-row"><span class="lbl">Dimensions</span><span class="val">1400 × 700px</span></div>
+          <div class="img-spec-row"><span class="lbl">Ratio</span><span class="val">2:1</span></div>
+          <div class="img-spec-row"><span class="lbl">Max Size</span><span class="val">200KB</span></div>
+          <div class="img-spec-row"><span class="lbl">Format</span><span class="val">.webp</span></div>
+          <div class="img-spec-row"><span class="lbl">Used On</span><span class="val">blog.html articles</span></div>
+        </div>
+
+        <!-- Blog inline full -->
+        <div class="img-spec-card">
+          <div class="ratio-preview" style="aspect-ratio:16/9; padding:2rem;"><span>16 : 9</span></div>
+          <h4>Blog Inline — Full Width</h4>
+          <div class="img-spec-row"><span class="lbl">Dimensions</span><span class="val">1200 × 675px</span></div>
+          <div class="img-spec-row"><span class="lbl">Ratio</span><span class="val">16:9</span></div>
+          <div class="img-spec-row"><span class="lbl">Max Size</span><span class="val">150KB</span></div>
+          <div class="img-spec-row"><span class="lbl">Format</span><span class="val">.webp</span></div>
+          <div class="img-spec-row"><span class="lbl">Inside article</span><span class="val">Full column width</span></div>
+        </div>
+
+        <!-- Blog inline half -->
+        <div class="img-spec-card">
+          <div class="ratio-preview" style="aspect-ratio:4/3; padding:2rem;"><span>4 : 3</span></div>
+          <h4>Blog Inline — Half Width</h4>
+          <div class="img-spec-row"><span class="lbl">Dimensions</span><span class="val">700 × 525px</span></div>
+          <div class="img-spec-row"><span class="lbl">Ratio</span><span class="val">4:3</span></div>
+          <div class="img-spec-row"><span class="lbl">Max Size</span><span class="val">100KB</span></div>
+          <div class="img-spec-row"><span class="lbl">Format</span><span class="val">.webp</span></div>
+          <div class="img-spec-row"><span class="lbl">Inside article</span><span class="val">Side-by-side pair</span></div>
+        </div>
+
+        <!-- Nav logo -->
+        <div class="img-spec-card">
+          <div class="ratio-preview" style="aspect-ratio:1/1; padding:2rem;"><span>1 : 1</span></div>
+          <h4>Nav Logo Image</h4>
+          <div class="img-spec-row"><span class="lbl">Dimensions</span><span class="val">76 × 76px (2×)</span></div>
+          <div class="img-spec-row"><span class="lbl">Displayed at</span><span class="val">38 × 38px</span></div>
+          <div class="img-spec-row"><span class="lbl">Max Size</span><span class="val">20KB</span></div>
+          <div class="img-spec-row"><span class="lbl">Format</span><span class="val">.webp</span></div>
+          <div class="img-spec-row"><span class="lbl">File</span><span class="val">whyasmek_logo.webp</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         09 — BLOG POST STRUCTURE
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">09</span> Blog Post Layout — With Images
+      </h2>
+
+      <p class="t-body" style="color:var(--text-secondary); margin-bottom:2rem; max-width:680px;">
+        The layout a full blog article follows. Images slot in between paragraphs using the sizes from section 08.
+      </p>
+
+      <div class="blog-template-preview">
+
+        <!-- Hero image -->
+        <div class="btp-img"><span>Hero Image — 1400 × 700px (2:1)</span></div>
+
+        <!-- Meta -->
+        <span class="btp-cat" style="color:var(--gold);">Music Production</span>
+        <span class="btp-meta">May 2025 · 8 min read</span>
+
+        <!-- Title -->
+        <p class="btp-title">Post Title Goes Here in Bebas Neue</p>
+
+        <!-- Opening paragraph -->
+        <p class="btp-body">Opening paragraph of the article. Sets the scene. Written in Syne at 1rem, color: var(--text-secondary), line-height: 1.9.</p>
+
+        <!-- Full-width inline image -->
+        <div class="btp-img-inline"><span style="font-family:var(--font-mono); font-size:0.56rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted);">Inline Image — 1200 × 675px (16:9)</span></div>
+
+        <!-- Body copy continues -->
+        <p class="btp-body">More body text. Another paragraph. The article keeps going here with the content of the post.</p>
+
+        <!-- Section heading -->
+        <p style="font-family:var(--font-display); font-size:1.8rem; color:var(--bone); letter-spacing:0.03em;">Section Heading in Bebas</p>
+
+        <!-- Half-width images side by side -->
+        <div style="display:flex; gap:2px;">
+          <div class="btp-img-half"><span style="font-family:var(--font-mono); font-size:0.52rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); text-align:center; padding:0.5rem;">700 × 525px<br>(4:3) Half</span></div>
+          <div class="btp-img-half"><span style="font-family:var(--font-mono); font-size:0.52rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); text-align:center; padding:0.5rem;">700 × 525px<br>(4:3) Half</span></div>
+        </div>
+
+        <!-- Pull quote -->
+        <div class="btp-pullquote">"Pull quote or key takeaway from the article."</div>
+
+        <!-- Final paragraphs -->
+        <p class="btp-body">Closing thoughts. Personal reflection. Honest ending.</p>
+
+        <!-- Article footer -->
+        <div style="border-top:1px solid var(--border); padding-top:1rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.8rem; align-items:center; margin-top:0.5rem;">
+          <span class="btp-meta">Written by Whyasmek · Month Year</span>
+          <a href="#" class="btn btn-ghost" style="font-size:0.62rem; padding:8px 16px;" onclick="return false;">← All Posts</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         10 — FILE NAMING CONVENTION
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">10</span> File Naming Convention
+      </h2>
+
+      <div class="sg-demo sg-demo--dark">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; font-family:var(--font-mono); font-size:0.72rem;">
+          <div>
+            <p style="color:var(--gold); margin-bottom:0.8rem; letter-spacing:0.12em; text-transform:uppercase; font-size:0.6rem;">✓ Correct</p>
+            <p style="color:var(--bone); margin-bottom:0.4rem;">los-angeles-street-photo-1.webp</p>
+            <p style="color:var(--bone); margin-bottom:0.4rem;">boston-street-photo-3.webp</p>
+            <p style="color:var(--bone); margin-bottom:0.4rem;">apex-academy-logo.webp</p>
+            <p style="color:var(--bone); margin-bottom:0.4rem;">elden-ring-cover-art.webp</p>
+            <p style="color:var(--bone); margin-bottom:0.4rem;">blog-mixing-frequencies-hero.webp</p>
+            <p style="color:var(--bone); margin-bottom:0.4rem;">blog-armored-core-inline.webp</p>
+            <p style="color:var(--bone); margin-bottom:0.4rem;">whyasmek_logo.webp</p>
+          </div>
+          <div>
+            <p style="color:var(--crimson-bright); margin-bottom:0.8rem; letter-spacing:0.12em; text-transform:uppercase; font-size:0.6rem;">✗ Avoid</p>
+            <p style="color:var(--text-muted); margin-bottom:0.4rem;">Los Angeles Photo 1.webp</p>
+            <p style="color:var(--text-muted); margin-bottom:0.4rem;">BOSTON_STREET_PHOTO.webp</p>
+            <p style="color:var(--text-muted); margin-bottom:0.4rem;">ApexAcademyLOGO.png</p>
+            <p style="color:var(--text-muted); margin-bottom:0.4rem;">Elden Ring.jpg</p>
+            <p style="color:var(--text-muted); margin-bottom:0.4rem;">IMG_4821.jpg</p>
+            <p style="color:var(--text-muted); margin-bottom:0.4rem;">Untitled-1.png</p>
+            <p style="color:var(--text-muted); margin-bottom:0.4rem;">screenshot (1).jpeg</p>
+          </div>
+        </div>
+        <p style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-top:1.5rem;">
+          Rules: lowercase · hyphens not spaces or underscores · descriptive · .webp format · no special characters
+        </p>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         11 — BUILD DECISIONS & FINAL SPECS
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title">
+        <span class="sg-section-num">11</span> Build Decisions &amp; Final Specs
+      </h2>
+
+      <div class="sg-demo sg-demo--dark" style="display:flex; flex-direction:column; gap:1.6rem;">
+
+        <p style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold);">Rebuild — June 2025</p>
+
+        <!-- Analytics -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Google Analytics</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            The <code style="color:var(--gold);">G-47FCM78ST4</code> gtag.js snippet is in the <code style="color:var(--gold);">&lt;head&gt;</code> of all 9 deployable pages
+            (index, about, gaming, music, gallery, blog, resources, 404), inserted directly before the Google Fonts preconnect.
+            The <code style="color:var(--gold);">*1.html</code> drafts and this style guide are internal and intentionally excluded.
+          </p>
+        </div>
+
+        <!-- Shared interactions -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Shared interactions — whyasmek-ui.js</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            One small script (<code style="color:var(--gold);">whyasmek-ui.js</code>, loaded <code style="color:var(--gold);">defer</code> on every
+            <code style="color:var(--gold);">whyasmek-brand.css</code> page) holds two behaviors:
+            <strong style="color:var(--bone);">magnetic CTAs</strong> &mdash; <code style="color:var(--gold);">.btn-gold</code>/<code style="color:var(--gold);">.btn-crimson</code>
+            gently pull toward the cursor (skipped on touch + reduced-motion), and a <strong style="color:var(--bone);">blog reading-progress bar</strong>
+            that only activates where <code style="color:var(--gold);">#read-progress-bar</code> exists (post.html). The <strong style="color:var(--bone);">Days Making Beats</strong>
+            stat also counts up on scroll-into-view (inline on index + about). All three respect <code style="color:var(--gold);">prefers-reduced-motion</code>.
+          </p>
+        </div>
+
+        <!-- whyAsmek rendering -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">"whyAsmek" wordmark (homepage About strip)</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            The brief asked to render the name so it reads as <strong style="color:var(--bone);">"whyAsmek" — one word, no visible break</strong>.
+            A literal <code style="color:var(--gold);">&lt;br&gt;</code> would force a line break, so the decorative wordmark is rendered as a single word
+            <code style="color:var(--gold);">why&lt;span class="text-gold"&gt;A&lt;/span&gt;smek</code> (gold A) with no break, honoring the stated visual goal.
+          </p>
+        </div>
+
+        <!-- Dynamic / random behaviors -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Dynamic &amp; randomized elements</p>
+          <ul style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.8; margin:0.4rem 0 0 1.1rem;">
+            <li><strong style="color:var(--bone);">Days Making Beats</strong> — counts up from <strong style="color:var(--bone);">April 15, 2024</strong> in JS; the stat links to the Music page.</li>
+            <li><strong style="color:var(--bone);">Homepage Showcase</strong> — 4 photos chosen at random from <code style="color:var(--gold);">images/Gallery-images/</code> on every load.</li>
+            <li><strong style="color:var(--bone);">Gallery Vertical Showcase</strong> — 4 random portrait-orientation photos each load (orientation is tagged in the JS data array).</li>
+          </ul>
+        </div>
+
+        <!-- Image folders + specs -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Image folders (actual)</p>
+          <ul style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-secondary); line-height:1.8; margin:0.4rem 0 0 1.1rem;">
+            <li><span style="color:var(--gold);">images/Gallery-images/</span> — street &amp; event photography (.webp)</li>
+            <li><span style="color:var(--gold);">images/Gallery-images/Logos/</span> — client logos (apex, matrix, pazlo, whypsych)</li>
+            <li><span style="color:var(--gold);">images/Game-cover-art/</span> — game cover art (16:10 / box art)</li>
+          </ul>
+          <p style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-secondary); line-height:1.8; margin-top:0.8rem;">
+            Final size targets — heroes 1920&times;1080 (&le;300KB) · page heroes 1920&times;900 (&le;250KB) ·
+            photography 1400&times;933 / 933&times;1400 (&le;180KB) · logos 800&times;800 (&le;150KB) ·
+            game covers 1280&times;800 (&le;150KB) · blog hero 1400&times;700 (&le;200KB). Always .webp, hyphenated names.
+          </p>
+        </div>
+
+        <!-- Gaming note -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Gaming — cover art</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            Every game card uses real cover art except <strong style="color:var(--bone);">Resident Evil 9</strong>, which has no official box art yet
+            and intentionally uses the anticipated-style placeholder. Retro classics link to their resource: Scarface &rarr; Google Drive build,
+            Godfather I &amp; II &rarr; Resources (each with a known-issues disclaimer), the rest &rarr; Resources.
+          </p>
+        </div>
+
+        <!-- Blog architecture -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Blog architecture &mdash; no-build, Markdown-driven</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            <code style="color:var(--gold);">blog.html</code> is the index. <code style="color:var(--gold);">/js/blog.js</code> renders post cards from
+            <code style="color:var(--gold);">window.WHYASMEK_POSTS</code> (in <code style="color:var(--gold);">/js/posts-data.js</code>) into a container marked
+            <code style="color:var(--gold);">[data-feed="post"]</code> (with optional <code style="color:var(--gold);">[data-latest]</code> + <code style="color:var(--gold);">[data-list]</code>).
+            Each card links to <code style="color:var(--gold);">post.html?slug=&lt;id&gt;</code>.
+          </p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.6rem;">
+            <code style="color:var(--gold);">post.html</code> (<code style="color:var(--gold);">/js/post.js</code> + marked.js) reads the <code style="color:var(--gold);">slug</code>,
+            looks it up in <code style="color:var(--gold);">WHYASMEK_POSTS</code>, <code style="color:var(--gold);">fetch()</code>es its Markdown
+            <code style="color:var(--gold);">file</code>, and renders it. Unknown slug &rarr; "Post not found". Fetch needs an http origin (not <code style="color:var(--gold);">file://</code>).
+          </p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.6rem;">
+            <strong style="color:var(--bone);">Add a post:</strong> drop a Markdown file (front-matter + body) into
+            <code style="color:var(--gold);">posts/&lt;category&gt;/</code> (<code style="color:var(--gold);">game-reviews/</code>, <code style="color:var(--gold);">music/</code>,
+            <code style="color:var(--gold);">photography/</code>, <code style="color:var(--gold);">essays/</code>), then regenerate the manifest with
+            <code style="color:var(--gold);">node site/tools/build-manifest.js</code>. <em>Articles were merged into the blog &mdash; one post type now.</em>
+          </p>
+        </div>
+
+        <!-- PlayLab -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">PlayLab (formerly "Toolkits" / "Guides")</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            The interactive learning tools are branded <strong style="color:var(--bone);">PlayLab</strong> &mdash; in the main nav as "PlayLab". The hub is
+            <code style="color:var(--gold);">playlab.html</code>; individual labs live in <code style="color:var(--gold);">/playlab/</code>.
+            <strong style="color:var(--bone);">Eight are live</strong> (music-theory, chord-progression, melody-maker, instrument-frequencies,
+            compression, fabfilter-vocal-mixing, eq-gain-panning, mixing-toolkit) plus <strong style="color:var(--bone);">six "Coming Soon" stubs</strong>
+            (ableton-shortcuts, free-vsts, advanced-mixing, and the three sound-design pages). Old <code style="color:var(--gold);">/toolkits/*</code> and
+            <code style="color:var(--gold);">toolkits.html</code> URLs 301-redirect to the new paths (<code style="color:var(--gold);">_redirects</code> + a stub).
+          </p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.6rem;">
+            Two build patterns (see &sect;12): most labs load <code style="color:var(--gold);">/css/toolkit.css</code> and use the <code style="color:var(--gold);">tk-*</code>
+            framework; the heavy reskins (Music Theory, Compression, EQ/Gain/Panning, Mixing Toolkit) are <strong style="color:var(--bone);">self-contained</strong> &mdash;
+            they inline their own brand-token theme and intentionally don't load the shared sheet. Copy
+            <code style="color:var(--gold);">/playlab/_playlab-template.html</code> to start a new framework lab.
+          </p>
+        </div>
+
+        <!-- Resources page -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Resources page</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            Section order: <strong style="color:var(--bone);">PlayLab → Downloads → Abandonware → Mods → Zelda 64 → Tools</strong> (tabbed via <code style="color:var(--gold);">[data-tabs]</code>).
+            The lead section is a <strong style="color:var(--bone);">PlayLab centerpiece</strong> (<code style="color:var(--gold);">.rtk-card</code> icon cards for the live labs + a "Browse All Labs" button to the hub).
+            <strong style="color:var(--bone);">Downloads</strong> is grouped into <code style="color:var(--gold);">.dl-group</code> blocks &mdash; Drum Kits, Serum Presets, Modded Retro Games &mdash; with the tagline
+            <em>"I've done the hard work; all you have to do is download and play."</em> Scarface uses a real Drive link; the rest are placeholder
+            <code style="color:var(--gold);">drive-card</code>s awaiting URLs (swap the <code style="color:var(--gold);">href="#"</code>).
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         12. TOOLKIT PAGES — THE FRAMEWORK
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title"><span class="sg-section-num">12</span> Toolkit Pages — The Framework</h2>
+
+      <div class="sg-demo sg-demo--dark" style="display:flex; flex-direction:column; gap:1.6rem;">
+
+        <p style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold);">Standard — June 2025 · source of truth for all guides</p>
+
+        <!-- What -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">A toolkit page is a tabbed mini-app</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            Not a long scroll — <strong style="color:var(--bone);">one section visible at a time</strong>, switched from a categorized tab bar,
+            wrapped in consistent chrome: <code style="color:var(--gold);">header → hero → tab-nav → active panel → footer</code>.
+            Interactive wherever something can be heard or tried, and mobile-first. <strong style="color:var(--bone);">Every guide is built this way.</strong>
+          </p>
+        </div>
+
+        <!-- Framework files -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Three shared files</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            <code style="color:var(--gold);">/css/toolkit.css</code> — the design system (brand tokens, shell, components, functional palette, mobile rules).
+            <code style="color:var(--gold);">/js/toolkit.js</code> — behavior (tab router, sound engine, docked keyboard, table transform, <code style="color:var(--gold);">data-play</code>).
+            <code style="color:var(--gold);">/playlab/_playlab-template.html</code> — <strong style="color:var(--bone);">copy this to start a new guide.</strong>
+            They are self-contained (they do <strong style="color:var(--bone);">not</strong> load <code style="color:var(--gold);">whyasmek-brand.css</code> — that would collide with <code style="color:var(--gold);">.section</code>/<code style="color:var(--gold);">.container</code>).
+          </p>
+        </div>
+
+        <!-- Config -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">How it's wired</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            Each section is <code style="color:var(--gold);">&lt;section class="tk-panel" id="…" data-cat="…" data-label="…"&gt;</code> with a <code style="color:var(--gold);">.tk-panel__inner</code> inside.
+            A <code style="color:var(--gold);">&lt;div id="tk-tabs"&gt;</code> is the nav mount point. One config object drives it:
+          </p>
+          <div class="sg-code" style="margin-top:0.8rem; white-space:pre-wrap;">window.TOOLKIT_CONFIG = {
+  categories: [ { id:'basics', label:'Basics' }, { id:'tools', label:'Tools' } ],
+  start: 'intro',
+  dock: { type:'keyboard', range:[48,84] }   /* C3–C6, optional */
+};</div>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.6rem;">
+            The framework builds the <strong style="color:var(--bone);">two-row nav</strong> (categories + section pills), handles
+            <strong style="color:var(--bone);">hash routing + Back/Forward + remember-last-tab</strong>, auto-injects a
+            <strong style="color:var(--bone);">Prev/Next pager</strong>, and sets <code style="color:var(--gold);">role=tablist/tab/tabpanel</code> + arrow-key nav.
+            Call <code style="color:var(--gold);">Toolkit.go(id)</code> to switch a tab programmatically.
+          </p>
+        </div>
+
+        <!-- Nav patterns -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Two valid nav patterns</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            <strong style="color:var(--bone);">Two-row tab bar (default)</strong> — categories on top, the active category's sections as pills below.
+            Built automatically by <code style="color:var(--gold);">toolkit.js</code>. Best when a category has roughly <strong style="color:var(--bone);">≤ 8 sections</strong>
+            (e.g. Compression, the template).
+            <strong style="color:var(--bone);">Category dropdown</strong> — category buttons that open a grid of section links.
+            Use it for <strong style="color:var(--bone);">high-volume guides</strong> where a category would otherwise overflow the pill row
+            (e.g. Music Theory has 29 sections / 12 in one category). Either way the page must keep the same
+            <strong style="color:var(--bone);">behaviors</strong>: one panel visible, hash routing, Back/Forward, remember-last, and a Prev/Next pager.
+          </p>
+        </div>
+
+        <!-- Build patterns -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Two build patterns (both valid)</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            <strong style="color:var(--bone);">Framework page (default)</strong> — loads <code style="color:var(--gold);">/css/toolkit.css</code>, uses the
+            <code style="color:var(--gold);">tk-*</code> classes, keeps page-specific CSS minimal (most toolkits, e.g. Chord Progression, Melody Maker, the sound-design set).
+            <strong style="color:var(--bone);">Self-contained reskin</strong> — content-heavy pages with bespoke widgets
+            (Music Theory's circle of fifths, Compression's knob visualizers, EQ/Gain/Panning's frequency charts) that
+            <strong style="color:var(--bone);">intentionally inline their own theme</strong> and override or skip the framework. This is deliberate, not drift:
+            they use the <strong style="color:var(--bone);">brand token values</strong> (so they stay on-brand) but tune their own layout/nav. Don't force
+            <code style="color:var(--gold);">toolkit.css</code> onto them — it would collide with their bespoke <code style="color:var(--gold);">.section</code>/<code style="color:var(--gold);">.nav</code> rules.
+            New, simple toolkits should use the framework path; reskins of large existing guides may stay self-contained.
+          </p>
+        </div>
+
+        <!-- Components -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Components (use these — don't reinvent)</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            <code style="color:var(--gold);">.tk-sec-head</code> (num + title + intro) ·
+            <code style="color:var(--gold);">.tk-grid</code>/<code style="color:var(--gold);">.tk-card</code> ·
+            <code style="color:var(--gold);">.tk-callout</code>(<code style="color:var(--gold);">--warn</code>) ·
+            <code style="color:var(--gold);">.tk-lab</code> (gold top-bar + pulsing label + reset) ·
+            <code style="color:var(--gold);">.tk-opt</code>/<code style="color:var(--gold);">.tk-field</code> selectors ·
+            <code style="color:var(--gold);">.tk-play</code> chip · <code style="color:var(--gold);">.tk-chord</code> chip · <code style="color:var(--gold);">.tk-badge</code>.
+            <strong style="color:var(--bone);">Reference tables:</strong> <code style="color:var(--gold);">table.tk-table</code> with the notes column marked
+            <code style="color:var(--gold);">td.tk-note</code> — the framework moves it to a <strong style="color:var(--bone);">full-width row beneath</strong> each data row and
+            stacks to cards on phones (so no horizontal page overflow, ever).
+          </p>
+        </div>
+
+        <!-- Interactivity -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Interactivity rule</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            Anything that can be <em>heard or tried</em> gets a lab. Add <code style="color:var(--gold);">data-play="note|chord|seq"</code>
+            <code style="color:var(--gold);">data-notes="C E G"</code> <code style="color:var(--gold);">data-oct="4"</code> to any element — the shared
+            <strong style="color:var(--bone);">sound engine</strong> plays it (realistic piano) and lights the <strong style="color:var(--bone);">docked keyboard</strong>
+            (root gold, other notes crimson). API: <code style="color:var(--gold);">Toolkit.audio</code>, <code style="color:var(--gold);">Toolkit.dock.light()</code>.
+            Large hit areas always — make whole wedges/cells clickable, never just the label.
+          </p>
+        </div>
+
+        <!-- Palette + mobile -->
+        <div>
+          <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em;">Colour &amp; mobile discipline</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.7; margin-top:0.4rem;">
+            Brand only: void / gold / crimson / bone, Bebas (display) · Syne (body) · Space Mono (labels), <strong style="color:var(--bone);">ionicons, never emoji</strong>.
+            For categorical coding use the <strong style="color:var(--bone);">functional palette</strong> <code style="color:var(--gold);">--fn-1…--fn-5</code>
+            (gold / rose / teal / violet / amber — muted, warm) and <strong style="color:var(--bone);">always show a <code style="color:var(--gold);">.tk-legend</code></strong> — no raw neon blue/lime.
+            Mobile: zero page overflow, 40–44px tap targets, tables→cards, centered media, <code style="color:var(--gold);">prefers-reduced-motion</code> respected.
+          </p>
+        </div>
+
+        <!-- Recipe -->
+        <div style="background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--gold); padding:1rem 1.3rem;">
+          <p style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">New toolkit in 4 steps</p>
+          <p style="font-family:var(--font-ui); font-size:0.9rem; color:var(--text-secondary); line-height:1.8;">
+            1. Copy <code style="color:var(--gold);">/playlab/_playlab-template.html</code>. &nbsp; 2. Write your <code style="color:var(--gold);">.tk-panel</code> sections (set <code style="color:var(--gold);">data-cat</code> + <code style="color:var(--gold);">data-label</code>).
+            &nbsp; 3. List your categories in <code style="color:var(--gold);">TOOLKIT_CONFIG</code>. &nbsp; 4. Add labs with <code style="color:var(--gold);">data-play</code>. Done — nav, routing, pager, dock and mobile all come for free.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         13 · SHARED TABS & CURSOR
+    ════════════════════════════════════ -->
+    <section class="sg-section">
+      <h2 class="sg-section-title"><span class="sg-section-num">13</span> Shared Tabs &amp; Cursor</h2>
+      <p style="color:var(--text-secondary); max-width:60ch; margin-bottom:1.5rem;">
+        Two tab systems, by job. The <strong style="color:var(--bone);">lightweight tabs</strong> below
+        (<code style="color:var(--gold);">[data-tabs]</code>, in <code style="color:var(--gold);">/js/whyasmek-ui.js</code>)
+        are for simple content pages — <strong style="color:var(--bone);">gallery</strong> (Logos / Photos) and
+        <strong style="color:var(--bone);">resources</strong>. For full interactive mini-apps use the
+        <strong style="color:var(--bone);">toolkit framework</strong> (§12) instead.
+      </p>
+
+      <!-- live demo -->
+      <div class="tabs" data-tabs style="margin-bottom:2rem;">
+        <div class="tablist" role="tablist" aria-label="Demo">
+          <button role="tab" aria-controls="sg-tab-1">First</button>
+          <button role="tab" aria-controls="sg-tab-2">Second</button>
+          <button role="tab" aria-controls="sg-tab-3">Third</button>
+        </div>
+        <div id="sg-tab-1" role="tabpanel"><p style="color:var(--text-secondary);">Panel one. Arrow keys move between tabs; only the active panel is shown.</p></div>
+        <div id="sg-tab-2" role="tabpanel"><p style="color:var(--text-secondary);">Panel two. Built from <code style="color:var(--gold);">role="tab"</code> + <code style="color:var(--gold);">role="tabpanel"</code> inside a <code style="color:var(--gold);">[data-tabs]</code> root, matched by order.</p></div>
+        <div id="sg-tab-3" role="tabpanel"><p style="color:var(--text-secondary);">Panel three. Accessible: <code style="color:var(--gold);">aria-selected</code>, roving tabindex, reduced-motion safe.</p></div>
+      </div>
+
+      <pre style="background:var(--surface-1); border:1px solid var(--border); border-radius:8px; padding:1rem; overflow:auto; font-family:var(--font-mono); font-size:0.7rem; color:var(--bone-dim);"><code>&lt;div class="tabs" data-tabs&gt;
+  &lt;div class="tablist" role="tablist"&gt;
+    &lt;button role="tab" aria-controls="p1"&gt;First&lt;/button&gt;
+    &lt;button role="tab" aria-controls="p2"&gt;Second&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id="p1" role="tabpanel"&gt;…&lt;/div&gt;
+  &lt;div id="p2" role="tabpanel"&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+      <h3 style="font-family:var(--font-display); letter-spacing:0.04em; color:var(--bone); margin:2rem 0 0.6rem;">Custom cursor</h3>
+      <p style="color:var(--text-secondary); max-width:60ch;">
+        A gold dot + crimson trailing ring, site-wide via <code style="color:var(--gold);">/js/whyasmek-ui.js</code>.
+        Fine-pointer only; fully disabled under <code style="color:var(--gold);">prefers-reduced-motion</code> and on touch.
+        The shared cursor defers to a page's own bespoke cursor when one is present
+        (<code style="color:var(--gold);">#cursorRing</code>), so there's never a double cursor. Move your mouse to see it.
+      </p>
+    </section>
+
+    <!-- ════════════════════════════════════
+         FOOTER NOTE
+    ════════════════════════════════════ -->
+    <div style="border-top:1px solid var(--border); padding-top:2rem; margin-top:2rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; align-items:center;">
+      <p style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted);">Whyasmek Style Guide v1.0 · whyasmek.digital</p>
+      <p style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted);">See WHYASMEK-MASTER-PROMPT.md for update instructions</p>
+    </div>
+
+  </main><!-- /sg-page -->
+
+  <footer data-site-footer></footer>
+<script src="/js/whyasmek-ui.js" defer></script>
+</body>
+</html>

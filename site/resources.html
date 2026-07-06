@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Whyasmek's resources — abandonware sites, game mods, downloads, and things worth knowing about.">
+  <meta property="og:title" content="Resources — Whyasmek">
+  <meta property="og:url" content="https://whyasmek.digital/resources.html">
+  <meta name="theme-color" content="#e8c420">
+  <title>Resources — Whyasmek</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-47FCM78ST4');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+
+
+    /* ── HERO ── */
+    .page-hero {
+      min-height: 65vh; position: relative;
+      display: flex; align-items: flex-end;
+      padding: calc(var(--header-h) + 4rem) clamp(1.5rem, 6vw, 4rem) clamp(3rem, 8vh, 5rem);
+      overflow: hidden; background: var(--void);
+    }
+    .hero-mesh {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 90% 30%, rgba(155,26,42,0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 5% 90%, rgba(232,196,32,0.06) 0%, transparent 55%);
+    }
+    /* Terminal-style scanline texture */
+    .hero-scanlines {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 3px,
+        rgba(232,196,32,0.015) 3px, rgba(232,196,32,0.015) 4px
+      );
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 140px; background: linear-gradient(to bottom, transparent, var(--void));
+      z-index: 3; pointer-events: none;
+    }
+    .page-hero__content { position: relative; z-index: 4; max-width: var(--container-w); margin-inline: auto; width: 100%; }
+
+    /* Blinking cursor after heading */
+    .blink {
+      display: inline-block; width: 4px; height: 0.85em;
+      background: var(--gold); margin-left: 6px;
+      vertical-align: middle;
+      animation: blink 1.1s step-end infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* ── SHARED RESOURCE STYLES ── */
+
+    /* Section containers */
+    .resource-section {
+      padding-block: clamp(4rem,8vw,7rem);
+      position: relative; z-index: 2;
+    }
+    .resource-section--dark  { background: var(--void); }
+    .resource-section--surface { background: var(--surface-1); }
+    .resource-section--surface::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson-dim), var(--gold), var(--crimson-dim));
+    }
+
+    .section-header { margin-bottom: clamp(2.5rem,5vw,4rem); }
+
+    /* Resource card — used across all sections */
+    .res-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.8rem 2rem;
+      display: flex; flex-direction: column; gap: 0.8rem;
+      position: relative; overflow: hidden;
+      transition: background 0.25s var(--ease), border-color 0.25s;
+      text-decoration: none; color: inherit;
+    }
+    .res-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .res-card:hover { background: var(--surface-3); border-color: var(--border-bright); }
+    .res-card:hover::before { transform: scaleX(1); }
+
+    /* Left gold bar variant */
+    .res-card--bar {
+      border-left: 3px solid var(--border-bright);
+      transition: border-left-color 0.25s, background 0.25s, border-color 0.25s;
+    }
+    .res-card--bar:hover { border-left-color: var(--gold); }
+    .res-card--bar::before { display: none; }
+
+    .res-card__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    .res-card__name {
+      font-family: var(--font-display); font-size: 1.4rem;
+      color: var(--bone); letter-spacing: 0.03em; line-height: 1;
+      transition: color 0.2s;
+    }
+    .res-card:hover .res-card__name { color: var(--gold); }
+
+    .res-card__desc {
+      font-family: var(--font-ui); font-size: 0.9rem;
+      color: var(--text-secondary); line-height: 1.75;
+    }
+
+    .res-card__footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.4rem; }
+    .res-card__url {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.12em; color: var(--text-muted);
+      text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+      max-width: 240px;
+    }
+    .res-card__arrow {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-dim); flex-shrink: 0;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .res-card:hover .res-card__arrow { color: var(--gold); transform: translateX(4px); }
+
+    /* Type tag pill */
+    .res-tag {
+      font-family: var(--font-mono); font-size: 0.55rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 2px; flex-shrink: 0;
+    }
+    .res-tag--free    { background: rgba(0,213,75,0.1);   color: #00D54B;           border: 1px solid rgba(0,213,75,0.25); }
+    .res-tag--archive { background: rgba(232,196,32,0.1);  color: var(--gold);       border: 1px solid var(--gold-dim); }
+    .res-tag--mod     { background: rgba(155,26,42,0.15);  color: var(--crimson-bright); border: 1px solid var(--crimson-dim); }
+    .res-tag--dl      { background: rgba(100,130,220,0.1); color: #7ba0e0;           border: 1px solid rgba(100,130,220,0.25); }
+    .res-tag--tool    { background: rgba(184,176,160,0.1); color: var(--bone-dim);   border: 1px solid var(--border-bright); }
+    .res-tag--ph      { background: rgba(78,60,42,0.2);    color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* Resource grid layouts */
+    .res-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .res-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .res-list   { display: flex; flex-direction: column; gap: 2px; }
+
+    /* ── DRIVE DOWNLOAD CARD ── */
+    .drive-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 1.4rem;
+      padding: 1.4rem 1.8rem;
+      text-decoration: none; color: inherit;
+      position: relative; overflow: hidden;
+      transition: background 0.25s var(--ease), border-color 0.25s;
+    }
+    .drive-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, var(--crimson), var(--gold));
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.3s var(--ease);
+    }
+    .drive-card:hover { background: var(--surface-3); border-color: var(--border-bright); }
+    .drive-card:hover::before { transform: scaleY(1); }
+
+    .drive-card__icon {
+      width: 44px; height: 44px; border-radius: 6px;
+      background: var(--surface-1); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--text-muted); flex-shrink: 0;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .drive-card:hover .drive-card__icon { color: var(--gold); border-color: var(--gold-dim); }
+
+    .drive-card__info { flex: 1; min-width: 0; }
+    .drive-card__name {
+      font-family: var(--font-display); font-size: 1.2rem;
+      color: var(--bone); letter-spacing: 0.03em; line-height: 1;
+      transition: color 0.2s;
+    }
+    .drive-card:hover .drive-card__name { color: var(--gold); }
+    .drive-card__meta {
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-muted); margin-top: 0.3rem;
+    }
+    .drive-card__size {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--text-muted); flex-shrink: 0;
+    }
+    .drive-card__dl {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-dim); flex-shrink: 0;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .drive-card:hover .drive-card__dl { color: var(--gold); transform: translateY(-2px); }
+
+    /* ── MOD CARD ── */
+    .mod-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.8rem 2rem; display: flex; flex-direction: column; gap: 0.8rem;
+      text-decoration: none; color: inherit;
+      position: relative; overflow: hidden;
+      transition: background 0.25s var(--ease), border-color 0.25s;
+    }
+    .mod-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .mod-card:hover { background: var(--surface-3); border-color: var(--border-bright); }
+    .mod-card:hover::before { transform: scaleX(1); }
+
+    .mod-card__game {
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson-bright);
+    }
+    .mod-card__name {
+      font-family: var(--font-display); font-size: 1.3rem;
+      color: var(--bone); letter-spacing: 0.03em; line-height: 1.05;
+      transition: color 0.2s;
+    }
+    .mod-card:hover .mod-card__name { color: var(--gold); }
+    .mod-card__desc {
+      font-family: var(--font-ui); font-size: 0.88rem;
+      color: var(--text-secondary); line-height: 1.7;
+    }
+    .mod-card__footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.3rem; }
+    .mod-card__link {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-dim); transition: color 0.2s, transform 0.2s;
+    }
+    .mod-card:hover .mod-card__link { color: var(--gold); transform: translateX(4px); }
+
+    /* ── ZELDA FEATURED CALLOUT ── */
+    .zelda-card {
+      background: var(--void); border: 2px solid var(--gold-dim);
+      padding: clamp(2.5rem,5vw,4rem);
+      position: relative; overflow: hidden;
+    }
+    .zelda-card::before {
+      content: 'N64'; position: absolute;
+      top: -0.15em; right: -0.05em;
+      font-family: var(--font-display);
+      font-size: clamp(8rem,18vw,16rem);
+      color: transparent; -webkit-text-stroke: 1px var(--border);
+      user-select: none; pointer-events: none; line-height: 1;
+      transition: -webkit-text-stroke-color 0.3s;
+    }
+    .zelda-card:hover::before { -webkit-text-stroke-color: var(--border-bright); }
+    .zelda-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--crimson), var(--gold));
+    }
+
+    .zelda-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,5rem); align-items: center; }
+    .zelda-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 4rem);
+      line-height: 0.92; letter-spacing: 0.02em; color: var(--bone); margin-bottom: 1.2rem;
+    }
+    .zelda-title span { color: var(--gold); display: block; }
+    .zelda-body { display: flex; flex-direction: column; gap: 1rem; }
+    .zelda-body p { font-family: var(--font-ui); font-size: 0.96rem; color: var(--text-secondary); line-height: 1.85; }
+    .zelda-body strong { color: var(--bone); }
+
+    .zelda-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .zelda-stat {
+      background: var(--surface-1); border: 1px solid var(--border);
+      padding: 1.2rem; text-align: center;
+    }
+    .zelda-stat-num { font-family: var(--font-display); font-size: 2.2rem; color: var(--gold); line-height: 1; display: block; }
+    .zelda-stat-lbl { font-family: var(--font-mono); font-size: 0.54rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.3rem; display: block; }
+
+    /* ── SECTION RULE ── */
+    .section-rule { height: 1px; background: var(--border); position: relative; overflow: hidden; z-index: 2; }
+    .section-rule::before {
+      content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 60px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      animation: ruleSlide 4s ease-in-out infinite;
+    }
+    @keyframes ruleSlide {
+      0%,100% { transform: translateX(0); opacity: 1; }
+      50%     { transform: translateX(140px); opacity: 0.6; }
+    }
+
+    /* ── PLACEHOLDER STYLE ── */
+    .ph-note {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-muted); display: flex; align-items: center; gap: 8px;
+    }
+    .ph-note::before { content: '//'; color: var(--border-bright); }
+
+    /* ── TOOLKIT CENTERPIECE CARDS ── */
+    .rtk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .rtk-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 1.7rem 1.5rem; display: flex; flex-direction: column; gap: 0.7rem;
+      text-decoration: none; color: inherit; position: relative; overflow: hidden;
+      transition: background 0.25s var(--ease), border-color 0.25s, transform 0.25s var(--ease);
+    }
+    .rtk-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--crimson), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+    .rtk-card:hover { background: var(--surface-3); border-color: var(--border-bright); transform: translateY(-3px); }
+    .rtk-card:hover::before { transform: scaleX(1); }
+    .rtk-card__top { display: flex; align-items: center; justify-content: space-between; }
+    .rtk-card__icon { font-size: 1.9rem; color: var(--gold-dim); transition: color 0.25s; }
+    .rtk-card:hover .rtk-card__icon { color: var(--gold); }
+    .rtk-card__name { font-family: var(--font-display); font-size: 1.4rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1.05; transition: color 0.2s; }
+    .rtk-card:hover .rtk-card__name { color: var(--gold); }
+    .rtk-card__desc { font-family: var(--font-ui); font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; flex: 1; }
+    .rtk-card__arrow { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dim); margin-top: auto; }
+    .rtk-card:hover .rtk-card__arrow { color: var(--gold); }
+
+    /* ── DOWNLOAD GROUP SUBHEADINGS ── */
+    .dl-group { margin-top: clamp(2rem,4vw,3rem); }
+    .dl-group:first-of-type { margin-top: 0; }
+    .dl-group__title { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .dl-group__title ion-icon { font-size: 1.1rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .zelda-inner { grid-template-columns: 1fr; }
+      .res-grid-3 { grid-template-columns: 1fr 1fr; }
+      .rtk-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) { .rtk-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .res-grid-2, .res-grid-3 { grid-template-columns: 1fr; }
+      .zelda-stats { grid-template-columns: repeat(3, 1fr); }
+      .drive-card { flex-wrap: wrap; }
+    }
+
+  </style>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="site-header" data-site-header>
+    <a href="/index.html" class="logo-link" aria-label="Whyasmek Home">
+      <img src="/images/whyasmek_logo.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+      <span class="logo-wordmark">WHY<span class="accent-gold">A</span>SME<span class="accent-red">K</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/index.html"     class="nav-link">Home</a></li>
+        <li><a href="/about.html"     class="nav-link">About</a></li>
+        <li><a href="/gaming.html"    class="nav-link">Gaming</a></li>
+        <li><a href="/music.html"     class="nav-link">Music</a></li>
+        <li><a href="/gallery.html"   class="nav-link">Gallery</a></li>
+        <li><a href="/blog.html"      class="nav-link">Blog</a></li>
+        <li><a href="/resources.html" class="nav-link" aria-current="page" style="color:var(--gold);">Resources</a></li>
+        <li><a href="/contact.html"   class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════ -->
+    <section class="page-hero" aria-label="Resources hero">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="hero-scanlines" aria-hidden="true"></div>
+      <div class="page-hero__content">
+        <p class="hero-eyebrow fade-in">Downloads · Sites · Mods · Finds</p>
+        <h1 class="t-display-xl fade-in fade-in-delay-1">
+          RESOURCES<span class="blink" aria-hidden="true"></span>
+        </h1>
+        <p class="t-body-lg fade-in fade-in-delay-2" style="max-width:540px; margin-top:1.5rem; color:var(--text-secondary);">
+          Stuff I've found, things I use, links worth bookmarking.
+          Games, tools, downloads — organized so you can actually find what you need.
+        </p>
+      </div>
+    </section>
+
+    <!-- PAGE NAV removed — superseded by the [data-tabs] tab bar below -->
+
+    <!-- ════════════════════════════════════════
+         TOOLKITS — CENTERPIECE
+    ════════════════════════════════════════ -->
+    <div class="tabs resource-tabs" data-tabs>
+<div class="tablist" role="tablist" aria-label="Resources">
+  <button role="tab" aria-controls="toolkits">PlayLab</button>
+  <button role="tab" aria-controls="downloads">Downloads</button>
+  <button role="tab" aria-controls="abandonware">Abandonware</button>
+  <button role="tab" aria-controls="mods">Mods</button>
+  <button role="tab" aria-controls="zelda64">Zelda 64</button>
+  <button role="tab" aria-controls="tools">Tools</button>
+</div>
+<section class="resource-section resource-section--dark" id="toolkits" role="tabpanel" aria-labelledby="rtk-heading">
+      <div class="container">
+
+        <div class="section-header fade-in">
+          <p class="section-label">Made by Me · Free to Use</p>
+          <h2 class="t-display-lg" id="rtk-heading">The <span class="text-gold">PlayLab.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:580px; margin-top:1rem;">
+            Interactive production references I build and actually use — music theory, mixing, sound design and more.
+            Open one below, or browse the full set on the PlayLab hub.
+          </p>
+        </div>
+
+        <div class="rtk-grid">
+
+          <a href="/playlab/music-theory.html" class="rtk-card fade-in">
+            <div class="rtk-card__top"><ion-icon class="rtk-card__icon" name="musical-notes-outline" aria-hidden="true"></ion-icon><span class="res-tag res-tag--free">Live</span></div>
+            <h3 class="rtk-card__name">Music Theory</h3>
+            <p class="rtk-card__desc">Scales, modes, chords, progressions and the Circle of Fifths — interactive piano + audio.</p>
+            <span class="rtk-card__arrow">Open toolkit →</span>
+          </a>
+
+          <a href="/playlab/mixing-toolkit.html" class="rtk-card fade-in fade-in-delay-1">
+            <div class="rtk-card__top"><ion-icon class="rtk-card__icon" name="search-circle-outline" aria-hidden="true"></ion-icon><span class="res-tag res-tag--free">Live</span></div>
+            <h3 class="rtk-card__name">Mixing Toolkit</h3>
+            <p class="rtk-card__desc">A full start-to-finish mix workflow using only stock Ableton plugins — EQ to loudness.</p>
+            <span class="rtk-card__arrow">Open toolkit →</span>
+          </a>
+
+          <a href="/playlab/fabfilter-vocal-mixing.html" class="rtk-card fade-in fade-in-delay-2">
+            <div class="rtk-card__top"><ion-icon class="rtk-card__icon" name="mic-outline" aria-hidden="true"></ion-icon><span class="res-tag res-tag--free">Live</span></div>
+            <h3 class="rtk-card__name">Vocal Mixing</h3>
+            <p class="rtk-card__desc">A step-by-step FabFilter vocal chain — EQ, compression, de-essing, saturation, reverb.</p>
+            <span class="rtk-card__arrow">Open toolkit →</span>
+          </a>
+
+          <a href="/playlab/compression.html" class="rtk-card fade-in fade-in-delay-3">
+            <div class="rtk-card__top"><ion-icon class="rtk-card__icon" name="options-outline" aria-hidden="true"></ion-icon><span class="res-tag res-tag--free">Live</span></div>
+            <h3 class="rtk-card__name">Compression</h3>
+            <p class="rtk-card__desc">A complete Pro-C3 compression reference — thresholds, ratios, attack and release.</p>
+            <span class="rtk-card__arrow">Open toolkit →</span>
+          </a>
+
+        </div>
+
+        <div class="fade-in" style="margin-top:2px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; padding:1.6rem 2rem; background:var(--surface-1); border:1px solid var(--border-bright); border-left:3px solid var(--gold);">
+          <div>
+            <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--bone); letter-spacing:0.03em; line-height:1;">Nine more in the works</p>
+            <p class="t-body" style="color:var(--text-secondary); margin-top:0.3rem;">Instrument frequencies, chord progressions, melody, Ableton shortcuts, free VSTs, sound design and more.</p>
+          </div>
+          <a href="/playlab.html" class="btn btn-gold" style="flex-shrink:0;">Browse All Labs →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         GOOGLE DRIVE DOWNLOADS
+    ════════════════════════════════════════ -->
+    <section class="resource-section resource-section--surface" id="downloads" role="tabpanel" aria-labelledby="dl-heading">
+      <div class="container">
+
+        <div class="section-header fade-in">
+          <p class="section-label">Direct Downloads · Free</p>
+          <h2 class="t-display-lg" id="dl-heading">My <span class="text-gold">Downloads.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:600px; margin-top:1rem;">
+            Drum kits, Serum presets, and modded retro games — packaged and ready to go.
+            <strong style="color:var(--bone);">I've done the hard work; all you have to do is download and play.</strong>
+            Everything's hosted on Google Drive, free to grab.
+          </p>
+        </div>
+
+        <!-- DRUM KITS -->
+        <div class="dl-group fade-in">
+          <p class="dl-group__title"><ion-icon name="disc-outline" aria-hidden="true"></ion-icon> Drum Kits</p>
+          <div class="res-list" style="gap:2px;">
+            <a href="#" class="drive-card" aria-label="Download — Whyasmek Trap Kit">
+              <div class="drive-card__icon" aria-hidden="true"><ion-icon name="disc-outline"></ion-icon></div>
+              <div class="drive-card__info"><p class="drive-card__name">Whyasmek Trap Kit — Vol. 1</p><p class="drive-card__meta">WAV · 808s · Kicks · Snares · Hats</p></div>
+              <span class="res-tag res-tag--ph" style="flex-shrink:0;">Link Coming Soon</span>
+              <span class="drive-card__dl">↓ Drive</span>
+            </a>
+            <a href="#" class="drive-card" aria-label="Download — Boom Bap Essentials">
+              <div class="drive-card__icon" aria-hidden="true"><ion-icon name="disc-outline"></ion-icon></div>
+              <div class="drive-card__info"><p class="drive-card__name">Boom Bap Essentials</p><p class="drive-card__meta">WAV · Dusty kicks · Snappy snares · Vinyl perc</p></div>
+              <span class="res-tag res-tag--ph" style="flex-shrink:0;">Link Coming Soon</span>
+              <span class="drive-card__dl">↓ Drive</span>
+            </a>
+            <a href="#" class="drive-card" aria-label="Download — 808 and Percussion Pack">
+              <div class="drive-card__icon" aria-hidden="true"><ion-icon name="disc-outline"></ion-icon></div>
+              <div class="drive-card__info"><p class="drive-card__name">808 &amp; Percussion Pack</p><p class="drive-card__meta">WAV · Tuned 808s · Shakers · Rims · Toms</p></div>
+              <span class="res-tag res-tag--ph" style="flex-shrink:0;">Link Coming Soon</span>
+              <span class="drive-card__dl">↓ Drive</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SERUM PRESETS -->
+        <div class="dl-group fade-in">
+          <p class="dl-group__title"><ion-icon name="color-wand-outline" aria-hidden="true"></ion-icon> Serum Presets</p>
+          <div class="res-list" style="gap:2px;">
+            <a href="#" class="drive-card" aria-label="Download — Serum Bank Vol 1">
+              <div class="drive-card__icon" aria-hidden="true"><ion-icon name="color-wand-outline"></ion-icon></div>
+              <div class="drive-card__info"><p class="drive-card__name">Whyasmek Serum Bank — Vol. 1</p><p class="drive-card__meta">FXP · Basses · Leads · Plucks · Keys</p></div>
+              <span class="res-tag res-tag--ph" style="flex-shrink:0;">Link Coming Soon</span>
+              <span class="drive-card__dl">↓ Drive</span>
+            </a>
+            <a href="#" class="drive-card" aria-label="Download — Spectral Pads and Leads">
+              <div class="drive-card__icon" aria-hidden="true"><ion-icon name="color-wand-outline"></ion-icon></div>
+              <div class="drive-card__info"><p class="drive-card__name">Spectral Pads &amp; Leads</p><p class="drive-card__meta">FXP · Ambient pads · Space-themed leads</p></div>
+              <span class="res-tag res-tag--ph" style="flex-shrink:0;">Link Coming Soon</span>
+              <span class="drive-card__dl">↓ Drive</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- MODDED RETRO GAMES -->
+        <div class="dl-group fade-in">
+          <p class="dl-group__title"><ion-icon name="game-controller-outline" aria-hidden="true"></ion-icon> Modded Retro Games</p>
+          <div class="res-list" style="gap:2px;">
+            <a href="https://drive.google.com/drive/folders/1WcSLh_K7dT7OgM2fOo_e1IEv3AfP2Ayg" target="_blank" rel="noopener" class="drive-card" aria-label="Download — Scarface The World Is Yours">
+              <div class="drive-card__icon" aria-hidden="true"><ion-icon name="game-controller-outline"></ion-icon></div>
+              <div class="drive-card__info"><p class="drive-card__name">Scarface: The World Is Yours</p><p class="drive-card__meta">PC · Modern controller support · Runs on Windows 11</p></div>
+              <span class="res-tag res-tag--free" style="flex-shrink:0;">Free</span>
+              <span class="drive-card__dl">↓ Drive</span>
+            </a>
+            <a href="#" class="drive-card" aria-label="Download — The Godfather">
+              <div class="drive-card__icon" aria-hidden="true"><ion-icon name="game-controller-outline"></ion-icon></div>
+              <div class="drive-card__info"><p class="drive-card__name">The Godfather (Part I &amp; II)</p><p class="drive-card__meta">PC · Community-patched · Setup notes included</p></div>
+              <span class="res-tag res-tag--ph" style="flex-shrink:0;">Link Coming Soon</span>
+              <span class="drive-card__dl">↓ Drive</span>
+            </a>
+            <a href="#" class="drive-card" aria-label="Download — Marc Ecko Getting Up">
+              <div class="drive-card__icon" aria-hidden="true"><ion-icon name="game-controller-outline"></ion-icon></div>
+              <div class="drive-card__info"><p class="drive-card__name">Marc Ecko's Getting Up</p><p class="drive-card__meta">PC · Modern fixes · Controller mapping</p></div>
+              <span class="res-tag res-tag--ph" style="flex-shrink:0;">Link Coming Soon</span>
+              <span class="drive-card__dl">↓ Drive</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- How to add a Drive link -->
+        <div class="fade-in" style="margin-top:2.5rem; background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--gold); padding:1.4rem 1.8rem;">
+          <p style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.6rem;">// How to add a download</p>
+          <p class="t-body" style="color:var(--text-secondary); line-height:1.8;">
+            Upload your file to Google Drive → right-click → Share → Anyone with the link → Copy link.
+            Replace the <code style="color:var(--gold); background:var(--void); padding:2px 6px; border-radius:2px;">href="#"</code> on any drive-card above with that link.
+            Update the name, meta, and icon to match the file type.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         ABANDONWARE / OLD GAMES
+    ════════════════════════════════════════ -->
+    <section class="resource-section resource-section--dark" id="abandonware" role="tabpanel" aria-labelledby="abandon-heading">
+      <div class="container">
+
+        <div class="section-header fade-in">
+          <p class="section-label">Classic Games</p>
+          <h2 class="t-display-lg" id="abandon-heading">
+            Old Games Deserve<br>a <span class="text-gold">Second Life.</span>
+          </h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:580px; margin-top:1rem;">
+            Some of the best games ever made aren't on any storefront. Publishers have moved on, servers are down,
+            and disc copies cost a fortune on eBay. These sites exist to preserve them.
+            They're not replacements for games you can still buy — they're archives for games you literally can't.
+          </p>
+        </div>
+
+        <div class="res-list">
+
+          <!-- My Abandonware -->
+          <a href="https://www.myabandonware.com" target="_blank" rel="noopener"
+             class="res-card res-card--bar fade-in"
+             aria-label="Visit My Abandonware">
+            <div class="res-card__header">
+              <h3 class="res-card__name">My Abandonware</h3>
+              <span class="res-tag res-tag--free">Free</span>
+            </div>
+            <p class="res-card__desc">
+              The biggest abandonware library on the internet. Thousands of DOS, Windows, Amiga, and old console games
+              that are no longer sold anywhere. Clean interface, fast downloads. If the game is old enough, it's probably here.
+            </p>
+            <div class="res-card__footer">
+              <span class="res-card__url">myabandonware.com</span>
+              <span class="res-card__arrow">Visit →</span>
+            </div>
+          </a>
+
+          <!-- Internet Archive -->
+          <a href="https://archive.org/details/software" target="_blank" rel="noopener"
+             class="res-card res-card--bar fade-in"
+             aria-label="Visit Internet Archive Software Collection">
+            <div class="res-card__header">
+              <h3 class="res-card__name">Internet Archive — Software Library</h3>
+              <span class="res-tag res-tag--archive">Archive</span>
+            </div>
+            <p class="res-card__desc">
+              The non-profit digital preservation project. Beyond games it archives everything —
+              but the software and games section runs MS-DOS titles directly in the browser with no download.
+              Incredible for quick nostalgia hits. Scarface: The World Is Yours is in there.
+            </p>
+            <div class="res-card__footer">
+              <span class="res-card__url">archive.org/details/software</span>
+              <span class="res-card__arrow">Visit →</span>
+            </div>
+          </a>
+
+          <!-- Old Games Download -->
+          <a href="https://www.oldgamesdownload.com" target="_blank" rel="noopener"
+             class="res-card res-card--bar fade-in"
+             aria-label="Visit Old Games Download">
+            <div class="res-card__header">
+              <h3 class="res-card__name">Old Games Download</h3>
+              <span class="res-tag res-tag--free">Free</span>
+            </div>
+            <p class="res-card__desc">
+              Straightforward archive of abandonware games with direct downloads.
+              Good backup source when My Abandonware doesn't have something.
+              Organized by platform and genre, no account needed.
+            </p>
+            <div class="res-card__footer">
+              <span class="res-card__url">oldgamesdownload.com</span>
+              <span class="res-card__arrow">Visit →</span>
+            </div>
+          </a>
+
+          <!-- Vimm's Lair -->
+          <a href="https://vimm.net" target="_blank" rel="noopener"
+             class="res-card res-card--bar fade-in"
+             aria-label="Visit Vimm's Lair">
+            <div class="res-card__header">
+              <h3 class="res-card__name">Vimm's Lair</h3>
+              <span class="res-tag res-tag--archive">Archive</span>
+            </div>
+            <p class="res-card__desc">
+              Console ROM archive. N64, PS1, PS2, GameCube, Wii — essentially every classic console covered.
+              One of the oldest and most respected preservation sites.
+              If you want to play Ocarina of Time or the original Scarface on an emulator, start here.
+            </p>
+            <div class="res-card__footer">
+              <span class="res-card__url">vimm.net</span>
+              <span class="res-card__arrow">Visit →</span>
+            </div>
+          </a>
+
+          <!-- GOG -->
+          <a href="https://www.gog.com" target="_blank" rel="noopener"
+             class="res-card res-card--bar fade-in"
+             aria-label="Visit GOG.com">
+            <div class="res-card__header">
+              <h3 class="res-card__name">GOG.com</h3>
+              <span class="res-tag res-tag--tool">Paid · DRM-Free</span>
+            </div>
+            <p class="res-card__desc">
+              Not abandonware — but GOG sells classic games DRM-free, patched to run on modern hardware.
+              If a game you want is here, buy it. They do the hard work of making old games work
+              on current systems so you don't have to. Worth checking before hunting for a free version.
+            </p>
+            <div class="res-card__footer">
+              <span class="res-card__url">gog.com</span>
+              <span class="res-card__arrow">Visit →</span>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         GAME MODS
+    ════════════════════════════════════════ -->
+    <section class="resource-section resource-section--surface" id="mods" role="tabpanel" aria-labelledby="mods-heading">
+      <div class="container">
+
+        <div class="section-header fade-in">
+          <p class="section-label">Community Mods</p>
+          <h2 class="t-display-lg" id="mods-heading">Mods Worth <span class="text-gold">Your Time.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:580px; margin-top:1rem;">
+            The modding community has extended the life of games that would've been forgotten years ago.
+            These are the mods I've either used, tracked, or found genuinely impressive.
+            More get added as I find them.
+          </p>
+        </div>
+
+        <div class="res-grid-3">
+
+          <!-- Placeholder mod 1 -->
+          <div class="mod-card fade-in">
+            <span class="mod-card__game">Resident Evil 4 Remake</span>
+            <h3 class="mod-card__name">Placeholder Mod Name</h3>
+            <p class="mod-card__desc">Description of what this mod adds, changes, or improves. Keep it specific — why this mod, why it's worth installing.</p>
+            <div class="mod-card__footer">
+              <span class="res-tag res-tag--ph">Link Coming Soon</span>
+              <span class="mod-card__link">Nexus Mods →</span>
+            </div>
+          </div>
+
+          <!-- Placeholder mod 2 -->
+          <div class="mod-card fade-in fade-in-delay-1">
+            <span class="mod-card__game">Cyberpunk 2077</span>
+            <h3 class="mod-card__name">Placeholder Mod Name</h3>
+            <p class="mod-card__desc">Description of what this mod adds, changes, or improves. Keep it specific — why this mod, why it's worth installing.</p>
+            <div class="mod-card__footer">
+              <span class="res-tag res-tag--ph">Link Coming Soon</span>
+              <span class="mod-card__link">Nexus Mods →</span>
+            </div>
+          </div>
+
+          <!-- Placeholder mod 3 -->
+          <div class="mod-card fade-in fade-in-delay-2">
+            <span class="mod-card__game">Elden Ring</span>
+            <h3 class="mod-card__name">Placeholder Mod Name</h3>
+            <p class="mod-card__desc">Description of what this mod adds, changes, or improves. Keep it specific — why this mod, why it's worth installing.</p>
+            <div class="mod-card__footer">
+              <span class="res-tag res-tag--ph">Link Coming Soon</span>
+              <span class="mod-card__link">Nexus Mods →</span>
+            </div>
+          </div>
+
+          <!-- Placeholder mod 4 -->
+          <div class="mod-card fade-in">
+            <span class="mod-card__game">Grand Theft Auto V</span>
+            <h3 class="mod-card__name">Placeholder Mod Name</h3>
+            <p class="mod-card__desc">Description of what this mod adds, changes, or improves. Keep it specific — why this mod, why it's worth installing.</p>
+            <div class="mod-card__footer">
+              <span class="res-tag res-tag--ph">Link Coming Soon</span>
+              <span class="mod-card__link">GTA5-Mods →</span>
+            </div>
+          </div>
+
+          <!-- Placeholder mod 5 -->
+          <div class="mod-card fade-in fade-in-delay-1">
+            <span class="mod-card__game">Resident Evil Village</span>
+            <h3 class="mod-card__name">Placeholder Mod Name</h3>
+            <p class="mod-card__desc">Description of what this mod adds, changes, or improves. Keep it specific — why this mod, why it's worth installing.</p>
+            <div class="mod-card__footer">
+              <span class="res-tag res-tag--ph">Link Coming Soon</span>
+              <span class="mod-card__link">Nexus Mods →</span>
+            </div>
+          </div>
+
+          <!-- Placeholder mod 6 -->
+          <div class="mod-card fade-in fade-in-delay-2">
+            <span class="mod-card__game">Armored Core VI</span>
+            <h3 class="mod-card__name">Placeholder Mod Name</h3>
+            <p class="mod-card__desc">Description of what this mod adds, changes, or improves. Keep it specific — why this mod, why it's worth installing.</p>
+            <div class="mod-card__footer">
+              <span class="res-tag res-tag--ph">Link Coming Soon</span>
+              <span class="mod-card__link">Nexus Mods →</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Nexus Mods CTA -->
+        <div class="fade-in" style="margin-top:2.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; padding:1.6rem 2rem; background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--gold-dim);">
+          <div>
+            <p style="font-family:var(--font-display); font-size:1.3rem; color:var(--bone); letter-spacing:0.03em; line-height:1;">Looking for mods yourself?</p>
+            <p class="t-body" style="color:var(--text-secondary); margin-top:0.3rem;">Nexus Mods is the largest modding community — start there for anything PC.</p>
+          </div>
+          <a href="https://www.nexusmods.com" target="_blank" rel="noopener" class="btn btn-ghost">Visit Nexus Mods →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         ZELDA 64 DECOMPILATION — FEATURED
+    ════════════════════════════════════════ -->
+    <section class="resource-section resource-section--dark" id="zelda64" role="tabpanel" aria-labelledby="zelda-heading">
+      <div class="container">
+
+        <div class="section-header fade-in">
+          <p class="section-label">Preservation Landmark</p>
+        </div>
+
+        <div class="zelda-card fade-in">
+          <div class="zelda-inner">
+
+            <div>
+              <h2 class="zelda-title" id="zelda-heading">
+                The Zelda 64
+                <span>Decompilation</span>
+                Project.
+              </h2>
+              <div class="zelda-body">
+                <p>
+                  A community of developers reverse-engineered the N64 versions of
+                  <strong>The Legend of Zelda: Ocarina of Time</strong> and
+                  <strong>Majora's Mask</strong> — turning the original compiled game code
+                  back into readable, portable C source code without using any of Nintendo's tools.
+                </p>
+                <p>
+                  This means the games can now be compiled and run natively on modern hardware,
+                  ported to other platforms, and modified at a code level rather than just patching ROM bytes.
+                  It's one of the most technically impressive preservation achievements in gaming history —
+                  <strong>and it was done entirely by volunteers.</strong>
+                </p>
+                <p>
+                  The practical results are already here: PC ports, HD texture packs that respect the original art,
+                  and mods that would have been impossible with the original ROM format.
+                  This is what game preservation should look like.
+                </p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:0.5rem;">
+                  <a href="https://github.com/zeldaret/oot" target="_blank" rel="noopener" class="btn btn-gold">
+                    View on GitHub →
+                  </a>
+                  <a href="https://zelda64recomp.com" target="_blank" rel="noopener" class="btn btn-ghost">
+                    Zelda 64 Recompiled →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="zelda-stats">
+                <div class="zelda-stat">
+                  <span class="zelda-stat-num">100%</span>
+                  <span class="zelda-stat-lbl">Decomp'd</span>
+                </div>
+                <div class="zelda-stat">
+                  <span class="zelda-stat-num">2</span>
+                  <span class="zelda-stat-lbl">Games</span>
+                </div>
+                <div class="zelda-stat">
+                  <span class="zelda-stat-num">∞</span>
+                  <span class="zelda-stat-lbl">Ports</span>
+                </div>
+              </div>
+
+              <div style="margin-top:2px; background:var(--surface-1); border:1px solid var(--border); padding:1.4rem 1.6rem; display:flex; flex-direction:column; gap:0.8rem;">
+                <span style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold);">What This Enables</span>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:0.6rem;">
+                  <li style="font-family:var(--font-ui); font-size:0.88rem; color:var(--text-secondary); padding-left:1rem; border-left:1px solid var(--border-bright);">Native PC port — runs without emulation</li>
+                  <li style="font-family:var(--font-ui); font-size:0.88rem; color:var(--text-secondary); padding-left:1rem; border-left:1px solid var(--border-bright);">Widescreen, 60fps, high resolution</li>
+                  <li style="font-family:var(--font-ui); font-size:0.88rem; color:var(--text-secondary); padding-left:1rem; border-left:1px solid var(--border-bright);">Deep modding — texture, model, code level</li>
+                  <li style="font-family:var(--font-ui); font-size:0.88rem; color:var(--text-secondary); padding-left:1rem; border-left:1px solid var(--border-bright);">Ports to Switch, Android, Wii U</li>
+                  <li style="font-family:var(--font-ui); font-size:0.88rem; color:var(--text-secondary); padding-left:1rem; border-left:1px solid var(--border-bright);">Long-term preservation, no emulator needed</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-rule" role="separator"></div>
+
+    <!-- ════════════════════════════════════════
+         TOOLS & LINKS
+    ════════════════════════════════════════ -->
+    <section class="resource-section resource-section--dark" id="tools" role="tabpanel" aria-labelledby="tools-heading">
+      <div class="container">
+
+        <div class="section-header fade-in">
+          <p class="section-label">Tools &amp; Links</p>
+          <h2 class="t-display-lg" id="tools-heading">Stuff I <span class="text-gold">Actually Use.</span></h2>
+          <p class="t-body" style="color:var(--text-secondary); max-width:580px; margin-top:1rem;">
+            Software, sites, and tools I genuinely use or recommend. No filler.
+          </p>
+        </div>
+
+        <div class="res-grid-2">
+
+          <!-- Ableton -->
+          <a href="https://www.ableton.com" target="_blank" rel="noopener" class="res-card fade-in" aria-label="Visit Ableton">
+            <div class="res-card__header">
+              <h3 class="res-card__name">Ableton Live</h3>
+              <span class="res-tag res-tag--tool">Paid · Free Trial</span>
+            </div>
+            <p class="res-card__desc">My DAW. Everything I make starts here. The workflow is built for hip-hop producers — fast, non-linear, and built around loops and clips. If you're serious about making music this is the one.</p>
+            <div class="res-card__footer">
+              <span class="res-card__url">ableton.com</span>
+              <span class="res-card__arrow">Visit →</span>
+            </div>
+          </a>
+
+          <!-- SPAN -->
+          <a href="https://www.voxengo.com/product/span/" target="_blank" rel="noopener" class="res-card fade-in fade-in-delay-1" aria-label="Visit SPAN by Voxengo">
+            <div class="res-card__header">
+              <h3 class="res-card__name">SPAN — Spectrum Analyzer</h3>
+              <span class="res-tag res-tag--free">Free</span>
+            </div>
+            <p class="res-card__desc">Free VST spectrum analyzer by Voxengo. Drop it on your master and see exactly where frequencies are piling up in real time. Essential for learning how to mix — especially if your ears are still training.</p>
+            <div class="res-card__footer">
+              <span class="res-card__url">voxengo.com/product/span</span>
+              <span class="res-card__arrow">Download →</span>
+            </div>
+          </a>
+
+          <!-- Splice -->
+          <a href="https://splice.com" target="_blank" rel="noopener" class="res-card fade-in" aria-label="Visit Splice">
+            <div class="res-card__header">
+              <h3 class="res-card__name">Splice</h3>
+              <span class="res-tag res-tag--tool">Paid · Free Tier</span>
+            </div>
+            <p class="res-card__desc">Sample library and plugin rent-to-own platform. Best source for royalty-free 808s, drums, and one-shots. The free tier gives you credits each month — enough to get started without spending anything.</p>
+            <div class="res-card__footer">
+              <span class="res-card__url">splice.com</span>
+              <span class="res-card__arrow">Visit →</span>
+            </div>
+          </a>
+
+          <!-- ProtonDB -->
+          <a href="https://www.protondb.com" target="_blank" rel="noopener" class="res-card fade-in fade-in-delay-1" aria-label="Visit ProtonDB">
+            <div class="res-card__header">
+              <h3 class="res-card__name">ProtonDB</h3>
+              <span class="res-tag res-tag--free">Free</span>
+            </div>
+            <p class="res-card__desc">Community database for Steam Deck compatibility. Before you buy or download a game, check here to see if it runs well on Deck. Crowd-sourced reviews with performance notes and workarounds.</p>
+            <div class="res-card__footer">
+              <span class="res-card__url">protondb.com</span>
+              <span class="res-card__arrow">Visit →</span>
+            </div>
+          </a>
+
+          <!-- Lospec -->
+          <a href="https://lospec.com" target="_blank" rel="noopener" class="res-card fade-in" aria-label="Visit Lospec">
+            <div class="res-card__header">
+              <h3 class="res-card__name">Lospec</h3>
+              <span class="res-tag res-tag--free">Free</span>
+            </div>
+            <p class="res-card__desc">Pixel art tools, palettes, and resources. If you do any kind of retro-adjacent visual work or want to understand game color design, the palette database alone is worth bookmarking.</p>
+            <div class="res-card__footer">
+              <span class="res-card__url">lospec.com</span>
+              <span class="res-card__arrow">Visit →</span>
+            </div>
+          </a>
+
+          <!-- Placeholder tool -->
+          <div class="res-card fade-in fade-in-delay-1" style="border-style:dashed; cursor:default;">
+            <div class="res-card__header">
+              <h3 class="res-card__name" style="color:var(--text-muted);">Your Tool Here</h3>
+              <span class="res-tag res-tag--ph">Coming Soon</span>
+            </div>
+            <p class="res-card__desc" style="color:var(--text-muted);">
+              Add any tool, site, or link you want to recommend here. Update the name, description, tag, and href — same format as every other card on this page.
+            </p>
+            <div class="res-card__footer">
+              <span class="ph-note">Placeholder — update with real link</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+</div>
+</main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-wordmark">WHY<span style="color:var(--gold)">A</span>SME<span style="color:var(--crimson-bright)">K</span></span>
+        <p class="footer-tagline">Play. Laugh. Repeat.<br>A digital space fueled by pure passion and creativity.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Find Me Online</h4>
+        <ul class="social-links">
+          <li><a href="https://discord.gg/8yQym9S" class="social-link" target="_blank" rel="noopener" aria-label="Discord"><ion-icon name="logo-discord"></ion-icon></a></li>
+          <li><a href="https://www.twitch.tv/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="Twitch"><ion-icon name="logo-twitch"></ion-icon></a></li>
+          <li><a href="https://www.youtube.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a></li>
+          <li><a href="https://instagram.com/whyasmek/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="https://soundcloud.com/why-asmek" class="social-link" target="_blank" rel="noopener" aria-label="SoundCloud">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
+              <path d="M11.56 8.87V17h8.76c1.47 0 2.68-1.19 2.68-2.66a2.68 2.68 0 0 0-2.42-2.65 4.39 4.39 0 0 0-4.28-5.33 4.42 4.42 0 0 0-4.74 2.51zM0 15.2c0 .99.81 1.8 1.8 1.8s1.8-.81 1.8-1.8V12a1.8 1.8 0 0 0-3.6 0v3.2zm5.4 1.1c0 .66.49 1.2 1.1 1.2s1.1-.54 1.1-1.2V10.5c0-.66-.49-1.2-1.1-1.2S5.4 9.84 5.4 10.5v5.8zm3.3.6c0 .33.25.6.55.6s.55-.27.55-.6V9.7c0-.33-.25-.6-.55-.6s-.55.27-.55.6v7.2z"/>
+            </svg>
+          </a></li>
+          <li><a href="https://www.tiktok.com/@whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a></li>
+          <li><a href="https://x.com/whyasmek" class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 WHYASMEK. ALL RIGHTS RESERVED.</p>
+      <p class="footer-copy" style="color:var(--gold);">PLAY. LAUGH. REPEAT.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // ── CURSOR ──
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+    document.querySelectorAll('a, button, .res-card, .mod-card, .drive-card').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+
+    // ── SMOOTH SCROLL for in-page anchors ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = header.offsetHeight + 60; // account for sticky page nav
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ── FADE-IN OBSERVER ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script src="/js/whyasmek-ui.js" defer></script>
+</body>
+</html>

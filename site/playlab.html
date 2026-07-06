@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PlayLab — interactive music-production learning tools by Whyasmek: theory, mixing, sound design, and more. Built in the brand, free to use.">
+  <meta name="theme-color" content="#e8c420">
+  <title>PlayLab — Whyasmek</title>
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Whyasmek">
+  <meta property="og:title" content="PlayLab — Whyasmek">
+  <meta property="og:description" content="Interactive music-production learning tools — theory, mixing, sound design. Play with them, learn by doing. Free.">
+  <meta property="og:url" content="https://whyasmek.digital/playlab.html">
+  <meta property="og:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PlayLab — Whyasmek">
+  <meta name="twitter:description" content="Interactive music-production learning tools — theory, mixing, sound design. Play with them, learn by doing. Free.">
+  <meta name="twitter:image" content="https://whyasmek.digital/images/whyasmek_logo.webp">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47FCM78ST4"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-47FCM78ST4');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="/css/whyasmek-brand.css">
+
+  <style>
+    /* ── HERO ── */
+    .pl-hero {
+      min-height: 52vh; position: relative; display: flex; align-items: flex-end;
+      padding: calc(var(--header-h) + 4rem) clamp(1.5rem, 6vw, 4rem) clamp(2.5rem, 6vh, 4rem);
+      overflow: hidden; background: var(--void);
+    }
+    .pl-hero__mesh { position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 30%, rgba(232,196,32,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 10% 90%, rgba(155,26,42,0.16) 0%, transparent 55%);
+    }
+    .pl-hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 150px; background: linear-gradient(to bottom, transparent, var(--void)); z-index: 1; pointer-events: none; }
+    .pl-hero__content { position: relative; z-index: 2; max-width: var(--container-w); margin-inline: auto; width: 100%; }
+    .pl-hero__title span { color: var(--gold); }
+
+    /* ── GRID ── */
+    .pl-section { background: var(--void); padding-block: clamp(3rem,6vw,5rem); position: relative; z-index: 2; }
+    .pl-group { margin-top: clamp(2rem,4vw,3rem); }
+    .pl-group + .pl-group { margin-top: clamp(3rem,6vw,4.5rem); }
+    .pl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 1.4rem; }
+    .pl-card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      padding: clamp(1.6rem,3vw,2.2rem); display: flex; flex-direction: column; gap: 0.9rem;
+      text-decoration: none; color: inherit; position: relative; overflow: hidden;
+      transition: background 0.25s var(--ease), border-color 0.25s, transform 0.25s var(--ease);
+    }
+    .pl-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--crimson), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+    .pl-card:hover { background: var(--surface-2); border-color: var(--border-bright); transform: translateY(-3px); }
+    .pl-card:hover::before { transform: scaleX(1); }
+    .pl-card__top { display: flex; align-items: center; justify-content: space-between; }
+    .pl-card__icon { font-size: 1.9rem; color: var(--gold-dim); transition: color 0.25s; }
+    .pl-card:hover .pl-card__icon { color: var(--gold); }
+    .pl-status { font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 4px 9px; border-radius: 2px; display: inline-flex; align-items: center; gap: 6px; }
+    .pl-status--live { color: var(--gold); border: 1px solid var(--gold-dim); background: rgba(232,196,32,0.1); }
+    .pl-status--soon { color: var(--text-muted); border: 1px solid var(--border-bright); }
+    .pl-status .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .pl-card__title { font-family: var(--font-display); font-size: 1.55rem; color: var(--bone); letter-spacing: 0.03em; line-height: 1.05; transition: color 0.2s; }
+    .pl-card:hover .pl-card__title { color: var(--gold); }
+    .pl-card__desc { font-family: var(--font-ui); font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; flex: 1; }
+    .pl-card__arrow { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dim); margin-top: auto; }
+    .pl-card:hover .pl-card__arrow { color: var(--gold); }
+
+    @media (max-width: 980px) { .pl-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .pl-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header data-site-header></header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- HERO -->
+    <section class="pl-hero" aria-label="PlayLab hero">
+      <div class="pl-hero__mesh" aria-hidden="true"></div>
+      <div class="pl-hero__content">
+        <p class="hero-eyebrow fade-in">Interactive · Hands-on · Free</p>
+        <h1 class="t-display-xl fade-in fade-in-delay-1 pl-hero__title">PLAY<span>LAB</span></h1>
+        <p class="t-body-lg fade-in fade-in-delay-2" style="max-width:580px; margin-top:1.5rem; color:var(--text-secondary);">
+          Interactive learning tools I build and share &mdash; music theory, mixing, sound design. Don't just read about it; <strong style="color:var(--bone);">play with it</strong>. Free to use, made in the brand.
+        </p>
+      </div>
+    </section>
+
+    <!-- GRID -->
+    <section class="pl-section">
+      <div class="container">
+
+        <!-- LIVE -->
+        <div class="pl-group fade-in">
+          <p class="section-label">Available Now</p>
+          <h2 class="t-display-md" style="margin-top:0.3rem;">Live <span class="text-gold">Labs.</span></h2>
+          <div class="pl-grid">
+
+            <a class="pl-card" href="/playlab/music-theory.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="musical-notes-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--live"><span class="dot"></span> Live</span></div>
+              <h3 class="pl-card__title">Music Theory</h3>
+              <p class="pl-card__desc">Scales, modes, chords, progressions and the Circle of Fifths &mdash; with an interactive piano and audio.</p>
+              <span class="pl-card__arrow">Open lab →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/chord-progression.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="git-branch-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--live"><span class="dot"></span> Live</span></div>
+              <h3 class="pl-card__title">Chord Progressions</h3>
+              <p class="pl-card__desc">Pick an emotion; get the scales, chords and progressions that convey it &mdash; with Ableton placement tips.</p>
+              <span class="pl-card__arrow">Open lab →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/melody-maker.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="musical-note-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--live"><span class="dot"></span> Live</span></div>
+              <h3 class="pl-card__title">Melody Maker</h3>
+              <p class="pl-card__desc">Build melodies starting from your chords &mdash; contours, motifs, and chord-tone targeting.</p>
+              <span class="pl-card__arrow">Open lab →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/instrument-frequencies.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="pulse-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--live"><span class="dot"></span> Live</span></div>
+              <h3 class="pl-card__title">Instrument Frequencies</h3>
+              <p class="pl-card__desc">Avoid clashing frequencies and choose instruments that fill space &mdash; with a pairing lab.</p>
+              <span class="pl-card__arrow">Open lab →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/compression.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="options-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--live"><span class="dot"></span> Live</span></div>
+              <h3 class="pl-card__title">Compression (Pro-C3)</h3>
+              <p class="pl-card__desc">A complete compression reference &mdash; thresholds, ratios, attack and release, by source.</p>
+              <span class="pl-card__arrow">Open lab →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/fabfilter-vocal-mixing.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="mic-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--live"><span class="dot"></span> Live</span></div>
+              <h3 class="pl-card__title">Vocal Mixing</h3>
+              <p class="pl-card__desc">A step-by-step FabFilter vocal chain &mdash; EQ, compression, de-essing, saturation, and reverb.</p>
+              <span class="pl-card__arrow">Open lab →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/eq-gain-panning.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="contract-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--live"><span class="dot"></span> Live</span></div>
+              <h3 class="pl-card__title">EQ · Gain · Panning</h3>
+              <p class="pl-card__desc">Build a clean, balanced mix &mdash; corrective vs musical EQ, gain staging, panning, and Pro-Q 4.</p>
+              <span class="pl-card__arrow">Open lab →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/mixing-toolkit.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="search-circle-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--live"><span class="dot"></span> Live</span></div>
+              <h3 class="pl-card__title">Mixing Toolkit</h3>
+              <p class="pl-card__desc">A full start-to-finish mixing workflow using only stock Ableton plugins &mdash; EQ to loudness.</p>
+              <span class="pl-card__arrow">Open lab →</span>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- COMING SOON -->
+        <div class="pl-group fade-in">
+          <p class="section-label">In the Works</p>
+          <h2 class="t-display-md" style="margin-top:0.3rem;">Coming <span class="text-gold">Soon.</span></h2>
+          <div class="pl-grid">
+
+            <a class="pl-card" href="/playlab/ableton-shortcuts.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="keypad-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--soon"><span class="dot"></span> Soon</span></div>
+              <h3 class="pl-card__title">Ableton Live 12 Shortcuts</h3>
+              <p class="pl-card__desc">The keyboard shortcuts worth memorizing to speed up your workflow.</p>
+              <span class="pl-card__arrow">Preview →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/free-vsts.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="download-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--soon"><span class="dot"></span> Soon</span></div>
+              <h3 class="pl-card__title">67 Free VST Plugins</h3>
+              <p class="pl-card__desc">A curated list of free plugins worth installing, with download links.</p>
+              <span class="pl-card__arrow">Preview →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/advanced-mixing.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="construct-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--soon"><span class="dot"></span> Soon</span></div>
+              <h3 class="pl-card__title">Advanced Mixing Guide</h3>
+              <p class="pl-card__desc">Pro-tool techniques &mdash; Auto-Tune, the FabFilter suite, Saturn 2 &mdash; for boom bap, trap &amp; R&amp;B.</p>
+              <span class="pl-card__arrow">Preview →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/sound-design-serum.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="color-wand-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--soon"><span class="dot"></span> Soon</span></div>
+              <h3 class="pl-card__title">Serum 2 Masterclass</h3>
+              <p class="pl-card__desc">Sound design from scratch in Serum 2, built for beginners.</p>
+              <span class="pl-card__arrow">Preview →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/sound-design-analog-labs.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="hardware-chip-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--soon"><span class="dot"></span> Soon</span></div>
+              <h3 class="pl-card__title">Analog Lab</h3>
+              <p class="pl-card__desc">Getting the most out of Arturia Analog Lab &mdash; fast.</p>
+              <span class="pl-card__arrow">Preview →</span>
+            </a>
+
+            <a class="pl-card" href="/playlab/sound-design-mini-v.html">
+              <div class="pl-card__top"><ion-icon class="pl-card__icon" name="disc-outline" aria-hidden="true"></ion-icon><span class="pl-status pl-status--soon"><span class="dot"></span> Soon</span></div>
+              <h3 class="pl-card__title">Mini V</h3>
+              <p class="pl-card__desc">Programming the classic Minimoog &mdash; fat basses to screaming leads.</p>
+              <span class="pl-card__arrow">Preview →</span>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="/js/whyasmek-ui.js" defer></script>
+  <script>
+    // Page-specific: fade-in on scroll
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-in').forEach(function (el) { io.observe(el); });
+  </script>
+
+</body>
+</html>
